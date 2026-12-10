@@ -80,7 +80,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-[78vh] overflow-hidden bg-slate-950 pt-16">
+    <section className="relative min-h-[78vh] overflow-hidden bg-[hsl(230_32%_7%)] pt-16">
       {/* Slideshow — gentle cross-fade only, no zoom/kenburns */}
       <div className="absolute inset-0">
         {slides.map((s, i) => {
@@ -119,7 +119,7 @@ const Hero = () => {
           className="absolute inset-0 z-[3] pointer-events-none"
           style={{
             background:
-              `linear-gradient(180deg, hsl(222 47% 6% / 0.35) 0%, hsl(222 47% 6% / ${0.3 + (current.overlay_opacity ?? 0.45) * 0.3}) 55%, hsl(var(--background)) 100%)`,
+              `linear-gradient(180deg, hsl(230 32% 7% / 0.45) 0%, hsl(230 32% 7% / ${0.35 + (current.overlay_opacity ?? 0.45) * 0.3}) 55%, hsl(var(--background)) 100%)`,
           }}
         />
 
@@ -130,7 +130,7 @@ const Hero = () => {
                 key={s.id}
                 onClick={() => setIdx(i)}
                 aria-label={`شريحة ${i + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-500 ${i === idx ? "w-8 bg-white" : "w-1.5 bg-white/40 hover:bg-white/70"}`}
+                className={`h-1.5 rounded-full transition-all duration-500 ${i === idx ? "w-8 bg-amber-400" : "w-1.5 bg-white/40 hover:bg-amber-200/70"}`}
               />
             ))}
           </div>
@@ -147,11 +147,11 @@ const Hero = () => {
           className="flex flex-col items-center gap-4"
         >
           {current.badge_text && (
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold backdrop-blur-md ring-1 ring-white/20">
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200 backdrop-blur-md">
               {current.badge_text}
             </span>
           )}
-          <h1 className="max-w-3xl text-4xl font-black leading-[1.1] md:text-6xl">
+          <h1 className="max-w-3xl text-4xl font-bold leading-[1.15] md:text-6xl">
             {current.title || "مول CIAR"}
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-white/85 md:text-lg">
@@ -177,7 +177,7 @@ const Hero = () => {
             />
             <button
               type="submit"
-              className="shrink-0 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-600 md:px-7"
+              className="shrink-0 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:from-amber-400 hover:to-yellow-500 md:px-7"
             >
               ابحث
             </button>
@@ -212,15 +212,15 @@ const Hero = () => {
           transition={{ duration: 0.6, delay: 0.45 }}
           className="mt-2 flex items-center gap-5 text-xs text-white/75 md:gap-8 md:text-sm"
         >
-          <span className="flex items-center gap-1.5"><StoreIcon className="h-4 w-4 text-emerald-300" /> <b className="text-white">{stats.stores}</b> متجر</span>
-          <span className="flex items-center gap-1.5"><Package className="h-4 w-4 text-emerald-300" /> <b className="text-white">{stats.products}</b> منتج</span>
-          <span className="flex items-center gap-1.5"><Grid3X3 className="h-4 w-4 text-emerald-300" /> <b className="text-white">{stats.categories}</b> فئة</span>
+          <span className="flex items-center gap-1.5"><StoreIcon className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.stores}</b> متجر</span>
+          <span className="flex items-center gap-1.5"><Package className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.products}</b> منتج</span>
+          <span className="flex items-center gap-1.5"><Grid3X3 className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.categories}</b> فئة</span>
         </motion.div>
 
         <div className="mt-1 flex flex-wrap items-center justify-center gap-3">
           <Button
             size="lg"
-            className="h-11 rounded-full bg-emerald-500 px-7 font-bold text-white shadow-lg shadow-emerald-500/30 hover:bg-emerald-600"
+            className="h-11 rounded-full bg-gradient-to-br from-amber-500 to-yellow-600 px-7 font-bold text-slate-950 shadow-lg shadow-amber-500/30 hover:from-amber-400 hover:to-yellow-500"
             onClick={() => navigate("/shop")}
           >
             ابدأ التسوّق <ArrowLeft className="h-4 w-4" />

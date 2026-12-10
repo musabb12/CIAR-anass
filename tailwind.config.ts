@@ -16,9 +16,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Tajawal', 'Almarai', 'system-ui', 'sans-serif'],
-        display: ['Almarai', 'Tajawal', 'sans-serif'],
-        cyber: ['Orbitron', 'Almarai', 'sans-serif'],
+        sans: ['Tajawal', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        display: ['El Messiri', 'Changa', 'Tajawal', 'sans-serif'],
+        cyber: ['Changa', 'El Messiri', 'Tajawal', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

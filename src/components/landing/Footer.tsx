@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Hexagon } from "lucide-react";
+import ciarLogo from "@/assets/ciar-logo.png";
 
 const COLS = [
   {
@@ -32,37 +32,39 @@ const COLS = [
 ];
 
 const Footer = () => (
-  <footer className="mt-6 border-t border-border/50 bg-card/50 py-12">
-    <div className="container">
-      <div className="grid grid-cols-2 gap-8 pb-10 md:grid-cols-5">
+  <footer className="relative overflow-hidden bg-[hsl(230_32%_7%)] py-14 text-slate-300">
+    <div className="dot-pattern absolute inset-0 opacity-40" />
+    <div className="glow-line-gold absolute inset-x-0 top-0" />
+    <div className="container relative">
+      <div className="grid grid-cols-2 gap-10 pb-10 md:grid-cols-5">
         <div className="col-span-2">
-          <div className="mb-3 flex items-center gap-2">
-            <Hexagon className="h-7 w-7 text-emerald-500" strokeWidth={1.5} />
+          <div className="mb-4 flex items-center gap-3">
+            <img src={ciarLogo} alt="شعار مول CIAR" className="h-10 w-10 object-contain" />
             <div>
-              <div className="font-cyber font-bold text-gradient-primary">مول CIAR</div>
-              <div className="text-[10px] tracking-widest text-muted-foreground">GLOBAL COMMERCE</div>
+              <div className="font-display text-lg font-bold text-gradient-gold">مول CIAR</div>
+              <div className="text-[10px] tracking-[0.3em] text-amber-200/50">GLOBAL COMMERCE</div>
             </div>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+          <p className="max-w-md text-sm leading-relaxed text-slate-400">
             مول CIAR — عالم التسوق في مكان واحد. متاجر موثّقة، توصيل ذكي، ومحفظة موحّدة لتجربة شراء سلسة وآمنة.
           </p>
         </div>
         {COLS.map((col) => (
           <div key={col.title}>
-            <h4 className="mb-3 text-sm font-bold">{col.title}</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+            <h4 className="mb-4 text-sm font-bold text-amber-100">{col.title}</h4>
+            <ul className="space-y-2.5 text-sm text-slate-400">
               {col.links.map((l) => (
                 <li key={l.to + l.label}>
-                  <Link to={l.to} className="transition-colors hover:text-emerald-500">{l.label}</Link>
+                  <Link to={l.to} className="transition-colors hover:text-amber-300">{l.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
         ))}
       </div>
-      <div className="flex flex-col items-center justify-between gap-3 border-t border-border/50 pt-6 text-xs text-muted-foreground md:flex-row">
+      <div className="flex flex-col items-center justify-between gap-3 border-t border-amber-200/10 pt-6 text-xs text-slate-500 md:flex-row">
         <div>© {new Date().getFullYear()} مول CIAR — كل الحقوق محفوظة.</div>
-        <div>معنا مستقبلك أفضل</div>
+        <div className="text-amber-200/60">معنا مستقبلك أفضل</div>
       </div>
     </div>
   </footer>

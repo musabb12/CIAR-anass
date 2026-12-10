@@ -3,6 +3,7 @@ import { Search, Store as StoreIcon } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Input } from "@/components/ui/input";
 import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/landing/Footer";
 import StoreCard, { MallStore } from "@/components/landing/StoreCard";
 
 const Stores = () => {
@@ -32,20 +33,34 @@ const Stores = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="container py-8 pt-20">
-        <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h1 className="flex items-center gap-2 text-2xl font-black md:text-3xl">
-              <StoreIcon className="h-7 w-7 text-emerald-500" /> دليل متاجر المول
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">{stores.length} متجر موثّق داخل مول CIAR</p>
-          </div>
-          <div className="relative w-full md:w-80">
-            <Search className="absolute top-1/2 -translate-y-1/2 start-3 h-4 w-4 text-muted-foreground" />
-            <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث باسم المتجر أو المدينة..." className="ps-10" />
+
+      {/* Navy-gold page header — CIAR VIP style */}
+      <section className="relative overflow-hidden bg-[hsl(230_32%_7%)] pb-14 pt-28">
+        <div className="dot-pattern absolute inset-0 opacity-40" />
+        <div className="mesh-gradient-gold absolute inset-0" />
+        <div className="container relative">
+          <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200">
+            <StoreIcon className="h-3.5 w-3.5" /> دليل المتاجر
+          </span>
+          <h1 className="mt-4 font-display text-3xl font-bold text-white md:text-5xl">
+            جميع متاجر <span className="text-gradient-gold">المول</span>
+          </h1>
+          <p className="mt-3 text-sm text-slate-400">{stores.length} متجر موثّق ومعتمد داخل مول CIAR</p>
+
+          <div className="relative mt-6 w-full max-w-md">
+            <Search className="absolute top-1/2 -translate-y-1/2 start-4 h-4 w-4 text-slate-400" />
+            <Input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="ابحث باسم المتجر أو المدينة..."
+              className="h-11 rounded-xl border-white/15 bg-white/10 ps-11 text-white placeholder:text-slate-400 focus-visible:ring-amber-400/50"
+            />
           </div>
         </div>
+      </section>
+      <div className="glow-line-gold" />
 
+      <main className="container py-10">
         {loading ? (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {Array.from({ length: 10 }).map((_, i) => (
@@ -62,6 +77,7 @@ const Stores = () => {
           </div>
         )}
       </main>
+      <Footer />
     </div>
   );
 };

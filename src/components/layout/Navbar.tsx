@@ -35,7 +35,7 @@ const Navbar = () => {
       <div className="container flex h-14 sm:h-16 items-center justify-between gap-2 overflow-hidden">
         <div className="flex items-center gap-2 shrink-0">
           <Link to="/" className="flex items-center gap-2 group">
-            <div className={`h-9 w-9 sm:h-10 sm:w-10 rounded-xl overflow-hidden flex items-center justify-center transition-shadow ${scrolled ? "shadow-sm" : "drop-shadow-[0_2px_10px_rgba(120,60,255,0.45)]"}`}>
+            <div className={`h-9 w-9 sm:h-10 sm:w-10 rounded-xl overflow-hidden flex items-center justify-center transition-shadow ${scrolled ? "shadow-sm" : "drop-shadow-[0_2px_10px_rgba(220,170,40,0.5)]"}`}>
               <img src={ciarLogo} alt="شعار مول CIAR" width={40} height={40} className="h-full w-full object-contain" />
             </div>
 

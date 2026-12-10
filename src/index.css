@@ -1,121 +1,122 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Changa:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ===========================================================
-   CiAR — Modern Global Commerce Design System
-   Clean whites · Charcoal · Emerald accents
+   CIAR Mall — Luxury Commerce Design System
+   Warm whites · Deep navy · Rich gold accents
+   (visual language shared with CIAR VIP platform)
    ALL colors HSL.
    =========================================================== */
 
 @layer base {
   :root {
-    /* Core — Bright commercial canvas */
-    --background: 210 20% 99%;
-    --foreground: 222 47% 11%;
+    /* Core — warm bright canvas */
+    --background: 45 30% 98%;
+    --foreground: 230 32% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 230 32% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 230 32% 12%;
 
-    /* Primary — Charcoal (text/CTA dark) */
-    --primary: 222 47% 11%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 222 47% 22%;
+    /* Primary — Bronze gold */
+    --primary: 40 78% 40%;
+    --primary-foreground: 45 45% 97%;
+    --primary-glow: 45 85% 55%;
 
-    /* Secondary — soft slate */
-    --secondary: 210 25% 96%;
-    --secondary-foreground: 222 47% 11%;
+    /* Secondary — soft warm */
+    --secondary: 40 22% 95%;
+    --secondary-foreground: 230 28% 18%;
 
-    /* Accent — Emerald #059669 */
-    --accent: 160 84% 32%;
-    --accent-foreground: 0 0% 100%;
-    --accent-glow: 158 75% 45%;
+    /* Accent — Bright gold */
+    --accent: 42 85% 48%;
+    --accent-foreground: 230 32% 12%;
+    --accent-glow: 45 90% 58%;
 
-    --muted: 210 20% 96%;
-    --muted-foreground: 215 16% 42%;
+    --muted: 40 18% 95%;
+    --muted-foreground: 230 14% 42%;
 
     --destructive: 0 75% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 25% 90%;
-    --input: 214 25% 92%;
-    --ring: 160 84% 32%;
+    --border: 40 22% 87%;
+    --input: 40 18% 90%;
+    --ring: 42 80% 50%;
 
     --radius: 0.875rem;
 
-    --gradient-primary: linear-gradient(135deg, hsl(222 47% 11%) 0%, hsl(222 47% 22%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(160 84% 32%) 0%, hsl(158 75% 45%) 100%);
-    --gradient-mystic: linear-gradient(135deg, hsl(222 47% 11%) 0%, hsl(160 84% 32%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(210 20% 99%) 0%, hsl(210 25% 96%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(210 25% 98%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(230 35% 14%) 0%, hsl(40 78% 40%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 75% 36%) 0%, hsl(45 90% 58%) 100%);
+    --gradient-mystic: linear-gradient(135deg, hsl(230 35% 14%) 0%, hsl(42 85% 48%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(45 30% 98%) 0%, hsl(40 22% 94%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(40 25% 97%) 100%);
 
-    --shadow-mystic: 0 12px 40px -12px hsl(222 47% 11% / 0.18);
-    --shadow-gold: 0 14px 40px -10px hsl(160 84% 32% / 0.35);
-    --shadow-elevated: 0 24px 60px -20px hsl(222 47% 11% / 0.18), 0 1px 2px hsl(222 47% 11% / 0.05);
+    --shadow-mystic: 0 12px 40px -12px hsl(230 35% 14% / 0.18);
+    --shadow-gold: 0 14px 40px -10px hsl(42 85% 48% / 0.35);
+    --shadow-elevated: 0 24px 60px -20px hsl(230 35% 14% / 0.18), 0 1px 2px hsl(230 35% 14% / 0.05);
 
     --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 160 84% 32%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 25% 96%;
-    --sidebar-accent-foreground: 222 47% 11%;
-    --sidebar-border: 214 25% 90%;
-    --sidebar-ring: 160 84% 32%;
+    --sidebar-foreground: 230 32% 12%;
+    --sidebar-primary: 40 78% 40%;
+    --sidebar-primary-foreground: 45 45% 97%;
+    --sidebar-accent: 40 22% 95%;
+    --sidebar-accent-foreground: 230 28% 18%;
+    --sidebar-border: 40 22% 87%;
+    --sidebar-ring: 42 80% 50%;
   }
 
   .dark {
-    --background: 222 47% 6%;
-    --foreground: 210 20% 98%;
-    --card: 222 47% 9%;
-    --card-foreground: 210 20% 98%;
-    --popover: 222 47% 9%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 160 84% 45%;
-    --primary-foreground: 222 47% 6%;
-    --primary-glow: 158 75% 55%;
-    --secondary: 222 35% 14%;
-    --secondary-foreground: 210 20% 98%;
-    --accent: 160 84% 45%;
-    --accent-foreground: 222 47% 6%;
-    --accent-glow: 158 75% 60%;
-    --muted: 222 35% 14%;
-    --muted-foreground: 215 20% 70%;
-    --destructive: 0 75% 55%;
+    --background: 230 32% 7%;
+    --foreground: 45 22% 96%;
+    --card: 229 30% 11%;
+    --card-foreground: 45 22% 96%;
+    --popover: 229 30% 10%;
+    --popover-foreground: 45 22% 96%;
+    --primary: 45 85% 58%;
+    --primary-foreground: 230 32% 10%;
+    --primary-glow: 45 90% 65%;
+    --secondary: 229 28% 15%;
+    --secondary-foreground: 45 22% 96%;
+    --accent: 45 85% 58%;
+    --accent-foreground: 230 32% 10%;
+    --accent-glow: 45 90% 65%;
+    --muted: 229 28% 15%;
+    --muted-foreground: 40 12% 62%;
+    --destructive: 0 75% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 222 35% 18%;
-    --input: 222 35% 18%;
-    --ring: 160 84% 45%;
+    --border: 42 25% 22%;
+    --input: 42 22% 20%;
+    --ring: 45 85% 58%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(222 47% 9%) 0%, hsl(222 47% 18%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(222 47% 6%) 0%, hsl(222 47% 9%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(222 47% 9%) 0%, hsl(222 35% 12%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(229 30% 10%) 0%, hsl(45 85% 58%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(230 32% 7%) 0%, hsl(229 30% 11%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(229 30% 11%) 0%, hsl(229 28% 13%) 100%);
 
-    --sidebar-background: 222 47% 8%;
-    --sidebar-foreground: 210 20% 98%;
-    --sidebar-accent: 222 35% 14%;
-    --sidebar-accent-foreground: 210 20% 98%;
-    --sidebar-border: 222 35% 18%;
+    --sidebar-background: 229 30% 9%;
+    --sidebar-foreground: 45 22% 96%;
+    --sidebar-accent: 229 28% 15%;
+    --sidebar-accent-foreground: 45 22% 96%;
+    --sidebar-border: 42 25% 22%;
   }
 
   .dark .glass {
-    background: hsl(222 47% 9% / 0.75);
-    border-color: hsl(222 35% 22% / 0.8);
+    background: hsl(229 30% 11% / 0.75);
+    border-color: hsl(45 50% 60% / 0.15);
   }
   .dark .glass-gold {
-    background: hsl(222 47% 9% / 0.85);
-    border-color: hsl(160 84% 45% / 0.3);
+    background: hsl(229 30% 11% / 0.85);
+    border-color: hsl(45 85% 58% / 0.3);
   }
   .dark .grid-bg {
     background-image:
-      linear-gradient(hsl(210 20% 98% / 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(210 20% 98% / 0.04) 1px, transparent 1px);
+      linear-gradient(hsl(45 85% 58% / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(45 85% 58% / 0.04) 1px, transparent 1px);
   }
 }
 
@@ -131,8 +132,9 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', 'Tajawal', system-ui, sans-serif;
+    font-family: 'Tajawal', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
     font-feature-settings: "cv11", "ss01", "ss03";
+    line-height: 1.75;
   }
 
   /* Global mobile safety: prevent any container from exceeding viewport width */
@@ -149,15 +151,16 @@
   }
 
   h1, h2, h3, h4 {
-    font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
-    font-weight: 800;
-    letter-spacing: 0;
+    font-family: 'El Messiri', 'Changa', 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
   }
 
   .font-cyber, .font-display {
-    font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
-    font-weight: 800;
-    letter-spacing: 0;
+    font-family: 'El Messiri', 'Changa', 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.01em;
   }
 }
 
@@ -180,10 +183,50 @@
 @layer utilities {
   .grid-bg {
     background-image:
-      linear-gradient(hsl(222 47% 11% / 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(222 47% 11% / 0.04) 1px, transparent 1px);
+      linear-gradient(hsl(40 60% 30% / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(40 60% 30% / 0.05) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  /* CIAR VIP-style patterns & separators */
+  .dot-pattern {
+    background-image: radial-gradient(hsl(42 60% 45% / 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .dark .dot-pattern {
+    background-image: radial-gradient(hsl(45 85% 58% / 0.08) 1px, transparent 1px);
+  }
+
+  .glow-line-gold {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(45 85% 62% / 0.4) 15%,
+      hsl(42 85% 50% / 0.7) 50%,
+      hsl(45 85% 62% / 0.4) 85%,
+      transparent 100%
+    );
+    box-shadow: 0 0 8px hsl(42 85% 50% / 0.15), 0 0 24px hsl(42 85% 50% / 0.06);
+  }
+
+  .section-divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(42 60% 50% / 0.35), transparent);
+  }
+
+  .mesh-gradient-gold {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, hsl(45 85% 58% / 0.14) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 50%, hsl(230 32% 14% / 0.08) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, hsl(42 85% 48% / 0.08) 0%, transparent 55%);
+  }
+  .dark .mesh-gradient-gold {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, hsl(45 85% 58% / 0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 50%, hsl(230 35% 20% / 0.16) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, hsl(42 85% 48% / 0.06) 0%, transparent 55%);
   }
 
   .text-gradient-primary {
@@ -209,8 +252,8 @@
   .glass-gold {
     background: hsl(0 0% 100% / 0.85);
     backdrop-filter: blur(20px) saturate(140%);
-    border: 1px solid hsl(160 84% 32% / 0.25);
-    box-shadow: 0 1px 0 hsl(160 84% 32% / 0.08);
+    border: 1px solid hsl(42 85% 48% / 0.25);
+    box-shadow: 0 1px 0 hsl(42 85% 48% / 0.08);
   }
   .glass-on-image {
     background: hsl(0 0% 100% / 0.12);
@@ -245,14 +288,14 @@
   .animate-genie-smoke { animation: genie-smoke 2.2s ease-out infinite; }
 
   @keyframes mystic-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 hsl(160 84% 32% / 0.45); }
-    50%      { box-shadow: 0 0 0 14px hsl(160 84% 32% / 0); }
+    0%, 100% { box-shadow: 0 0 0 0 hsl(42 85% 48% / 0.45); }
+    50%      { box-shadow: 0 0 0 14px hsl(42 85% 48% / 0); }
   }
   .animate-mystic-pulse { animation: mystic-pulse 2.4s ease-in-out infinite; }
 
   @keyframes genie-glow {
-    0%, 100% { filter: drop-shadow(0 0 10px hsl(160 84% 32% / 0.5)); }
-    50%      { filter: drop-shadow(0 0 20px hsl(160 84% 32% / 0.8)); }
+    0%, 100% { filter: drop-shadow(0 0 10px hsl(42 85% 48% / 0.5)); }
+    50%      { filter: drop-shadow(0 0 20px hsl(42 85% 48% / 0.8)); }
   }
   .animate-genie-glow { animation: genie-glow 3s ease-in-out infinite; }
 
@@ -261,7 +304,7 @@
     100% { background-position: 200% center; }
   }
   .shimmer-gold {
-    background: linear-gradient(90deg, hsl(160 84% 32%) 0%, hsl(158 75% 55%) 50%, hsl(160 84% 32%) 100%);
+    background: linear-gradient(90deg, hsl(38 75% 38%) 0%, hsl(45 90% 60%) 50%, hsl(38 75% 38%) 100%);
     background-size: 200% auto;
     -webkit-background-clip: text; background-clip: text; color: transparent;
     animation: shimmer-gold 3s linear infinite;

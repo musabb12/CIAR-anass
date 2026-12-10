@@ -30,8 +30,9 @@ const CategoryStrip = () => {
   if (cats.length === 0) return null;
 
   return (
-    <section className="py-10 md:py-14">
-      <div className="container">
+    <section className="relative py-12 md:py-16">
+      <div className="dot-pattern pointer-events-none absolute inset-0 opacity-30" />
+      <div className="container relative">
         <SectionHeader title="تسوّق حسب الفئة" linkTo="/categories" linkLabel="كل الفئات" />
         <div className="grid grid-cols-4 gap-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-10">
           {cats.map((c, i) => (
@@ -44,9 +45,9 @@ const CategoryStrip = () => {
             >
               <Link
                 to={c.slug ? `/category/${c.slug}` : "/categories"}
-                className="group flex flex-col items-center gap-2.5 rounded-2xl border border-border/60 bg-card py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-lg hover:shadow-emerald-500/10"
+                className="group flex flex-col items-center gap-2.5 rounded-2xl border border-primary/15 bg-card py-4 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg hover:shadow-amber-500/15"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 transition group-hover:bg-emerald-500 group-hover:text-white dark:text-emerald-400">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-500/10 text-amber-600 transition group-hover:bg-amber-500 group-hover:text-slate-950 dark:text-amber-400">
                   {renderIcon(c.icon)}
                 </span>
                 <span className="px-1 text-center text-[11px] font-semibold leading-tight text-foreground">{c.name_ar}</span>

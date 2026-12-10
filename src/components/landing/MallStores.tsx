@@ -27,8 +27,8 @@ const MallStores = () => {
   if (!loading && stores.length === 0) return null;
 
   return (
-    <section className="py-10 md:py-14">
-      <div className="container">
+    <section className="relative py-12 md:py-16">
+      <div className="container relative">
         <SectionHeader
           title="متاجر المول"
           subtitle="تسوّق من متاجر موثّقة ومعتمدة داخل المول"
@@ -38,11 +38,11 @@ const MallStores = () => {
 
         {/* Marquee strip of store names — subtle continuous scroll */}
         {stores.length > 4 && (
-          <div dir="ltr" className="relative mb-8 overflow-hidden rounded-2xl border border-border/50 bg-secondary/30 py-3 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+          <div dir="ltr" className="relative mb-8 overflow-hidden rounded-2xl border border-primary/15 bg-secondary/30 py-3 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
             <div className="animate-marquee flex w-max items-center gap-8 pe-8">
               {[...stores, ...stores].map((s, i) => (
                 <span key={`${s.id}-${i}`} className="flex items-center gap-2 whitespace-nowrap text-xs font-semibold text-muted-foreground">
-                  <StoreIcon className="h-3.5 w-3.5 text-emerald-500" />
+                  <StoreIcon className="h-3.5 w-3.5 text-amber-500" />
                   {s.name}
                 </span>
               ))}

@@ -27,8 +27,11 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <Hero />
+      <div className="glow-line-gold" />
       <CategoryStrip />
+      <div className="section-divider-gold mx-auto max-w-7xl" />
       <MallStores />
+      <div className="section-divider-gold mx-auto max-w-7xl" />
       <ProductRows />
 
       {/* Trust strip */}
@@ -36,7 +39,7 @@ const Index = () => {
         <div className="container grid grid-cols-2 gap-4 md:grid-cols-4">
           {TRUST.map((t) => (
             <div key={t.label} className="flex items-center gap-3 rounded-2xl border border-border/60 bg-card p-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
                 <t.icon className="h-5 w-5" />
               </span>
               <div>
