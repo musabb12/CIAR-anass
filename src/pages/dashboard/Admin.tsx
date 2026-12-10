@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import DashboardShell from "@/components/layout/DashboardShell";
 import {
   Users, ShoppingBag, Wallet, Activity, AlertCircle, Shield, TrendingUp, Bike,
   CheckCircle2, XCircle, Pause, Search, Inbox, Ticket, Flag, MessageCircle,
   Ban, BadgeDollarSign, FileSearch, MessageSquare, LifeBuoy, HelpCircle,
   Mail, PhoneCall, MapPin, Smartphone, UserCircle, Clock, Hash, Plug,
-  Plus, Trash2, Edit2, Eye, EyeOff, Briefcase, FileText
+  Plus, Trash2, Edit2, Eye, EyeOff, Briefcase, FileText,
+  Menu, Bell, LogOut, RefreshCw, BarChart3, Hexagon, Home, Store,
+  Image as ImageIcon
 } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { cn } from "@/lib/utils";
 import IntegrationsManager from "@/components/admin/IntegrationsManager";
 import HeroMediaManager from "@/components/admin/HeroMediaManager";
 import AdminUsersPanel from "@/components/admin/AdminUsersPanel";
@@ -21,7 +25,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import AdminChatThread from "@/components/admin-chat/AdminChatThread";
@@ -85,7 +89,13 @@ const AdminDashboard = () => {
   const [selectedChannels, setSelectedChannels] = useState<string[]>([]);
   const [delDlg, setDelDlg] = useState<{ open: boolean; mode: "one" | "bulk" | "kind"; channel?: any }>({ open: false, mode: "one" });
   const [deleting, setDeleting] = useState(false);
-  const [activeTab, setActiveTab] = useState("approvals");
+  const [activeTab, setActiveTab] = useState("overview");
+  const [sidebarOpen, setSidebarOpen] = useState(() => typeof window !== "undefined" && window.innerWidth >= 1024);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [readIds, setReadIds] = useState<Set<string>>(new Set());
+  const [currentTime, setCurrentTime] = useState(new Date());
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
 
 
   // search
@@ -189,6 +199,12 @@ const AdminDashboard = () => {
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "stores" }, refresh)
       .subscribe();
     return () => { supabase.removeChannel(ch); };
+  }, []);
+
+  useEffect(() => {
+    document.title = "لوحة التحكم | مارد التفوق";
+    const t = setInterval(() => setCurrentTime(new Date()), 1000);
+    return () => clearInterval(t);
   }, []);
 
   // ==== actions ====
@@ -391,55 +407,331 @@ const AdminDashboard = () => {
     return matchesKind && matchesQuery;
   });
 
-  const stats = [
-    { icon: Users,        label: "المستخدمون",   value: counts.users.toLocaleString(), c: "primary" },
-    { icon: ShoppingBag,  label: "متاجر نشطة",   value: counts.stores.toLocaleString(), c: "accent" },
-    { icon: Inbox,        label: "متاجر للمراجعة", value: counts.pending_stores.toLocaleString(), c: "primary", urgent: counts.pending_stores > 0 },
-    { icon: MessageCircle,label: "محادثات مفتوحة", value: counts.open_channels.toLocaleString(), c: "accent", urgent: counts.open_channels > 0 },
-    { icon: Bike,         label: "السائقون",      value: counts.pilots.toLocaleString(), c: "primary" },
-    { icon: Wallet,       label: "حجم التداول",   value: formatYER(revenue), c: "accent" },
+  const notifications = [
+    ...pendingStores.slice(0, 6).map((s: any) => ({
+      id: `store-${s.id}`, tab: "approvals", type: "warning",
+      title: "متجر بانتظار الموافقة", message: s.name ?? "متجر جديد", time: s.created_at,
+    })),
+    ...channels.filter((c: any) => c.unread_for_admin > 0).slice(0, 6).map((c: any) => ({
+      id: `ch-${c.id}`, tab: "channels", type: "info",
+      title: "رسائل غير مقروءة", message: c.subject ?? "محادثة", time: c.last_message_at,
+    })),
+  ];
+  const unreadCount = notifications.filter((n) => !readIds.has(n.id)).length;
+
+  const NAV_ITEMS: { id: string; label: string; sub: string; icon: any; color: string; badge?: number }[] = [
+    { id: "overview",       label: "نظرة عامة",       sub: "مؤشرات المنصة والنشاط المباشر",   icon: BarChart3,      color: "text-blue-400" },
+    { id: "approvals",      label: "الموافقات",        sub: "مراجعة واعتماد المتاجر الجديدة",   icon: Inbox,          color: "text-amber-400",   badge: counts.pending_stores },
+    { id: "channels",       label: "مركز التواصل",     sub: "الرد على التذاكر والشكاوى",        icon: MessageSquare,  color: "text-emerald-400", badge: counts.open_channels },
+    { id: "stores",         label: "المتاجر",          sub: "إدارة جميع متاجر المنصة",          icon: ShoppingBag,    color: "text-sky-400" },
+    { id: "store-control",  label: "لوحات المتاجر",    sub: "التحكم بلوحات تحكم البائعين",      icon: Store,          color: "text-indigo-400" },
+    { id: "orders",         label: "الطلبات",          sub: "متابعة الطلبات والعمليات",         icon: TrendingUp,     color: "text-green-400" },
+    { id: "wallets",        label: "المحافظ",          sub: "الأرصدة والتسويات المالية",        icon: Wallet,         color: "text-violet-400" },
+    { id: "users",          label: "المستخدمون",       sub: "إدارة الحسابات والأدوار",          icon: Users,          color: "text-blue-400" },
+    { id: "content",        label: "المحتوى",          sub: "المنتجات والوظائف الديناميكية",    icon: FileSearch,     color: "text-pink-400" },
+    { id: "hero",           label: "الواجهة الرئيسية", sub: "وسائط ومحتوى الصفحة الأولى",       icon: ImageIcon,      color: "text-cyan-400" },
+    { id: "integrations",   label: "التكاملات",        sub: "البوابات وخدمات الربط الخارجية",   icon: Plug,           color: "text-orange-400" },
+    { id: "security",       label: "الأمان",           sub: "ضوابط الحماية والمراقبة",          icon: Shield,         color: "text-red-400" },
+    { id: "logs",           label: "سجل العمليات",     sub: "تتبع جميع الإجراءات الإدارية",     icon: Activity,       color: "text-slate-400" },
   ];
 
+  const statCards = [
+    { icon: Users,         label: "المستخدمون",      value: counts.users.toLocaleString(),          grad: "from-blue-500 to-blue-600",      sub: "حساب مسجل" },
+    { icon: ShoppingBag,   label: "المتاجر",          value: counts.stores.toLocaleString(),         grad: "from-emerald-500 to-green-600",  sub: "متجر على المنصة" },
+    { icon: Inbox,         label: "بانتظار الموافقة", value: counts.pending_stores.toLocaleString(), grad: "from-amber-500 to-orange-600",   sub: "طلب مراجعة" },
+    { icon: MessageSquare, label: "محادثات مفتوحة",   value: counts.open_channels.toLocaleString(),  grad: "from-pink-500 to-rose-600",      sub: "تذكرة نشطة" },
+    { icon: Bike,          label: "السائقون",         value: counts.pilots.toLocaleString(),         grad: "from-sky-500 to-cyan-600",       sub: "سائق مسجل" },
+    { icon: Wallet,        label: "حجم التداول",      value: formatYER(revenue),                     grad: "from-violet-500 to-purple-600",  sub: "إجمالي قيمة الطلبات" },
+  ];
+
+  const activeNav = NAV_ITEMS.find((n) => n.id === activeTab);
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate("/");
+  };
+
   return (
-    <DashboardShell role="admin" title="🛡️ مركز التحكم المركزي" subtitle="تحكم كامل بالمنصة، الموافقات، المالية، والتواصل.">
-      {/* Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
-        {stats.map((s, i) => (
-          <motion.div key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}
-            className={`glass rounded-xl p-4 ${s.urgent ? "border-accent/60 ring-1 ring-accent/30" : ""}`}>
-            <s.icon className={`mb-2 h-5 w-5 ${s.c === "accent" ? "text-accent" : "text-primary"}`} />
-            <div className="font-cyber text-base font-bold">{s.value}</div>
-            <div className="text-[10px] text-muted-foreground mt-0.5">{s.label}</div>
-          </motion.div>
-        ))}
-      </div>
+    <div className="flex min-h-screen bg-[#020617] text-slate-100">
+      {/* Mobile sidebar backdrop */}
+      {sidebarOpen && (
+        <button aria-label="إغلاق القائمة" onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden" />
+      )}
 
-      <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid grid-cols-4 lg:grid-cols-12 mb-5">
-          <TabsTrigger value="integrations" className="text-[11px] bg-primary/15 text-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground ring-1 ring-primary/40">
-            <Plug className="h-3.5 w-3.5 ms-1" /> التكاملات
-          </TabsTrigger>
-          <TabsTrigger value="approvals" className="text-[11px]">
-            <Inbox className="h-3.5 w-3.5 ms-1" /> الموافقات
-            {counts.pending_stores > 0 && <Badge className="ms-1 h-4 px-1 bg-accent text-accent-foreground text-[9px]">{counts.pending_stores}</Badge>}
-          </TabsTrigger>
-          <TabsTrigger value="channels" className="text-[11px]">
-            <MessageSquare className="h-3.5 w-3.5 ms-1" /> التواصل
-            {counts.open_channels > 0 && <Badge className="ms-1 h-4 px-1 bg-accent text-accent-foreground text-[9px]">{counts.open_channels}</Badge>}
-          </TabsTrigger>
-          <TabsTrigger value="users" className="text-[11px]"><Users className="h-3.5 w-3.5 ms-1" /> المستخدمون</TabsTrigger>
-          <TabsTrigger value="stores" className="text-[11px]"><ShoppingBag className="h-3.5 w-3.5 ms-1" /> المتاجر</TabsTrigger>
-          <TabsTrigger value="store-control" className="text-[11px] bg-accent/15 text-accent data-[state=active]:bg-accent data-[state=active]:text-accent-foreground ring-1 ring-accent/40">
-            <ShoppingBag className="h-3.5 w-3.5 ms-1" /> لوحات المتاجر
-          </TabsTrigger>
+      {/* ===== Sidebar ===== */}
+      <aside className={cn(
+        "fixed inset-y-0 start-0 z-50 flex w-72 shrink-0 flex-col border-e border-white/10 bg-slate-950/85 backdrop-blur-2xl transition-all duration-300",
+        "lg:static lg:z-auto lg:translate-x-0",
+        sidebarOpen ? "translate-x-0 lg:w-72" : "translate-x-full lg:w-20",
+      )}>
+        {/* Brand */}
+        <div className="border-b border-white/10 p-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 shadow-lg shadow-emerald-500/30">
+              <Hexagon className="h-5 w-5 text-white" strokeWidth={1.8} />
+            </div>
+            {sidebarOpen && (
+              <div className="min-w-0">
+                <div className="font-cyber text-sm font-black tracking-wide">مارد التفوق</div>
+                <div className="mt-0.5 text-[10px] tracking-[0.35em] text-slate-400">ADMIN CONSOLE</div>
+              </div>
+            )}
+          </div>
+        </div>
 
-          <TabsTrigger value="wallets" className="text-[11px]"><Wallet className="h-3.5 w-3.5 ms-1" /> المحافظ</TabsTrigger>
-          <TabsTrigger value="orders" className="text-[11px]"><TrendingUp className="h-3.5 w-3.5 ms-1" /> الطلبات</TabsTrigger>
-          <TabsTrigger value="content" className="text-[11px]"><FileSearch className="h-3.5 w-3.5 ms-1" /> المحتوى</TabsTrigger>
-          <TabsTrigger value="hero" className="text-[11px]"><Activity className="h-3.5 w-3.5 ms-1" /> الواجهة</TabsTrigger>
-          <TabsTrigger value="security" className="text-[11px]"><Shield className="h-3.5 w-3.5 ms-1" /> الأمان</TabsTrigger>
-          <TabsTrigger value="logs" className="text-[11px]"><Activity className="h-3.5 w-3.5 ms-1" /> السجل</TabsTrigger>
-        </TabsList>
+        {/* Nav */}
+        <nav className="flex-1 space-y-1.5 overflow-y-auto p-3">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button key={item.id}
+                onClick={() => { setActiveTab(item.id); if (window.innerWidth < 1024) setSidebarOpen(false); }}
+                className={cn(
+                  "group flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 transition-all duration-200",
+                  active
+                    ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/30"
+                    : "text-slate-300 hover:bg-white/5 hover:text-white",
+                )}>
+                <Icon className={cn("h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110",
+                  active ? "text-white" : item.color)} />
+                {sidebarOpen && <span className="flex-1 truncate text-start text-sm font-medium">{item.label}</span>}
+                {sidebarOpen && (item.badge ?? 0) > 0 && (
+                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1.5 text-[10px] font-bold text-white">
+                    {item.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Footer */}
+        <div className="space-y-1.5 border-t border-white/10 p-3">
+          <Link to="/" className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-slate-300 transition-all hover:bg-white/5 hover:text-white">
+            <Home className="h-5 w-5 shrink-0" />
+            {sidebarOpen && <span className="text-sm font-medium">العودة للموقع</span>}
+          </Link>
+          <button onClick={handleSignOut} className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-rose-400 transition-all hover:bg-rose-500/10">
+            <LogOut className="h-5 w-5 shrink-0" />
+            {sidebarOpen && <span className="text-sm font-medium">تسجيل الخروج</span>}
+          </button>
+        </div>
+      </aside>
+
+      {/* ===== Main column ===== */}
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+        {/* Top bar */}
+        <header className="sticky top-0 z-30 border-b border-white/10 bg-[#020617]/85 backdrop-blur-2xl">
+          <div className="flex items-center justify-between gap-3 px-4 py-3.5 md:px-6">
+            <div className="flex min-w-0 items-center gap-3">
+              <button onClick={() => setSidebarOpen(!sidebarOpen)}
+                className="rounded-lg p-2 text-slate-200 transition hover:bg-white/5" aria-label="القائمة">
+                <Menu className="h-5 w-5" />
+              </button>
+              <div className="min-w-0">
+                <h1 className="truncate text-lg font-black md:text-2xl">{activeNav?.label}</h1>
+                <p className="hidden truncate text-xs text-slate-400 md:block">{activeNav?.sub}</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5 md:gap-4">
+              <button onClick={() => { refresh(); loadChannels(); }}
+                className="flex items-center gap-2 rounded-xl border border-white/15 px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/5">
+                <RefreshCw className="h-4 w-4" />
+                <span className="hidden sm:inline">تحديث</span>
+              </button>
+
+              <div className="hidden text-end text-xs text-slate-300 lg:block">
+                <p className="font-medium">{currentTime.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" })}</p>
+                <p className="font-cyber text-slate-500">{currentTime.toLocaleTimeString("ar-EG")}</p>
+              </div>
+
+              {/* Notifications */}
+              <div className="relative">
+                <button onClick={() => { const next = !notifOpen; setNotifOpen(next); if (next) setReadIds(new Set(notifications.map((n) => n.id))); }}
+                  className="relative rounded-lg p-2 text-slate-200 transition hover:bg-white/5" aria-label="الإشعارات">
+                  <Bell className="h-5 w-5" />
+                  {unreadCount > 0 && (
+                    <span className="absolute -top-1 -end-1 flex h-5 w-5 animate-pulse items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white">
+                      {unreadCount}
+                    </span>
+                  )}
+                </button>
+                {notifOpen && (
+                  <div className="absolute end-0 top-12 z-50 w-80 overflow-hidden rounded-2xl border border-white/10 bg-slate-950/95 shadow-2xl backdrop-blur-2xl">
+                    <div className="border-b border-white/10 p-4">
+                      <h3 className="text-sm font-bold text-slate-100">الإشعارات</h3>
+                    </div>
+                    <div className="max-h-96 overflow-y-auto">
+                      {notifications.length === 0 ? (
+                        <div className="p-6 text-center text-xs text-slate-400">لا توجد إشعارات جديدة</div>
+                      ) : notifications.map((n) => (
+                        <button key={n.id} onClick={() => { setActiveTab(n.tab); setNotifOpen(false); }}
+                          className="flex w-full items-start gap-3 border-b border-white/5 p-4 text-start transition hover:bg-white/5">
+                          <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full",
+                            n.type === "warning" ? "bg-amber-400" : "bg-sky-400")} />
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-sm font-medium text-slate-100">{n.title}</span>
+                            <span className="mt-0.5 block truncate text-xs text-slate-400">{n.message}</span>
+                            <span className="mt-1 block text-[10px] text-slate-500">{new Date(n.time).toLocaleString("ar")}</span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* User chip */}
+              <div className="flex items-center gap-2.5">
+                <div className="hidden text-end sm:block">
+                  <p className="max-w-[160px] truncate text-xs font-medium text-slate-100">{user?.email}</p>
+                  <p className="text-[10px] text-slate-400">مدير النظام</p>
+                </div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 shadow-lg shadow-emerald-500/30">
+                  <span className="text-sm font-black text-white">{(user?.email?.[0] ?? "A").toUpperCase()}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* Content */}
+        <main className="flex-1 p-4 md:p-6">
+          {activeTab === "overview" && (
+            <div className="space-y-6">
+              {/* Quick actions */}
+              <div className="flex flex-wrap gap-3">
+                <Button onClick={() => setActiveTab("approvals")}
+                  className="rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 px-5 text-white shadow-lg shadow-emerald-500/30 hover:opacity-90">
+                  <Inbox className="h-4 w-4 ms-1.5" /> مراجعة الموافقات
+                  {counts.pending_stores > 0 && <span className="ms-1.5 rounded-full bg-white/25 px-1.5 text-[10px] font-bold">{counts.pending_stores}</span>}
+                </Button>
+                <Button onClick={() => {
+                  setProductForm({ name: "", price: "", stock: "", store_id: allStores[0]?.id || "", visibility_status: "visible" });
+                  setProductDlg({ open: true, mode: "add" });
+                }} className="rounded-full bg-gradient-to-r from-sky-500 to-blue-600 px-5 text-white shadow-lg shadow-sky-500/30 hover:opacity-90">
+                  <Plus className="h-4 w-4 ms-1.5" /> إضافة منتج
+                </Button>
+                <Button onClick={() => {
+                  setJobForm({ title: "", company_name: "", city: "صنعاء", description: "", requirements: "" });
+                  setJobDlg({ open: true, mode: "add" });
+                }} className="rounded-full bg-gradient-to-r from-violet-500 to-purple-600 px-5 text-white shadow-lg shadow-violet-500/30 hover:opacity-90">
+                  <Briefcase className="h-4 w-4 ms-1.5" /> نشر وظيفة
+                </Button>
+                <Button onClick={() => { refresh(); loadChannels(); }} variant="outline"
+                  className="rounded-full border-white/15 px-5 text-slate-200 hover:bg-white/5">
+                  <RefreshCw className="h-4 w-4 ms-1.5" /> تحديث البيانات
+                </Button>
+              </div>
+
+              {/* Stat cards */}
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+                {statCards.map((s, i) => (
+                  <motion.div key={s.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
+                    className={cn("rounded-2xl border border-white/15 bg-gradient-to-br p-5 text-white shadow-xl", s.grad)}>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-white/80">{s.label}</p>
+                        <p className="mt-1.5 truncate font-cyber text-2xl font-black">{s.value}</p>
+                        <p className="mt-1 text-[10px] text-white/70">{s.sub}</p>
+                      </div>
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20">
+                        <s.icon className="h-5 w-5 text-white" />
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Recent activity */}
+              <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+                {/* Latest stores */}
+                <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/70 backdrop-blur-2xl">
+                  <div className="flex items-center justify-between border-b border-white/5 p-5">
+                    <h3 className="flex items-center gap-2 text-base font-bold text-slate-100">
+                      <ShoppingBag className="h-5 w-5 text-emerald-400" /> أحدث المتاجر
+                    </h3>
+                    <button onClick={() => setActiveTab("stores")} className="text-xs text-emerald-400 hover:underline">عرض الكل</button>
+                  </div>
+                  <div className="space-y-3 p-5">
+                    {allStores.length === 0 && <p className="py-6 text-center text-xs text-slate-500">لا توجد متاجر بعد</p>}
+                    {allStores.slice(0, 4).map((s: any) => (
+                      <div key={s.id} className="flex items-center gap-3 rounded-xl border border-white/5 bg-slate-900/60 p-3 transition hover:bg-slate-800/70">
+                        {s.logo_url ? (
+                          <img src={s.logo_url} alt={s.name} className="h-11 w-11 rounded-xl object-cover" />
+                        ) : (
+                          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/5">
+                            <ShoppingBag className="h-5 w-5 text-slate-400" />
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-bold text-slate-100">{s.name}</p>
+                          <p className="mt-0.5 truncate text-[11px] text-slate-400">{s.city || "غير محدد"} • {new Date(s.created_at).toLocaleDateString("ar")}</p>
+                        </div>
+                        <span className={cn("h-2 w-2 shrink-0 rounded-full",
+                          s.suspended ? "bg-rose-400" : s.approval_status === "approved" ? "bg-emerald-400" : "bg-amber-400")} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Latest orders */}
+                <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/70 backdrop-blur-2xl">
+                  <div className="flex items-center justify-between border-b border-white/5 p-5">
+                    <h3 className="flex items-center gap-2 text-base font-bold text-slate-100">
+                      <TrendingUp className="h-5 w-5 text-sky-400" /> أحدث الطلبات
+                    </h3>
+                    <button onClick={() => setActiveTab("orders")} className="text-xs text-sky-400 hover:underline">عرض الكل</button>
+                  </div>
+                  <div className="space-y-3 p-5">
+                    {orders.length === 0 && <p className="py-6 text-center text-xs text-slate-500">لا توجد طلبات بعد</p>}
+                    {orders.slice(0, 5).map((o: any) => (
+                      <div key={o.id} className="flex items-center gap-3 rounded-xl border border-white/5 bg-slate-900/60 p-3 transition hover:bg-slate-800/70">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/15">
+                          <TrendingUp className="h-4 w-4 text-sky-400" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate font-cyber text-sm font-bold text-slate-100">#{String(o.id).slice(0, 8)}</p>
+                          <p className="mt-0.5 text-[11px] text-slate-400">{new Date(o.created_at).toLocaleString("ar")}</p>
+                        </div>
+                        <div className="text-end">
+                          <p className="font-cyber text-sm font-bold text-emerald-400">{formatYER(o.total)}</p>
+                          <p className="mt-0.5 text-[10px] text-slate-500">{o.status}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Latest admin actions */}
+              <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950/70 backdrop-blur-2xl">
+                <div className="flex items-center justify-between border-b border-white/5 p-5">
+                  <h3 className="flex items-center gap-2 text-base font-bold text-slate-100">
+                    <Activity className="h-5 w-5 text-violet-400" /> آخر العمليات الإدارية
+                  </h3>
+                  <button onClick={() => setActiveTab("logs")} className="text-xs text-violet-400 hover:underline">السجل الكامل</button>
+                </div>
+                <div className="grid gap-3 p-5 md:grid-cols-2 xl:grid-cols-3">
+                  {actions.length === 0 && <p className="col-span-full py-6 text-center text-xs text-slate-500">لا توجد عمليات مسجلة</p>}
+                  {actions.slice(0, 6).map((a: any) => (
+                    <div key={a.id} className="rounded-xl border border-white/5 bg-slate-900/60 p-3.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate text-xs font-bold text-slate-100">{a.action_type}</span>
+                        <span className="shrink-0 font-cyber text-[10px] text-slate-500">{new Date(a.created_at).toLocaleDateString("ar")}</span>
+                      </div>
+                      <p className="mt-1 line-clamp-2 text-[11px] text-slate-400">{a.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          <Tabs value={activeTab} onValueChange={setActiveTab}>
 
 
         {/* === APPROVALS === */}
@@ -1002,7 +1294,9 @@ const AdminDashboard = () => {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </DashboardShell>
+        </main>
+      </div>
+    </div>
   );
 };
 
