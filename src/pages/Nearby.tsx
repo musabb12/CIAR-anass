@@ -4,7 +4,7 @@ import NearbyStoresMap from "@/components/maps/NearbyStoresMap";
 
 const Nearby = () => {
   useEffect(() => {
-    document.title = "المتاجر القريبة منك — مارد التفوق";
+    document.title = "المتاجر القريبة منك — مول CIAR";
     const meta = document.querySelector('meta[name="description"]') ||
       Object.assign(document.createElement("meta"), { name: "description" });
     (meta as HTMLMetaElement).content = "اكتشف المتاجر والخدمات القريبة من موقعك على خريطة حية ودقيقة.";

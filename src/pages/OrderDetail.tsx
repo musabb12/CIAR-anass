@@ -122,7 +122,7 @@ const OrderDetail = () => {
             {showQR && (
               <div className="mt-6 grid md:grid-cols-2 gap-6 items-center">
                 <div className="bg-white p-4 rounded-2xl mx-auto w-fit">
-                  <QRCodeSVG value={`mared://confirm/${order.id}/${order.escrow_code}`} size={180} />
+                  <QRCodeSVG value={`ciar://confirm/${order.id}/${order.escrow_code}`} size={180} />
                 </div>
                 <div>
                   <div className="text-xs text-muted-foreground mb-1">رمز التأكيد السري:</div>

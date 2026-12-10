@@ -50,7 +50,7 @@ const SplashScreen = () => {
                className="mb-6 sm:mb-8 inline-flex"
             >
               <div className="relative h-24 w-24 sm:h-32 sm:w-32 rounded-full bg-gradient-mystic flex items-center justify-center animate-genie-glow overflow-hidden">
-                <img src={ciarLogo} alt="شعار CiAR" className="h-[78%] w-[78%] object-contain drop-shadow-[0_4px_18px_rgba(0,0,0,0.35)]" />
+                <img src={ciarLogo} alt="شعار مول CIAR" className="h-[78%] w-[78%] object-contain drop-shadow-[0_4px_18px_rgba(0,0,0,0.35)]" />
                 <div className="absolute inset-0 rounded-full border-2 border-accent/40 animate-ping" />
               </div>
 
@@ -62,8 +62,8 @@ const SplashScreen = () => {
               transition={{ delay: 0.6, duration: 0.8 }}
                className="font-display text-4xl sm:text-5xl md:text-7xl font-black mb-3 leading-tight"
             >
-              <span className="text-gradient-primary">مارد </span>
-              <span className="shimmer-gold">التفوق</span>
+              <span className="text-gradient-primary">مول </span>
+              <span className="shimmer-gold">CIAR</span>
             </motion.h1>
 
             <motion.p

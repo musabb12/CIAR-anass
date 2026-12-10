@@ -9,7 +9,7 @@ const HERO_SLIDE_INTERVAL_MS = 3000;
 const FALLBACK_SLIDES: HeroMediaItem[] = [
   {
     id: "fallback-commerce", media_type: "image", url: "/ciar-hero-commerce.jpg", poster_url: null,
-    title: "CiAR", subtitle: "منصة تجارية متكاملة للتسوق، المتاجر، التوصيل، والمدفوعات بتجربة حديثة وسلسة.",
+    title: "مول CIAR", subtitle: "منصة تجارية متكاملة للتسوق، المتاجر، التوصيل، والمدفوعات بتجربة حديثة وسلسة.",
     badge_text: "تجارة حديثة", cta_text: null, cta_url: null,
     text_align: "center", text_color: "#FFFFFF",
     sort_order: 0, is_active: true, overlay_opacity: 0.58, duration_ms: HERO_SLIDE_INTERVAL_MS, effect: "kenburns",
@@ -103,7 +103,7 @@ const Hero = () => {
               ) : (
                 <img
                   src={s.url}
-                  alt={s.title || "CiAR"}
+                  alt={s.title || "مول CIAR"}
                   loading={active ? "eager" : "lazy"}
                   decoding="async"
                   className={`h-full w-full object-cover object-center ${active ? effectClass(s.effect) : ""}`}
@@ -154,7 +154,7 @@ const Hero = () => {
           </h1>
 
           <p className="text-base md:text-lg lg:text-xl max-w-2xl opacity-95 leading-relaxed drop-shadow-md">
-            {current.subtitle || "منصة CiAR التجارية المتكاملة — متاجر، توصيل ذكي، محفظة موحّدة، و B2B عالمي. تجربة أنيقة بمستوى عالمي."}
+            {current.subtitle || "منصة مول CIAR التجارية المتكاملة — متاجر، توصيل ذكي، محفظة موحّدة، و B2B عالمي. تجربة أنيقة بمستوى عالمي."}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 mt-2">

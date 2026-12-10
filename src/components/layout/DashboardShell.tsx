@@ -28,7 +28,7 @@ const DashboardShell = ({ role, title, subtitle, children }: Props) => {
           <Link to="/" className="flex items-center gap-2">
             <Hexagon className="h-7 w-7 text-primary" strokeWidth={1.5} />
             <div>
-              <div className="font-cyber text-sm font-bold text-gradient-primary">مارد التفوق</div>
+              <div className="font-cyber text-sm font-bold text-gradient-primary">مول CIAR</div>
               <div className="text-[10px] text-muted-foreground tracking-widest">{roleConfig.label.toUpperCase()}</div>
             </div>
           </Link>

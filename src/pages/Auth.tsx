@@ -25,7 +25,7 @@ const Auth = () => {
     role: (params.get("role") as AppRole) || ("customer" as AppRole),
   });
 
-  useEffect(() => { document.title = mode === "login" ? "تسجيل دخول | مارد التفوق" : "إنشاء حساب | مارد التفوق"; }, [mode]);
+  useEffect(() => { document.title = mode === "login" ? "تسجيل دخول | مول CIAR" : "إنشاء حساب | مول CIAR"; }, [mode]);
 
   useEffect(() => {
     if (user && roles.length > 0) {
@@ -84,7 +84,7 @@ const Auth = () => {
           <Link to="/" className="inline-flex items-center gap-2 mb-4">
             <Hexagon className="h-10 w-10 text-primary animate-pulse-glow" strokeWidth={1.5} />
           </Link>
-          <h1 className="font-cyber text-2xl font-black text-gradient-primary mb-1">مارد التفوق</h1>
+          <h1 className="font-cyber text-2xl font-black text-gradient-primary mb-1">مول CIAR</h1>
           <p className="text-sm text-muted-foreground">{mode === "login" ? "ادخل المنظومة" : "انضم إلى المنظومة"}</p>
         </div>
 
@@ -141,7 +141,7 @@ const Auth = () => {
             <Label htmlFor="email" className="text-xs">البريد الإلكتروني</Label>
             <div className="relative mt-1">
               <Mail className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input id="email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="pr-9" placeholder="you@mared.de" />
+              <Input id="email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="pr-9" placeholder="you@ciar-mall.com" />
             </div>
           </div>
 
@@ -159,7 +159,7 @@ const Auth = () => {
         </form>
 
         <p className="text-xs text-center text-muted-foreground mt-6">
-          بالمتابعة، فإنك توافق على شروط الخدمة وسياسة الخصوصية لـ مارد التفوق
+          بالمتابعة، فإنك توافق على شروط الخدمة وسياسة الخصوصية لـ مول CIAR
         </p>
       </motion.div>
     </main>

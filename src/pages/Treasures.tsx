@@ -49,7 +49,7 @@ const Treasures = () => {
           <div className="glass-gold rounded-3xl p-12">
             <Lock className="h-20 w-20 text-accent mx-auto mb-6 animate-genie-glow" />
             <h1 className="font-display text-4xl font-black mb-4">
-              <span className="shimmer-gold">كنوز المارد</span>
+              <span className="shimmer-gold">كنوز مول CIAR</span>
             </h1>
             <p className="text-muted-foreground mb-8 leading-relaxed">
               قسم س€ لأعضاء النادي فقط ✨<br />
@@ -57,7 +57,7 @@ const Treasures = () => {
             </p>
             <Link to="/auth">
               <Button size="lg" className="bg-gradient-mystic animate-mystic-pulse">
-                ادخل عالم المارد
+                ادخل عالم مول CIAR
               </Button>
             </Link>
           </div>
@@ -70,7 +70,7 @@ const Treasures = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <PageHeader
-        title="🧞 كنوز المارد"
+        title="🧞 كنوز مول CIAR"
         subtitle="عروض حصرية تختفي بانتهاء الوقت — لا تفوّتها يا سيدي"
       />
       <main className="container py-8">

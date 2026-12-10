@@ -58,8 +58,8 @@ const GenieAssistant = () => {
         }),
       });
 
-      if (resp.status === 429) { toast.error("المارد متعب، حاول بعد قليل"); setLoading(false); return; }
-      if (resp.status === 402) { toast.error("نفذت أرصدة المارد"); setLoading(false); return; }
+      if (resp.status === 429) { toast.error("مول CIAR متعب، حاول بعد قليل"); setLoading(false); return; }
+      if (resp.status === 402) { toast.error("نفذت أرصدة مول CIAR"); setLoading(false); return; }
       if (!resp.ok || !resp.body) throw new Error("stream failed");
 
       const reader = resp.body.getReader();
@@ -92,7 +92,7 @@ const GenieAssistant = () => {
       }
     } catch (e) {
       console.error(e);
-      toast.error("تعذّر الوصول للمارد");
+      toast.error("تعذّر الوصول لمول CIAR");
     } finally { setLoading(false); }
   };
 
@@ -104,7 +104,7 @@ const GenieAssistant = () => {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         className="fixed bottom-6 left-6 z-40 h-16 w-16 rounded-full bg-gradient-mystic flex items-center justify-center animate-mystic-pulse"
-        aria-label="خادم المارد"
+        aria-label="خادم مول CIAR"
       >
         <Sparkles className="h-7 w-7 text-accent animate-genie-glow" strokeWidth={2} />
         <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-accent animate-ping" />
@@ -126,7 +126,7 @@ const GenieAssistant = () => {
                   <Wand2 className="h-5 w-5 text-accent" />
                 </div>
                 <div>
-                  <div className="font-display font-bold text-sm">خادم المارد</div>
+                  <div className="font-display font-bold text-sm">خادم مول CIAR</div>
                   <div className="text-[10px] text-muted-foreground">مساعدك الذكي ✨</div>
                 </div>
               </div>
@@ -151,7 +151,7 @@ const GenieAssistant = () => {
               {smartDeals.length > 0 && messages.length <= 1 && (
                 <div className="space-y-2 pt-2">
                   <div className="text-[11px] text-accent font-bold flex items-center gap-1">
-                    <Sparkles className="h-3 w-3" /> كنوز المارد لك اليوم
+                    <Sparkles className="h-3 w-3" /> كنوز مول CIAR لك اليوم
                   </div>
                   {smartDeals.map((d) => (
                     <a key={d.id} href={`/product/${d.id}`} className="flex items-center gap-3 p-2 rounded-xl bg-secondary/50 hover:bg-secondary transition border border-border/50">
@@ -172,7 +172,7 @@ const GenieAssistant = () => {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && askGenie(input)}
-                placeholder="اسأل المارد..."
+                placeholder="اسأل مول CIAR..."
                 className="bg-background/50 border-accent/20"
                 disabled={loading}
               />

@@ -121,7 +121,7 @@ const DICT: Record<string, Record<Lang, string>> = {
   subtotal_base: D("السعر الأساس","Subtotal","Sous-total","Ara toplam","ذیلی کل","Subtotal"),
   smart_shipping: D("التوصيل الذكي","Smart shipping","Livraison intelligente","Akıllı kargo","اسمارٹ ترسیل","Envío inteligente"),
   free_label: D("مجاني ✨","Free ✨","Gratuit ✨","Ücretsiz ✨","مفت ✨","Gratis ✨"),
-  service_fee: D("رسوم خدمة المارد","Service fee","Frais de service","Hizmet bedeli","سروس فیس","Tarifa de servicio"),
+  service_fee: D("رسوم خدمة مول CIAR","Service fee","Frais de service","Hizmet bedeli","سروس فیس","Tarifa de servicio"),
   pilot_tip: D("فوّالة الطيار","Driver tip","Pourboire livreur","Kurye bahşişi","ڈرائیور ٹپ","Propina"),
   total: D("الإجمالي","Total","Total","Toplam","کل","Total"),
   secure_pay_badge: D(

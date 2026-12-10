@@ -13,7 +13,7 @@ const NewArrivals = () => {
   }, []);
   return (
     <div>
-      <PageHeader badge="JUST IN" title="الجديد والمميز" subtitle="أحدث المنتجات التي وصلت لمنصة مارد التفوق" />
+      <PageHeader badge="JUST IN" title="الجديد والمميز" subtitle="أحدث المنتجات التي وصلت لمنصة مول CIAR" />
       <div className="container py-10">
         {loading ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">

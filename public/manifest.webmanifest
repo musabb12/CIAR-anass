@@ -1,7 +1,7 @@
 {
-  "name": "CiAR",
-  "short_name": "CiAR",
-  "description": "€قك الأول إلى عالم التسوق - تسوق من مكانك، معنا مستقبلك أفضل",
+  "name": "مول CIAR",
+  "short_name": "مول CIAR",
+  "description": "مول CIAR — بوابتك إلى عالم التسوق، تسوق من مكانك ومعنا مستقبلك أفضل",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",

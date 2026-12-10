@@ -4,11 +4,11 @@ import { Rocket, Target, Heart, Users } from "lucide-react";
 
 const About = () => (
   <div>
-    <PageHeader badge="ABOUT US" title="من نحن" subtitle="مارد التفوق — €قك الأول إلى عالم التسوق" />
+    <PageHeader badge="ABOUT US" title="من نحن" subtitle="مول CIAR — €قك الأول إلى عالم التسوق" />
     <div className="container py-10 max-w-4xl">
       <Card className="p-8 mb-6">
         <p className="text-lg leading-relaxed text-muted-foreground">
-          <span className="text-gradient-primary font-bold">مارد التفوق</span> منصة يمنية متكاملة تجمع بين التجارة الإلكترونية،
+          <span className="text-gradient-primary font-bold">مول CIAR</span> منصة يمنية متكاملة تجمع بين التجارة الإلكترونية،
           التوصيل الذكي، الوظائف، وخدمات B2B في مكان واحد. نؤمن بأن مستقبلك معنا أفضل — تسوّق من مكانك، وتمتع بتجربة سينمائية لا مثيل لها.
         </p>
       </Card>

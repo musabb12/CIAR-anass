@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button";
 
 const SAMPLE_JOBS = [
   { title: "مهندس تطوير برمجيات", company: "شركة سبأ التقنية", city: "ب€ن", type: "دوام كامل", salary: "650,000 €" },
-  { title: "مدير عمليات لوجستية",  company: "مارد للخدمات اللوجستية",  city: "ميونخ",   type: "دوام كامل", salary: "4.200 €" },
+  { title: "مدير عمليات لوجستية",  company: "مول CIAR للخدمات اللوجستية",  city: "ميونخ",   type: "دوام كامل", salary: "4.200 €" },
   { title: "مصمم جرافيك",         company: "ستوديو نِكسس",      city: "هامبورغ",  type: "عن بعد",   salary: "400,000 €" },
-  { title: "موصِّل دراجة نارية",    company: "مارد التفوق",        city: "ب€ن", type: "بالقطعة", salary: "حسب المهام" },
+  { title: "موصِّل دراجة نارية",    company: "مول CIAR",        city: "ب€ن", type: "بالقطعة", salary: "حسب المهام" },
 ];
 
 const JobBoard = () => {

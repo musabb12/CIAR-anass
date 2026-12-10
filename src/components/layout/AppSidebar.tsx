@@ -28,7 +28,7 @@ const groups = [
   {
     label: "العروض والخدمات",
     items: [
-      { title: "🧞 كنوز المارد", url: "/treasures", icon: Sparkles, highlight: true },
+      { title: "🧞 كنوز مول CIAR", url: "/treasures", icon: Sparkles, highlight: true },
       { title: "العروض الحصرية", url: "/deals", icon: Tag },
       { title: "الجديد والمميز", url: "/new-arrivals", icon: Zap },
       { title: "الأكثر مبيعاً", url: "/bestsellers", icon: Zap },
@@ -119,7 +119,7 @@ export function AppSidebar() {
                 <Hexagon className="h-4 w-4 text-accent absolute inset-0 m-auto" fill="currentColor" />
               </div>
               <div className="leading-tight min-w-0">
-                <div className="font-cyber text-sm font-bold text-gradient-primary truncate">مارد التفوق</div>
+                <div className="font-cyber text-sm font-bold text-gradient-primary truncate">مول CIAR</div>
                 <div className="text-[9px] text-muted-foreground tracking-widest truncate">€قك إلى عالم التسوق</div>
               </div>
             </NavLink>

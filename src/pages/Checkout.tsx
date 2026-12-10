@@ -141,7 +141,7 @@ const Checkout = () => {
       <div className="bg-white border-b border-[#d5d9d9] shadow-sm">
         <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-2 px-3 sm:px-6 py-3">
           <Link to="/" className="text-xl sm:text-2xl font-black tracking-tight text-[#131921] shrink-0">
-            CiAR<span className="text-[#febd69]">.</span>
+            CIAR Mall<span className="text-[#febd69]">.</span>
           </Link>
           <h1 className="text-sm sm:text-lg md:text-xl font-semibold flex items-center gap-2 min-w-0 truncate">
             <span className="truncate">{t("checkout_title")}</span>
@@ -312,7 +312,7 @@ const Checkout = () => {
                 <PlaceOrderBox breakdown={breakdown} count={validItems.length} onSubmit={submitOrder} submitting={submitting} disabled={step < 4} />
               </div>
               <p className="text-[11px] text-[#565959] mt-3 leading-relaxed px-1">
-                By placing your order, you agree to CiAR's <a className="text-[#007185] hover:underline" href="#">privacy notice</a> and <a className="text-[#007185] hover:underline" href="#">conditions of use</a>.
+                By placing your order, you agree to CIAR Mall's <a className="text-[#007185] hover:underline" href="#">privacy notice</a> and <a className="text-[#007185] hover:underline" href="#">conditions of use</a>.
               </p>
             </div>
           </aside>
@@ -332,7 +332,7 @@ const Checkout = () => {
       </div>
 
       <footer className="bg-[#232f3e] text-white text-center text-xs py-6 mt-8 hidden lg:block">
-        <div className="opacity-80">© {new Date().getFullYear()} CiAR — Secure Global Checkout</div>
+        <div className="opacity-80">© {new Date().getFullYear()} CIAR Mall — Secure Global Checkout</div>
       </footer>
     </div>
   );

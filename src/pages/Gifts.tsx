@@ -15,7 +15,7 @@ const Gifts = () => (
             <Sparkles className="absolute -top-4 -right-4 h-24 w-24 text-accent/10 group-hover:rotate-45 transition-transform duration-700" />
             <Gift className="h-10 w-10 text-accent mb-4" />
             <div className="text-3xl font-cyber font-black text-gradient-gold mb-1">{amount.toLocaleString()} €</div>
-            <p className="text-sm text-muted-foreground mb-5">بطاقة هدية رقمية صالحة على كامل منصة مارد التفوق</p>
+            <p className="text-sm text-muted-foreground mb-5">بطاقة هدية رقمية صالحة على كامل منصة مول CIAR</p>
             <Button variant="hero" className="w-full">اشترِ الآن</Button>
           </Card>
         ))}

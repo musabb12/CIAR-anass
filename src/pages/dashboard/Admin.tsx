@@ -202,7 +202,7 @@ const AdminDashboard = () => {
   }, []);
 
   useEffect(() => {
-    document.title = "لوحة التحكم | مارد التفوق";
+    document.title = "لوحة التحكم | مول CIAR";
     const t = setInterval(() => setCurrentTime(new Date()), 1000);
     return () => clearInterval(t);
   }, []);
@@ -473,7 +473,7 @@ const AdminDashboard = () => {
             </div>
             {sidebarOpen && (
               <div className="min-w-0">
-                <div className="font-cyber text-sm font-black tracking-wide">مارد التفوق</div>
+                <div className="font-cyber text-sm font-black tracking-wide">مول CIAR</div>
                 <div className="mt-0.5 text-[10px] tracking-[0.35em] text-slate-400">ADMIN CONSOLE</div>
               </div>
             )}

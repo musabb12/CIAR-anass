@@ -1,4 +1,4 @@
-// بوابات الدفع المتاحة في مارد التفوق
+// بوابات الدفع المتاحة في مول CIAR
 export type GatewayKind =
   | "wallet"
   | "kuraimi"
@@ -26,7 +26,7 @@ export interface Gateway {
 export const GATEWAYS: Gateway[] = [
   {
     id: "wallet",
-    name: "محفظة مارد التفوق",
+    name: "محفظة مول CIAR",
     type: "wallet",
     icon: "💎",
     description: "دفع فوري من €دك المحمي",
@@ -99,7 +99,7 @@ export const GATEWAYS: Gateway[] = [
     icon: "₮",
     description: "تحويل مباشر على شبكة Tron",
     instructions: "أرسل USDT إلى المحفظة التالية",
-    account: "TXyZ...maredTAF...9k2",
+    account: "TXyZ...ciarMALL...9k2",
     color: "from-green-500 to-green-700",
     fee: 0.5,
     available: true,

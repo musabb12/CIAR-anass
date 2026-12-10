@@ -36,11 +36,11 @@ const Navbar = () => {
         <div className="flex items-center gap-2 shrink-0">
           <Link to="/" className="flex items-center gap-2 group">
             <div className={`h-9 w-9 sm:h-10 sm:w-10 rounded-xl overflow-hidden flex items-center justify-center transition-shadow ${scrolled ? "shadow-sm" : "drop-shadow-[0_2px_10px_rgba(120,60,255,0.45)]"}`}>
-              <img src={ciarLogo} alt="شعار CiAR" width={40} height={40} className="h-full w-full object-contain" />
+              <img src={ciarLogo} alt="شعار مول CIAR" width={40} height={40} className="h-full w-full object-contain" />
             </div>
 
             <div className="leading-none min-w-0">
-              <div className={`text-sm sm:text-base font-extrabold tracking-normal ${scrolled ? "text-foreground" : "text-white drop-shadow"}`}>CiAR</div>
+              <div className={`text-sm sm:text-base font-extrabold tracking-normal ${scrolled ? "text-foreground" : "text-white drop-shadow"}`}>مول CIAR</div>
               <div className={`hidden sm:block text-[10px] tracking-normal uppercase whitespace-nowrap ${scrolled ? "text-muted-foreground" : "text-white/70"}`}>Global Commerce</div>
             </div>
           </Link>

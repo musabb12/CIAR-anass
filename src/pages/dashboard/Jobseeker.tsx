@@ -14,14 +14,14 @@ const JobseekerDashboard = () => {
 
   const applications = [
     { job: "مهندس برمجيات Senior",  company: "سبأ التقنية",  status: "review",   date: "منذ يومين", city: "ب€ن" },
-    { job: "مدير تسويق رقمي",        company: "مارد التفوق",  status: "interview", date: "منذ 5 أيام", city: "ميونخ" },
+    { job: "مدير تسويق رقمي",        company: "مول CIAR",  status: "interview", date: "منذ 5 أيام", city: "ميونخ" },
     { job: "محاسب أول",              company: "مجموعة هائل",  status: "rejected",  date: "منذ أسبوع", city: "هامبورغ" },
     { job: "مصمم UX/UI",            company: "Yemen Net",    status: "review",   date: "منذ 3 أيام", city: "ب€ن" },
   ];
 
   const recommendations = [
     { title: "Full-Stack Developer", company: "Sky Tech", salary: "350K €", match: 94 },
-    { title: "Product Manager",      company: "مارد للتقنية", salary: "2.500 €", match: 87 },
+    { title: "Product Manager",      company: "مول CIAR للتقنية", salary: "2.500 €", match: 87 },
     { title: "Data Analyst",         company: "InsightYE", salary: "280K €", match: 82 },
   ];
 
@@ -85,7 +85,7 @@ const JobseekerDashboard = () => {
 
           <div className="glass rounded-2xl p-6 border border-accent/30">
             <h2 className="text-base font-bold mb-3 flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-accent animate-pulse" /> توصيات المارد
+              <Sparkles className="h-4 w-4 text-accent animate-pulse" /> توصيات مول CIAR
             </h2>
             <div className="space-y-2">
               {recommendations.map((r, i) => (

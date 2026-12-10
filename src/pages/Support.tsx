@@ -13,7 +13,7 @@ const Support = () => (
       <div className="space-y-4">
         {[
           { icon: Phone, title: "الهاتف", value: "+967 1 234 567" },
-          { icon: Mail, title: "البريد الإلكتروني", value: "support@mared-altafawoq.ye" },
+          { icon: Mail, title: "البريد الإلكتروني", value: "support@ciar-mall.com" },
           { icon: MessageSquare, title: "الدردشة المباشرة", value: "متاحة 24/7" },
           { icon: MapPin, title: "العنوان", value: "ب€ن — شارع حدة" },
         ].map((c) => (

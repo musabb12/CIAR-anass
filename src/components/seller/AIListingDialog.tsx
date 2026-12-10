@@ -31,7 +31,7 @@ const AIListingDialog = ({ open, onClose, onGenerated }: Props) => {
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
       setPreview(data);
-      toast.success("✨ المارد ولّد بطاقة منتج كاملة!");
+      toast.success("✨ مول CIAR ولّد بطاقة منتج كاملة!");
     } catch (e: any) {
       toast.error(e.message || "تعذّر التوليد");
     } finally {
@@ -53,7 +53,7 @@ const AIListingDialog = ({ open, onClose, onGenerated }: Props) => {
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl">
             <Wand2 className="h-5 w-5 text-accent animate-pulse" />
-            🪄 المارد يولّد لك بطاقة المنتج
+            🪄 مول CIAR يولّد لك بطاقة المنتج
           </DialogTitle>
         </DialogHeader>
 
@@ -76,7 +76,7 @@ const AIListingDialog = ({ open, onClose, onGenerated }: Props) => {
 
           <Button onClick={generate} disabled={loading} variant="gold" className="w-full">
             {loading ? <Loader2 className="h-4 w-4 ms-2 animate-spin" /> : <Sparkles className="h-4 w-4 ms-2" />}
-            {loading ? "المارد يفكر..." : "ولّد البطاقة بقوة المارد"}
+            {loading ? "مول CIAR يفكر..." : "ولّد البطاقة بقوة مول CIAR"}
           </Button>
 
           {preview && (

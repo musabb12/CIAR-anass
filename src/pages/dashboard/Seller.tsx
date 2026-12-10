@@ -178,7 +178,7 @@ const SellerDashboard = ({ embedded = false, storeId: embeddedStoreId }: SellerD
             <Store className="h-10 w-10 text-white" />
           </div>
           <h2 className="text-2xl font-bold mb-2">لا يوجد لديك متجر بعد</h2>
-          <p className="text-muted-foreground mb-6">أنشئ متجرك الأول وابدأ بإضافة منتجاتك للعرض في مارد التفوق</p>
+          <p className="text-muted-foreground mb-6">أنشئ متجرك الأول وابدأ بإضافة منتجاتك للعرض في مول CIAR</p>
           <Button variant="gold" size="lg" onClick={() => setStoreDlg(true)}>
             <Plus className="h-5 w-5 ms-1" /> إنشاء متجري الآن
           </Button>
@@ -191,7 +191,7 @@ const SellerDashboard = ({ embedded = false, storeId: embeddedStoreId }: SellerD
   return wrap(`🏪 ${store.name}`, "مركز قيادة المتجر — إدارة كاملة بطريقة ذكية ومطورة", (
     <>
 
-      <ActionHero show={hero} title={heroTitle} subtitle="تم بنجاح في مارد التفوق" />
+      <ActionHero show={hero} title={heroTitle} subtitle="تم بنجاح في مول CIAR" />
 
       {store.approval_status === "pending" && (
         <div className="glass rounded-xl p-4 mb-5 border border-accent/40 bg-accent/5 flex items-center gap-3">

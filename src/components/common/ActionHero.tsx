@@ -13,7 +13,7 @@ interface Props {
  * انفجار سينمائي ذهبي/بنفسجي يظهر عند نجاح المعاملات الكبرى
  * (تأكيد طلب، تحرير محفظة الإسكرو، ت€ة حساب)
  */
-const ActionHero = ({ show, title = "تم بنجاح!", subtitle = "بإذن المارد", onClose }: Props) => {
+const ActionHero = ({ show, title = "تم بنجاح!", subtitle = "بإذن مول CIAR", onClose }: Props) => {
   return (
     <AnimatePresence>
       {show && (

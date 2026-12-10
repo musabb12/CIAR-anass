@@ -16,7 +16,7 @@ const Deals = () => {
 
   return (
     <div>
-      <PageHeader badge="MEGA DEALS" title="العروض الحصرية" subtitle="خصومات نارية وعروض محدودة من شركاء مارد التفوق — لا تفوّتها">
+      <PageHeader badge="MEGA DEALS" title="العروض الحصرية" subtitle="خصومات نارية وعروض محدودة من شركاء مول CIAR — لا تفوّتها">
         <div className="mt-4 inline-flex items-center gap-2 glass rounded-full px-4 py-2 text-sm">
           <Flame className="h-4 w-4 text-accent animate-pulse" />
           <span className="text-muted-foreground">عروض جديدة كل يوم</span>

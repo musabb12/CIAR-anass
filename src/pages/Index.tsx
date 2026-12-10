@@ -11,10 +11,10 @@ import { useEffect } from "react";
 
 const Index = () => {
   useEffect(() => {
-    document.title = "CiAR — بوابتك إلى عالم التسوق";
+    document.title = "مول CIAR — بوابتك إلى عالم التسوق";
     const meta = document.querySelector('meta[name="description"]') ||
       Object.assign(document.createElement("meta"), { name: "description" });
-    (meta as HTMLMetaElement).content = "CiAR — منصة تجارة عالمية متكاملة: متاجر، توصيل ذكي، محفظة موحّدة، ووظائف وB2B.";
+    (meta as HTMLMetaElement).content = "مول CIAR — منصة تجارة عالمية متكاملة: متاجر، توصيل ذكي، محفظة موحّدة، ووظائف وB2B.";
     if (!meta.parentElement) document.head.appendChild(meta);
   }, []);
 
