@@ -73,7 +73,7 @@ const WalletGuard = ({ children }: Props) => {
           animate={{ opacity: 1, y: 0 }}
           className="glass rounded-3xl p-8 text-center border-2 border-accent/30"
         >
-          <div className="mx-auto h-20 w-20 rounded-full bg-gradient-to-br from-accent to-yellow-600 flex items-center justify-center mb-4 animate-pulse-glow">
+          <div className="mx-auto h-20 w-20 rounded-full bg-gradient-to-br from-accent to-yellow-600 flex items-center justify-center mb-4">
             <ShieldCheck className="h-10 w-10 text-background" />
           </div>
           <h2 className="text-2xl font-black mb-2 text-gradient-primary">

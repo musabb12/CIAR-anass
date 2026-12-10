@@ -55,7 +55,7 @@ const Navbar = () => {
           <div className="hidden sm:block">
             <ThemeToggle onLight={!scrolled} />
           </div>
-          <div className="rounded-full border border-accent/40 bg-accent/5 p-0.5 sm:ps-1 sm:pe-2 sm:py-0.5 sm:me-1 glow-gold shrink-0">
+          <div className="shrink-0 sm:me-1">
             <LanguageSwitcher compact />
           </div>
           {user && (

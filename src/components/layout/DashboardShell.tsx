@@ -49,7 +49,7 @@ const DashboardShell = ({ role, title, subtitle, children }: Props) => {
         <div className="relative rounded-2xl bg-gradient-card border border-border/50 p-6 md:p-8 mb-8 overflow-hidden">
           <div className={`absolute -top-20 -right-20 h-48 w-48 rounded-full blur-3xl ${isGold ? "bg-accent/30" : "bg-primary/30"}`} />
           <div className="relative flex items-center gap-5">
-            <div className={`h-14 w-14 rounded-xl flex items-center justify-center ${isGold ? "bg-accent/15 text-accent" : "bg-primary/15 text-primary"} animate-pulse-glow`}>
+            <div className={`h-14 w-14 rounded-xl flex items-center justify-center ${isGold ? "bg-accent/15 text-accent" : "bg-primary/15 text-primary"} `}>
               <Icon className="h-7 w-7" />
             </div>
             <div>

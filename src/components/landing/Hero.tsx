@@ -1,39 +1,34 @@
-import { ArrowLeft } from "lucide-react";
+import { Search, ArrowLeft, Store as StoreIcon, Package, Grid3X3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { useHeroMedia, HeroMediaItem } from "@/hooks/useHeroMedia";
+import { supabase } from "@/integrations/supabase/client";
 
-const HERO_SLIDE_INTERVAL_MS = 3000;
+const HERO_SLIDE_INTERVAL_MS = 5500;
 
 const FALLBACK_SLIDES: HeroMediaItem[] = [
   {
     id: "fallback-commerce", media_type: "image", url: "/ciar-hero-commerce.jpg", poster_url: null,
-    title: "مول CIAR", subtitle: "منصة تجارية متكاملة للتسوق، المتاجر، التوصيل، والمدفوعات بتجربة حديثة وسلسة.",
-    badge_text: "تجارة حديثة", cta_text: null, cta_url: null,
+    title: "مول CIAR", subtitle: "كل المتاجر التي تحتاجها في مكان واحد — تسوّق، قارن، واطلب بثقة.",
+    badge_text: "مول إلكتروني متكامل", cta_text: null, cta_url: null,
     text_align: "center", text_color: "#FFFFFF",
-    sort_order: 0, is_active: true, overlay_opacity: 0.58, duration_ms: HERO_SLIDE_INTERVAL_MS, effect: "kenburns",
+    sort_order: 0, is_active: true, overlay_opacity: 0.5, duration_ms: HERO_SLIDE_INTERVAL_MS, effect: "fade",
   },
   {
     id: "fallback-delivery", media_type: "image", url: "/ciar-hero-delivery.jpg", poster_url: null,
-    title: "توصيل أسرع", subtitle: "شبكة توصيل ذكية تربط الطلبات والمتاجر والعملاء في تجربة واحدة مباشرة.",
-    badge_text: "شبكة ذكية", cta_text: null, cta_url: null,
+    title: "توصيل لباب بيتك", subtitle: "شبكة توصيل ذكية تربط المتاجر بالعملاء في تجربة واحدة سلسة.",
+    badge_text: "توصيل ذكي", cta_text: null, cta_url: null,
     text_align: "center", text_color: "#FFFFFF",
-    sort_order: 1, is_active: true, overlay_opacity: 0.62, duration_ms: HERO_SLIDE_INTERVAL_MS, effect: "zoom",
+    sort_order: 1, is_active: true, overlay_opacity: 0.5, duration_ms: HERO_SLIDE_INTERVAL_MS, effect: "fade",
   },
   {
     id: "fallback-marketplace", media_type: "image", url: "/ciar-hero-marketplace.jpg", poster_url: null,
-    title: "متاجر ومنتجات", subtitle: "واجهة تسوق راقية تعرض المنتجات والخدمات بطريقة تجارية واضحة واحترافية.",
-    badge_text: "سوق شامل", cta_text: null, cta_url: null,
+    title: "عشرات المتاجر الموثوقة", subtitle: "من الإلكترونيات إلى العطور — متاجر موثّقة بمنتجات أصلية.",
+    badge_text: "متاجر موثّقة", cta_text: null, cta_url: null,
     text_align: "center", text_color: "#FFFFFF",
-    sort_order: 2, is_active: true, overlay_opacity: 0.5, duration_ms: HERO_SLIDE_INTERVAL_MS, effect: "kenburns",
-  },
-  {
-    id: "fallback-global", media_type: "image", url: "/ciar-hero-global.jpg", poster_url: null,
-    title: "تجارة عالمية", subtitle: "حلول B2B وربط تجاري عالمي بمنظومة رقمية واحدة قابلة للتوسع.",
-    badge_text: "B2B عالمي", cta_text: null, cta_url: null,
-    text_align: "center", text_color: "#FFFFFF",
-    sort_order: 3, is_active: true, overlay_opacity: 0.64, duration_ms: HERO_SLIDE_INTERVAL_MS, effect: "kenburns",
+    sort_order: 2, is_active: true, overlay_opacity: 0.55, duration_ms: HERO_SLIDE_INTERVAL_MS, effect: "fade",
   },
 ];
 
@@ -41,11 +36,13 @@ const Hero = () => {
   const navigate = useNavigate();
   const { items } = useHeroMedia();
   const [idx, setIdx] = useState(0);
+  const [query, setQuery] = useState("");
+  const [chips, setChips] = useState<{ id: string; name_ar: string | null; slug: string | null }[]>([]);
+  const [stats, setStats] = useState({ stores: 0, products: 0, categories: 0 });
 
   const slides = useMemo(() => (items.length > 0 ? items : FALLBACK_SLIDES), [items]);
   const current = slides[idx % slides.length];
 
-  // Lazy-preload only current + next image
   useEffect(() => {
     const next = slides[(idx + 1) % slides.length];
     if (next?.media_type === "image") {
@@ -59,36 +56,40 @@ const Hero = () => {
     setIdx((i) => (slides.length ? i % slides.length : 0));
   }, [slides.length]);
 
-  // Smooth auto-cycle using each slide's admin-configured duration, with 3s as the safe minimum
   useEffect(() => {
-    if (slides.length < 2) return;
-    if (current.media_type === "video") return;
-    const slideDuration = Math.max(current.duration_ms || HERO_SLIDE_INTERVAL_MS, HERO_SLIDE_INTERVAL_MS);
+    if (slides.length < 2 || current.media_type === "video") return;
+    const slideDuration = Math.max(current.duration_ms || HERO_SLIDE_INTERVAL_MS, 3500);
     const t = window.setTimeout(() => setIdx((i) => (i + 1) % slides.length), slideDuration);
     return () => clearTimeout(t);
   }, [idx, slides.length, current.media_type, current.duration_ms]);
 
-  const effectClass = (e: string) =>
-    e === "zoom" ? "animate-hero-zoom" : e === "fade" ? "" : "animate-hero-kenburns";
+  useEffect(() => {
+    supabase.from("categories").select("id, name_ar, slug").in("slug", [
+      "electronics", "fashion", "beauty", "home", "food", "sports",
+    ]).order("display_order").then(({ data }) => setChips(data ?? []));
+    Promise.all([
+      supabase.from("stores").select("id", { count: "exact", head: true }).eq("is_active", true),
+      supabase.from("products").select("id", { count: "exact", head: true }).eq("is_active", true),
+      supabase.from("categories").select("id", { count: "exact", head: true }),
+    ]).then(([s, p, c]) => setStats({ stores: s.count ?? 0, products: p.count ?? 0, categories: c.count ?? 0 }));
+  }, []);
 
-  const alignClass =
-    current.text_align === "start" ? "items-start text-start"
-    : current.text_align === "end" ? "items-end text-end"
-    : "items-center text-center";
+  const submitSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    navigate(query.trim() ? `/shop?q=${encodeURIComponent(query.trim())}` : "/shop");
+  };
 
   return (
-    <section className="relative min-h-screen pt-16 overflow-hidden bg-foreground">
-      {/* Cross-fade slideshow — every layer rendered, opacity drives transition */}
+    <section className="relative min-h-[78vh] overflow-hidden bg-slate-950 pt-16">
+      {/* Slideshow — gentle cross-fade only, no zoom/kenburns */}
       <div className="absolute inset-0">
         {slides.map((s, i) => {
           const active = i === idx;
-          const isNext = i === (idx + 1) % slides.length;
-          const shouldRender = active || isNext || i === (idx - 1 + slides.length) % slides.length;
-          if (!shouldRender) return null;
+          if (!(active || i === (idx + 1) % slides.length || i === (idx - 1 + slides.length) % slides.length)) return null;
           return (
             <div
               key={s.id}
-              className="absolute inset-0 transition-opacity duration-[1600ms] ease-out"
+              className="absolute inset-0 transition-opacity duration-1000 ease-out"
               style={{ opacity: active ? 1 : 0, zIndex: active ? 2 : 1 }}
               aria-hidden={!active}
             >
@@ -106,31 +107,30 @@ const Hero = () => {
                   alt={s.title || "مول CIAR"}
                   loading={active ? "eager" : "lazy"}
                   decoding="async"
-                  className={`h-full w-full object-cover object-center ${active ? effectClass(s.effect) : ""}`}
+                  className="h-full w-full object-cover object-center"
                 />
               )}
             </div>
           );
         })}
 
-        {/* Cinematic gradient overlay — readable text without washing out the image */}
+        {/* Soft overlay — image fades into page background */}
         <div
           className="absolute inset-0 z-[3] pointer-events-none"
           style={{
             background:
-              `linear-gradient(180deg, hsl(222 47% 6% / ${0.15 + (current.overlay_opacity ?? 0.45) * 0.35}) 0%, hsl(222 47% 6% / ${0.35 + (current.overlay_opacity ?? 0.45) * 0.45}) 60%, hsl(222 47% 6% / 0.85) 100%)`,
+              `linear-gradient(180deg, hsl(222 47% 6% / 0.35) 0%, hsl(222 47% 6% / ${0.3 + (current.overlay_opacity ?? 0.45) * 0.3}) 55%, hsl(var(--background)) 100%)`,
           }}
         />
 
-        {/* Slide indicators */}
         {slides.length > 1 && (
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
             {slides.map((s, i) => (
               <button
                 key={s.id}
                 onClick={() => setIdx(i)}
-                aria-label={`خلفية ${i + 1}`}
-                className={`h-1 rounded-full transition-all duration-700 ${i === idx ? "w-10 bg-white" : "w-2 bg-white/40 hover:bg-white/70"}`}
+                aria-label={`شريحة ${i + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-500 ${i === idx ? "w-8 bg-white" : "w-1.5 bg-white/40 hover:bg-white/70"}`}
               />
             ))}
           </div>
@@ -138,54 +138,101 @@ const Hero = () => {
       </div>
 
       {/* Foreground content */}
-      <div className="container relative z-10 flex min-h-[calc(100vh-4rem)] flex-col justify-end pb-24 md:pb-32 pt-20 text-white">
-        <div className={`flex flex-col gap-5 max-w-3xl ${alignClass}`} style={{ color: current.text_color || "#FFFFFF" }}>
+      <div className="container relative z-10 flex min-h-[calc(78vh-4rem)] flex-col items-center justify-center gap-6 pb-16 pt-10 text-center text-white">
+        <motion.div
+          key={current.id}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="flex flex-col items-center gap-4"
+        >
           {current.badge_text && (
-            <span className="inline-flex self-start items-center gap-2 rounded-full glass-on-image px-4 py-1.5 text-xs font-semibold tracking-wide">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold backdrop-blur-md ring-1 ring-white/20">
               {current.badge_text}
             </span>
           )}
-
-          <h1
-            className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] drop-shadow-[0_2px_24px_rgba(0,0,0,0.45)]"
-            style={{ fontFamily: "'Plus Jakarta Sans', 'Tajawal', sans-serif" }}
-          >
-            {current.title || "تسوّق العالم من مكانك"}
+          <h1 className="max-w-3xl text-4xl font-black leading-[1.1] md:text-6xl">
+            {current.title || "مول CIAR"}
           </h1>
-
-          <p className="text-base md:text-lg lg:text-xl max-w-2xl opacity-95 leading-relaxed drop-shadow-md">
-            {current.subtitle || "منصة مول CIAR التجارية المتكاملة — متاجر، توصيل ذكي، محفظة موحّدة، و B2B عالمي. تجربة أنيقة بمستوى عالمي."}
+          <p className="max-w-2xl text-sm leading-relaxed text-white/85 md:text-lg">
+            {current.subtitle || "كل المتاجر التي تحتاجها في مكان واحد."}
           </p>
+        </motion.div>
 
-          <div className="flex flex-wrap items-center gap-3 mt-2">
-            {current.cta_text && current.cta_url ? (
-              <a
-                href={current.cta_url}
-                className="inline-flex items-center gap-2 rounded-full bg-accent text-accent-foreground px-7 py-3.5 font-bold text-sm hover:scale-[1.03] transition shadow-gold"
-              >
-                {current.cta_text} <ArrowLeft className="h-4 w-4" />
-              </a>
-            ) : (
-              <>
-                <Button
-                  size="lg"
-                  className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 px-7 h-12 font-bold shadow-gold"
-                  onClick={() => navigate("/shop")}
-                >
-                  ابدأ التسوّق
-                  <ArrowLeft className="h-4 w-4" />
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="rounded-full px-7 h-12 font-semibold bg-white/10 text-white border-white/40 hover:bg-white/20 hover:text-white backdrop-blur"
-                  onClick={() => navigate("/auth?mode=signup")}
-                >
-                  ادخل المنظومة
-                </Button>
-              </>
-            )}
+        {/* Search-first bar — the mall entry point */}
+        <motion.form
+          onSubmit={submitSearch}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
+          className="w-full max-w-xl"
+        >
+          <div className="flex items-center gap-2 rounded-2xl bg-white p-1.5 shadow-2xl shadow-black/30 ring-1 ring-black/5">
+            <Search className="ms-3 h-5 w-5 shrink-0 text-slate-400" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="ابحث عن منتج، متجر، أو فئة..."
+              className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400 md:text-base"
+            />
+            <button
+              type="submit"
+              className="shrink-0 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-600 md:px-7"
+            >
+              ابحث
+            </button>
           </div>
+        </motion.form>
+
+        {/* Quick categories */}
+        {chips.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="flex flex-wrap items-center justify-center gap-2"
+          >
+            <span className="text-xs text-white/60">شائع:</span>
+            {chips.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => navigate(c.slug ? `/category/${c.slug}` : "/categories")}
+                className="rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-medium text-white backdrop-blur transition hover:bg-white/20"
+              >
+                {c.name_ar}
+              </button>
+            ))}
+          </motion.div>
+        )}
+
+        {/* Live stats strip */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.45 }}
+          className="mt-2 flex items-center gap-5 text-xs text-white/75 md:gap-8 md:text-sm"
+        >
+          <span className="flex items-center gap-1.5"><StoreIcon className="h-4 w-4 text-emerald-300" /> <b className="text-white">{stats.stores}</b> متجر</span>
+          <span className="flex items-center gap-1.5"><Package className="h-4 w-4 text-emerald-300" /> <b className="text-white">{stats.products}</b> منتج</span>
+          <span className="flex items-center gap-1.5"><Grid3X3 className="h-4 w-4 text-emerald-300" /> <b className="text-white">{stats.categories}</b> فئة</span>
+        </motion.div>
+
+        <div className="mt-1 flex flex-wrap items-center justify-center gap-3">
+          <Button
+            size="lg"
+            className="h-11 rounded-full bg-emerald-500 px-7 font-bold text-white shadow-lg shadow-emerald-500/30 hover:bg-emerald-600"
+            onClick={() => navigate("/shop")}
+          >
+            ابدأ التسوّق <ArrowLeft className="h-4 w-4" />
+          </Button>
+          <Button
+            size="lg"
+            variant="outline"
+            className="h-11 rounded-full border-white/30 bg-white/10 px-7 font-semibold text-white backdrop-blur hover:bg-white/20 hover:text-white"
+            onClick={() => navigate("/stores")}
+          >
+            تصفّح المتاجر
+          </Button>
         </div>
       </div>
     </section>

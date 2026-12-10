@@ -105,7 +105,7 @@ const OrderDetail = () => {
         {escrowActive && isOwner && (
           <div className="glass-gold rounded-2xl p-6 mb-6 border-2 border-accent/40">
             <div className="flex items-start gap-4 flex-wrap md:flex-nowrap">
-              <div className="h-12 w-12 rounded-full bg-gradient-mystic flex items-center justify-center shrink-0 animate-mystic-pulse">
+              <div className="h-12 w-12 rounded-full bg-gradient-mystic flex items-center justify-center shrink-0">
                 <Shield className="h-6 w-6 text-accent" />
               </div>
               <div className="flex-1 min-w-0">

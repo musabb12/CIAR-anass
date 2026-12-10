@@ -82,7 +82,7 @@ const Auth = () => {
       >
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-2 mb-4">
-            <Hexagon className="h-10 w-10 text-primary animate-pulse-glow" strokeWidth={1.5} />
+            <Hexagon className="h-10 w-10 text-primary" strokeWidth={1.5} />
           </Link>
           <h1 className="font-cyber text-2xl font-black text-gradient-primary mb-1">مول CIAR</h1>
           <p className="text-sm text-muted-foreground">{mode === "login" ? "ادخل المنظومة" : "انضم إلى المنظومة"}</p>

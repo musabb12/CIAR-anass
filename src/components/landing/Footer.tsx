@@ -1,41 +1,68 @@
+import { Link } from "react-router-dom";
 import { Hexagon } from "lucide-react";
 
+const COLS = [
+  {
+    title: "المول",
+    links: [
+      { label: "المتجر", to: "/shop" },
+      { label: "دليل المتاجر", to: "/stores" },
+      { label: "العروض", to: "/deals" },
+      { label: "الجديد", to: "/new-arrivals" },
+    ],
+  },
+  {
+    title: "الحساب",
+    links: [
+      { label: "تسجيل الدخول", to: "/auth" },
+      { label: "إنشاء حساب", to: "/auth?mode=signup" },
+      { label: "المحفظة", to: "/wallet" },
+      { label: "طلباتي", to: "/orders" },
+    ],
+  },
+  {
+    title: "الدعم",
+    links: [
+      { label: "مركز المساعدة", to: "/support" },
+      { label: "من نحن", to: "/about" },
+      { label: "تتبع الطلب", to: "/tracking" },
+      { label: "الوظائف", to: "/jobs" },
+    ],
+  },
+];
+
 const Footer = () => (
-  <footer className="border-t border-border/50 py-12 mt-12">
+  <footer className="mt-6 border-t border-border/50 bg-card/50 py-12">
     <div className="container">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+      <div className="grid grid-cols-2 gap-8 pb-10 md:grid-cols-5">
         <div className="col-span-2">
-          <div className="flex items-center gap-2 mb-3">
-            <Hexagon className="h-7 w-7 text-primary" strokeWidth={1.5} />
+          <div className="mb-3 flex items-center gap-2">
+            <Hexagon className="h-7 w-7 text-emerald-500" strokeWidth={1.5} />
             <div>
               <div className="font-cyber font-bold text-gradient-primary">مول CIAR</div>
-              <div className="text-[10px] text-muted-foreground tracking-widest">€قك إلى عالم التسوق</div>
+              <div className="text-[10px] tracking-widest text-muted-foreground">GLOBAL COMMERCE</div>
             </div>
           </div>
-          <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
-            تسوّق من مكانك مع مول CIAR — منظومة متكاملة للتجارة، التوصيل، الوظائف وB2B في ألمانيا. معنا مستقبلك أفضل.
+          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+            مول CIAR — عالم التسوق في مكان واحد. متاجر موثّقة، توصيل ذكي، ومحفظة موحّدة لتجربة شراء سلسة وآمنة.
           </p>
         </div>
-        <div>
-          <h4 className="font-bold mb-3 text-sm">المنصة</h4>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><a href="#roles" className="hover:text-primary transition-colors">الأدوار</a></li>
-            <li><a href="#features" className="hover:text-primary transition-colors">المنظومة</a></li>
-            <li><a href="#pricing" className="hover:text-primary transition-colors">التسعير</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-bold mb-3 text-sm">الموارد</h4>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><a href="#jobs" className="hover:text-primary transition-colors">الوظائف</a></li>
-            <li><a href="#b2b" className="hover:text-primary transition-colors">B2B</a></li>
-            <li><a href="/auth" className="hover:text-primary transition-colors">دخول</a></li>
-          </ul>
-        </div>
+        {COLS.map((col) => (
+          <div key={col.title}>
+            <h4 className="mb-3 text-sm font-bold">{col.title}</h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              {col.links.map((l) => (
+                <li key={l.to + l.label}>
+                  <Link to={l.to} className="transition-colors hover:text-emerald-500">{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-      <div className="pt-6 border-t border-border/50 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-        <div>© {new Date().getFullYear()} مول CIAR. كل الحقوق محفوظة.</div>
-        <div className="font-cyber tracking-widest">v1.0 // معنا مستقبلك أفضل</div>
+      <div className="flex flex-col items-center justify-between gap-3 border-t border-border/50 pt-6 text-xs text-muted-foreground md:flex-row">
+        <div>© {new Date().getFullYear()} مول CIAR — كل الحقوق محفوظة.</div>
+        <div>معنا مستقبلك أفضل</div>
       </div>
     </div>
   </footer>

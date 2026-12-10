@@ -47,7 +47,7 @@ const Treasures = () => {
         <Navbar />
         <main className="container py-20 max-w-2xl mx-auto text-center">
           <div className="glass-gold rounded-3xl p-12">
-            <Lock className="h-20 w-20 text-accent mx-auto mb-6 animate-genie-glow" />
+            <Lock className="h-20 w-20 text-accent mx-auto mb-6" />
             <h1 className="font-display text-4xl font-black mb-4">
               <span className="shimmer-gold">كنوز مول CIAR</span>
             </h1>
@@ -56,7 +56,7 @@ const Treasures = () => {
               عروض حصرية تظهر وتختفي بسرعة. سجّل دخولك لتفتح الخزينة.
             </p>
             <Link to="/auth">
-              <Button size="lg" className="bg-gradient-mystic animate-mystic-pulse">
+              <Button size="lg" className="bg-gradient-mystic">
                 ادخل عالم مول CIAR
               </Button>
             </Link>

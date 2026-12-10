@@ -14,6 +14,7 @@ import Index from "./pages/Index.tsx";
 import Auth from "./pages/Auth.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Shop from "./pages/Shop";
+import Stores from "./pages/Stores";
 import ProductDetail from "./pages/ProductDetail";
 import StoreDetail from "./pages/StoreDetail";
 import Cart from "./pages/Cart";
@@ -68,6 +69,7 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/shop" element={<Shop />} />
+              <Route path="/stores" element={<Stores />} />
               <Route path="/product/:id" element={<ProductDetail />} />
               <Route path="/store/:id" element={<StoreDetail />} />
               <Route path="/jobs" element={<Jobs />} />

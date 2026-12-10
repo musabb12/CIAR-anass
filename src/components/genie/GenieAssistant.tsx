@@ -103,12 +103,10 @@ const GenieAssistant = () => {
         onClick={() => setOpen(true)}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
-        className="fixed bottom-6 left-6 z-40 h-16 w-16 rounded-full bg-gradient-mystic flex items-center justify-center animate-mystic-pulse"
+        className="fixed bottom-6 left-6 z-40 h-16 w-16 rounded-full bg-gradient-mystic flex items-center justify-center shadow-lg shadow-primary/30 transition-shadow hover:shadow-xl hover:shadow-primary/40"
         aria-label="خادم مول CIAR"
       >
-        <Sparkles className="h-7 w-7 text-accent animate-genie-glow" strokeWidth={2} />
-        <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-accent animate-ping" />
-        <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-accent" />
+        <Sparkles className="h-7 w-7 text-accent" strokeWidth={2} />
       </motion.button>
 
       <AnimatePresence>

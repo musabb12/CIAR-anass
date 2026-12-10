@@ -1,13 +1,18 @@
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/landing/Hero";
-import Roles from "@/components/landing/Roles";
-import Features from "@/components/landing/Features";
-import PricingEngine from "@/components/landing/PricingEngine";
-import JobBoard from "@/components/landing/JobBoard";
-import B2BHub from "@/components/landing/B2BHub";
-import NearbySection from "@/components/landing/NearbySection";
+import CategoryStrip from "@/components/landing/CategoryStrip";
+import MallStores from "@/components/landing/MallStores";
+import ProductRows from "@/components/landing/ProductRows";
 import Footer from "@/components/landing/Footer";
 import { useEffect } from "react";
+import { Truck, ShieldCheck, RotateCcw, BadgePercent } from "lucide-react";
+
+const TRUST = [
+  { icon: Truck, label: "توصيل سريع", sub: "لكل المتاجر في المول" },
+  { icon: ShieldCheck, label: "متاجر موثّقة", sub: "اعتماد رسمي لكل بائع" },
+  { icon: RotateCcw, label: "إرجاع سهل", sub: "سياسة استرجاع مرنة" },
+  { icon: BadgePercent, label: "عروض يومية", sub: "خصومات حقيقية من المتاجر" },
+];
 
 const Index = () => {
   useEffect(() => {
@@ -22,12 +27,27 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <Hero />
-      <NearbySection />
-      <Roles />
-      <Features />
-      <PricingEngine />
-      <JobBoard />
-      <B2BHub />
+      <CategoryStrip />
+      <MallStores />
+      <ProductRows />
+
+      {/* Trust strip */}
+      <section className="border-t border-border/50 py-10">
+        <div className="container grid grid-cols-2 gap-4 md:grid-cols-4">
+          {TRUST.map((t) => (
+            <div key={t.label} className="flex items-center gap-3 rounded-2xl border border-border/60 bg-card p-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <t.icon className="h-5 w-5" />
+              </span>
+              <div>
+                <div className="text-sm font-bold text-foreground">{t.label}</div>
+                <div className="text-[11px] text-muted-foreground">{t.sub}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <Footer />
     </div>
   );
