@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import ciarLogo from "@/assets/ciar-logo.png";
 
 const COLS = [
   {
@@ -38,12 +37,9 @@ const Footer = () => (
     <div className="container relative">
       <div className="grid grid-cols-2 gap-10 pb-10 md:grid-cols-5">
         <div className="col-span-2">
-          <div className="mb-4 flex items-center gap-3">
-            <img src={ciarLogo} alt="شعار مول CIAR" className="h-10 w-10 object-contain" />
-            <div>
-              <div className="font-display text-lg font-bold text-gradient-gold">مول CIAR</div>
-              <div className="text-[10px] tracking-[0.3em] text-amber-200/50">GLOBAL COMMERCE</div>
-            </div>
+          <div className="mb-4">
+            <span className="brand-logo-text text-3xl">CIAR</span>
+            <div className="mt-3 text-[10px] tracking-[0.35em] text-amber-200/50">MALL · GLOBAL COMMERCE</div>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-400">
             مول CIAR — عالم التسوق في مكان واحد. متاجر موثّقة، توصيل ذكي، ومحفظة موحّدة لتجربة شراء سلسة وآمنة.

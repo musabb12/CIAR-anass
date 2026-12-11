@@ -8,7 +8,6 @@ import { ROLES } from "@/lib/roles";
 import { supabase } from "@/integrations/supabase/client";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 import ThemeToggle from "@/components/common/ThemeToggle";
-import ciarLogo from "@/assets/ciar-logo.png";
 
 const NAV_LINKS = [
   { label: "المتجر", to: "/shop" },
@@ -44,15 +43,11 @@ const Navbar = () => {
     <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "glass border-b border-border/60 shadow-sm" : "bg-transparent border-b border-transparent"}`}>
       <div className="container relative flex h-16 items-center justify-between gap-2 overflow-hidden">
         <div className="flex items-center gap-2 shrink-0">
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className={`h-9 w-9 sm:h-10 sm:w-10 rounded-xl overflow-hidden flex items-center justify-center transition-shadow ${scrolled ? "shadow-sm" : "drop-shadow-[0_2px_10px_rgba(220,170,40,0.5)]"}`}>
-              <img src={ciarLogo} alt="شعار مول CIAR" width={40} height={40} className="h-full w-full object-contain" />
-            </div>
-
-            <div className="leading-none min-w-0">
-              <div className={`text-sm sm:text-base font-extrabold tracking-normal ${scrolled ? "text-foreground" : "text-white drop-shadow"}`}>مول CIAR</div>
-              <div className={`hidden sm:block text-[10px] tracking-normal uppercase whitespace-nowrap ${scrolled ? "text-muted-foreground" : "text-white/70"}`}>Global Commerce</div>
-            </div>
+          <Link to="/" className="flex items-baseline gap-2 group">
+            <span className={`brand-logo-text text-xl sm:text-2xl ${scrolled ? "" : "brand-logo-on-dark"}`}>CIAR</span>
+            <span className={`hidden font-display text-[11px] font-semibold tracking-wide sm:block ${scrolled ? "text-muted-foreground" : "text-white/65"}`}>
+              مـول
+            </span>
           </Link>
         </div>
 

@@ -125,7 +125,7 @@ const Hero = () => {
           className="absolute inset-0 z-[3] pointer-events-none"
           style={{
             background:
-              `linear-gradient(180deg, hsl(230 32% 7% / 0.45) 0%, hsl(230 32% 7% / ${0.35 + (current.overlay_opacity ?? 0.45) * 0.3}) 55%, hsl(var(--background)) 100%)`,
+              `linear-gradient(180deg, hsl(230 32% 7% / 0.28) 0%, hsl(230 32% 7% / ${0.15 + (current.overlay_opacity ?? 0.45) * 0.2}) 55%, hsl(var(--background)) 100%)`,
           }}
         />
 
