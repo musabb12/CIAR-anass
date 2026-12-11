@@ -1,6 +1,6 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { LogOut, LayoutDashboard, ShoppingCart, Heart, Bell, Wallet, User, Store, Briefcase, Menu } from "lucide-react";
+import { LogOut, LayoutDashboard, ShoppingCart, Heart, Bell, Wallet, User, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { useCart } from "@/hooks/useCart";
@@ -10,10 +10,20 @@ import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 import ThemeToggle from "@/components/common/ThemeToggle";
 import ciarLogo from "@/assets/ciar-logo.png";
 
+const NAV_LINKS = [
+  { label: "المتجر", to: "/shop" },
+  { label: "المتاجر", to: "/stores" },
+  { label: "الفئات", to: "/categories" },
+  { label: "العروض", to: "/deals" },
+  { label: "الجديد", to: "/new-arrivals" },
+  { label: "الوظائف", to: "/jobs" },
+];
+
 const Navbar = () => {
   const { user, roles, signOut } = useAuth();
   const { count } = useCart();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [unread, setUnread] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const primaryRolePath = ROLES.find((r) => roles.includes(r.id))?.path ?? "/auth";
@@ -32,7 +42,7 @@ const Navbar = () => {
 
   return (
     <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "glass border-b border-border/60 shadow-sm" : "bg-transparent border-b border-transparent"}`}>
-      <div className="container flex h-14 sm:h-16 items-center justify-between gap-2 overflow-hidden">
+      <div className="container relative flex h-16 items-center justify-between gap-2 overflow-hidden">
         <div className="flex items-center gap-2 shrink-0">
           <Link to="/" className="flex items-center gap-2 group">
             <div className={`h-9 w-9 sm:h-10 sm:w-10 rounded-xl overflow-hidden flex items-center justify-center transition-shadow ${scrolled ? "shadow-sm" : "drop-shadow-[0_2px_10px_rgba(220,170,40,0.5)]"}`}>
@@ -46,9 +56,28 @@ const Navbar = () => {
           </Link>
         </div>
 
-        <nav className="hidden lg:flex items-center gap-6 text-sm">
-          <Link to="/shop" className="text-muted-foreground hover:text-primary transition flex items-center gap-1"><Store className="h-4 w-4" /> المتجر</Link>
-          <Link to="/jobs" className="text-muted-foreground hover:text-primary transition flex items-center gap-1"><Briefcase className="h-4 w-4" /> الوظائف</Link>
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex">
+          {NAV_LINKS.map((l) => {
+            const active = pathname === l.to || pathname.startsWith(l.to + "/");
+            return (
+              <Link
+                key={l.to}
+                to={l.to}
+                className={`group relative py-2 text-sm font-semibold tracking-wide transition-colors duration-300 ${
+                  active
+                    ? scrolled ? "text-primary" : "text-amber-300"
+                    : scrolled ? "text-foreground/75 hover:text-foreground" : "text-white/80 hover:text-white"
+                }`}
+              >
+                {l.label}
+                <span
+                  className={`absolute -bottom-0.5 right-0 h-[2px] rounded-full bg-gradient-to-l from-amber-300 via-amber-400 to-yellow-500 transition-all duration-300 ease-out ${
+                    active ? "w-full shadow-[0_0_10px_rgba(251,191,36,0.7)]" : "w-0 group-hover:w-full group-hover:shadow-[0_0_10px_rgba(251,191,36,0.7)]"
+                  }`}
+                />
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex min-w-0 items-center justify-end gap-0.5 sm:gap-1">
