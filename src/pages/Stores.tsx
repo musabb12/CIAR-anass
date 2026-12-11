@@ -15,7 +15,7 @@ const Stores = () => {
     document.title = "دليل المتاجر | مول CIAR";
     supabase
       .from("stores")
-      .select("id,name,slug,logo_url,cover_url,city,rating,total_sales,is_verified,theme_color")
+      .select("id,name,slug,logo_url,cover_url,city,rating,total_sales,is_verified,is_featured,theme_color")
       .eq("is_active", true)
       .eq("approval_status", "approved")
       .eq("suspended", false)

@@ -33,6 +33,7 @@ const ProductCard = ({ product }: Props) => {
           src={product.images?.[0] ?? "/placeholder.svg"}
           alt={product.name}
           loading="lazy"
+          onError={(e) => { const t = e.currentTarget; if (!t.src.endsWith("/placeholder.svg")) t.src = "/placeholder.svg"; }}
           className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         {hasDiscount && (

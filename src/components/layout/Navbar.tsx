@@ -40,8 +40,16 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled ? "glass border-b border-border/60 shadow-sm" : "bg-transparent border-b border-transparent"}`}>
-      <div className="container relative flex h-16 items-center justify-between gap-2 overflow-hidden">
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? "glass border-b border-primary/15 shadow-[0_4px_30px_-8px_hsl(42_85%_48%/0.25)]"
+          : "bg-transparent border-b border-transparent"
+      }`}
+    >
+      {/* hairline gold glow when pinned */}
+      <div className={`glow-line-gold absolute inset-x-0 bottom-0 transition-opacity duration-500 ${scrolled ? "opacity-60" : "opacity-0"}`} />
+      <div className={`container relative flex items-center justify-between gap-2 overflow-hidden transition-all duration-500 ${scrolled ? "h-14" : "h-16"}`}>
         <div className="flex items-center gap-2 shrink-0">
           <Link to="/" className="flex items-baseline gap-2 group">
             <span className={`brand-logo-text text-xl sm:text-2xl ${scrolled ? "" : "brand-logo-on-dark"}`}>CIAR</span>

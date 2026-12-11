@@ -9,14 +9,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-primary/40 bg-background/40 backdrop-blur hover:bg-primary/10 hover:border-primary text-foreground",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-primary/10 hover:text-primary",
-        link: "text-primary underline-offset-4 hover:underline",
-        hero: "bg-gradient-primary text-primary-foreground font-bold shadow-[0_0_25px_hsl(var(--primary)/0.5)] hover:shadow-[0_0_40px_hsl(var(--primary)/0.8)] hover:scale-[1.03] transition-all duration-300",
-        gold: "bg-gradient-gold text-accent-foreground font-bold shadow-[0_0_25px_hsl(var(--accent)/0.5)] hover:shadow-[0_0_40px_hsl(var(--accent)/0.8)] hover:scale-[1.03] transition-all duration-300",
+        default: "relative overflow-hidden bg-primary text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[0_8px_25px_-6px_hsl(var(--primary)/0.5)] after:absolute after:inset-0 after:translate-x-[120%] after:bg-gradient-to-l after:from-transparent after:via-white/25 after:to-transparent after:transition-transform after:duration-700 hover:after:-translate-x-[120%]",
+        destructive: "bg-destructive text-destructive-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-destructive/90 hover:shadow-[0_8px_25px_-6px_hsl(var(--destructive)/0.5)]",
+        outline: "border border-primary/40 bg-background/40 backdrop-blur text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/10 hover:border-primary hover:shadow-[0_8px_25px_-8px_hsl(var(--primary)/0.4)]",
+        secondary: "bg-secondary text-secondary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary/80 hover:shadow-sm",
+        ghost: "transition-colors duration-300 hover:bg-primary/10 hover:text-primary",
+        link: "text-primary underline-offset-4 transition-colors hover:underline",
+        hero: "relative overflow-hidden bg-gradient-primary text-primary-foreground font-bold shadow-[0_0_25px_hsl(var(--primary)/0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_40px_hsl(var(--primary)/0.8)] after:absolute after:inset-0 after:translate-x-[120%] after:bg-gradient-to-l after:from-transparent after:via-white/25 after:to-transparent after:transition-transform after:duration-700 hover:after:-translate-x-[120%]",
+        gold: "relative overflow-hidden bg-gradient-gold text-accent-foreground font-bold shadow-[0_0_25px_hsl(var(--accent)/0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_40px_hsl(var(--accent)/0.8)] after:absolute after:inset-0 after:translate-x-[120%] after:bg-gradient-to-l after:from-transparent after:via-white/30 after:to-transparent after:transition-transform after:duration-700 hover:after:-translate-x-[120%]",
         cyber: "border border-primary/50 bg-primary/5 text-primary font-cyber hover:bg-primary/15 hover:border-primary hover:shadow-[0_0_20px_hsl(var(--primary)/0.4)]",
       },
       size: {
