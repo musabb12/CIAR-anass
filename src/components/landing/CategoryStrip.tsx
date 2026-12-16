@@ -78,7 +78,7 @@ const CategoryStrip = () => {
     <section className="relative py-10 md:py-14">
       <div className="dot-pattern pointer-events-none absolute inset-0 opacity-30" />
       <div className="container relative">
-        <SectionHeader title="تسوّق حسب الفئة" linkTo="/categories" linkLabel="كل الفئات" />
+        <SectionHeader title="تسوّق حسب القسم" linkTo="/categories" linkLabel="كل الأقسام" />
       </div>
 
       <div className="relative">

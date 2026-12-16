@@ -45,7 +45,7 @@ const StoreSetupDialog = ({ open, onClose, store, onSaved }: Props) => {
   const save = async () => {
     if (!user) return;
     if (!form.name.trim()) { toast.error("اسم المتجر مطلوب"); return; }
-    if (!form.category_id) { toast.error("اختر فئة المتجر"); return; }
+    if (!form.category_id) { toast.error("اختر قسم المتجر"); return; }
     setSaving(true);
     const payload = {
       owner_id: user.id,
@@ -95,9 +95,9 @@ const StoreSetupDialog = ({ open, onClose, store, onSaved }: Props) => {
           </div>
           <div><Label>وصف المتجر</Label><Textarea rows={3} value={form.description} onChange={(e) => set("description", e.target.value)} /></div>
           <div>
-            <Label>فئة المتجر *</Label>
+            <Label>قسم المتجر *</Label>
             <Select value={form.category_id || ""} onValueChange={(v) => set("category_id", v)}>
-              <SelectTrigger><SelectValue placeholder="اختر فئة (مثال: صيدلية، مطعم، عقارات...)" /></SelectTrigger>
+              <SelectTrigger><SelectValue placeholder="اختر قسماً (مثال: إلكترونيات، أزياء، مطاعم...)" /></SelectTrigger>
               <SelectContent className="max-h-72">
                 {categories.filter(c => !c.parent_id).map(root => (
                   <div key={root.id}>

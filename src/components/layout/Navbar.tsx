@@ -8,11 +8,12 @@ import { ROLES } from "@/lib/roles";
 import { supabase } from "@/integrations/supabase/client";
 import LanguageSwitcher from "@/components/common/LanguageSwitcher";
 import ThemeToggle from "@/components/common/ThemeToggle";
+import CountryPicker from "@/components/common/CountryPicker";
 
 const NAV_LINKS = [
   { label: "المتجر", to: "/shop" },
   { label: "المتاجر", to: "/stores" },
-  { label: "الفئات", to: "/categories" },
+  { label: "الأقسام", to: "/categories" },
   { label: "العروض", to: "/deals" },
   { label: "الجديد", to: "/new-arrivals" },
   { label: "الوظائف", to: "/jobs" },
@@ -83,7 +84,8 @@ const Navbar = () => {
           })}
         </nav>
 
-        <div className="flex min-w-0 items-center justify-end gap-0.5 sm:gap-1">
+        <div className="flex min-w-0 items-center justify-end gap-0.5 sm:gap-1.5">
+          <CountryPicker onLight={!scrolled} />
           <div className="hidden sm:block">
             <ThemeToggle onLight={!scrolled} />
           </div>

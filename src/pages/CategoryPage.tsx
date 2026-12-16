@@ -128,9 +128,9 @@ const CategoryPage = () => {
     return (
       <div className="container py-20 text-center">
         <Layers className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
-        <h1 className="text-2xl font-bold mb-2">الفئة غير موجودة</h1>
+        <h1 className="text-2xl font-bold mb-2">القسم غير موجود</h1>
         <Link to="/categories">
-          <Button variant="hero" className="mt-4">العودة إلى الفئات</Button>
+          <Button variant="hero" className="mt-4">العودة إلى الأقسام</Button>
         </Link>
       </div>
     );
@@ -141,7 +141,7 @@ const CategoryPage = () => {
       <PageHeader
         badge={parent ? (parent.name_ar ?? parent.name) : "CATEGORY"}
         title={category ? (category.name_ar ?? category.name) : "..."}
-        subtitle={category?.description ?? "اكتشف كل المنتجات والمتاجر التابعة لهذه الفئة"}
+        subtitle={category?.description ?? "اكتشف كل المنتجات والمتاجر ضمن هذا القسم"}
       />
 
       <div className="container py-6 space-y-8">
@@ -149,7 +149,7 @@ const CategoryPage = () => {
         <nav className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link to="/" className="hover:text-primary">ال€سية</Link>
           <ChevronLeft className="h-3 w-3 rotate-180" />
-          <Link to="/categories" className="hover:text-primary">الفئات</Link>
+          <Link to="/categories" className="hover:text-primary">الأقسام</Link>
           {parent && (
             <>
               <ChevronLeft className="h-3 w-3 rotate-180" />
@@ -217,7 +217,7 @@ const CategoryPage = () => {
             ) : products.length === 0 ? (
               <Card className="p-10 text-center">
                 <ShoppingBag className="mx-auto h-10 w-10 text-muted-foreground mb-3" />
-                <div className="text-muted-foreground">لا توجد منتجات في هذه الفئة بعد</div>
+                <div className="text-muted-foreground">لا توجد منتجات في هذا القسم بعد</div>
               </Card>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -236,7 +236,7 @@ const CategoryPage = () => {
             ) : stores.length === 0 ? (
               <Card className="p-10 text-center">
                 <StoreIcon className="mx-auto h-10 w-10 text-muted-foreground mb-3" />
-                <div className="text-muted-foreground">لا توجد متاجر تعرض منتجات في هذه الفئة بعد</div>
+                <div className="text-muted-foreground">لا توجد متاجر تعرض منتجات في هذا القسم بعد</div>
               </Card>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">

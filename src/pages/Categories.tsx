@@ -113,8 +113,8 @@ const Categories = () => {
     <div>
       <PageHeader
         badge="EXPLORE"
-        title="تصفح الفئات"
-        subtitle="جميع الخدمات والمتاجر مرتبة حسب الفئة"
+        title="تصفح الأقسام"
+        subtitle="جميع المتاجر والمنتجات مرتبة حسب قسم المول"
       />
       <div className="container py-8 space-y-8">
         {/* Search */}
@@ -123,7 +123,7 @@ const Categories = () => {
           <Input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="ابحث في الفئات (مثال: صيدلية، مطعم، محامي)..."
+            placeholder="ابحث في الأقسام (مثال: إلكترونيات، أزياء، عطور)..."
             className="pr-10"
           />
         </div>

@@ -179,9 +179,9 @@ const ProductDialog = ({ open, onClose, storeId, product, onSaved }: Props) => {
                 <Input type="number" value={form.stock} onChange={(e) => set("stock", e.target.value)} />
               </div>
               <div>
-                <Label>الفئة</Label>
+                <Label>القسم</Label>
                 <Select value={form.category_id} onValueChange={(v) => set("category_id", v)}>
-                  <SelectTrigger><SelectValue placeholder="اختر فئة" /></SelectTrigger>
+                  <SelectTrigger><SelectValue placeholder="اختر قسماً" /></SelectTrigger>
                   <SelectContent>
                     {categories.map((c) => <SelectItem key={c.id} value={c.id}>{c.name_ar}</SelectItem>)}
                   </SelectContent>

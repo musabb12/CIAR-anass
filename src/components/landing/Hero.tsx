@@ -178,7 +178,7 @@ const Hero = () => {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="ابحث عن منتج، متجر، أو فئة..."
+              placeholder="ابحث عن منتج، متجر، أو قسم..."
               className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400 md:text-base"
             />
             <button
@@ -220,7 +220,7 @@ const Hero = () => {
         >
           <span className="flex items-center gap-1.5"><StoreIcon className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.stores}</b> متجر</span>
           <span className="flex items-center gap-1.5"><Package className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.products}</b> منتج</span>
-          <span className="flex items-center gap-1.5"><Grid3X3 className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.categories}</b> فئة</span>
+          <span className="flex items-center gap-1.5"><Grid3X3 className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.categories}</b> قسم</span>
         </motion.div>
 
         <div className="mt-1 flex flex-wrap items-center justify-center gap-3">

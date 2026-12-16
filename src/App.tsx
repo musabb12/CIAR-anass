@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/hooks/useTheme";
 import { I18nProvider } from "@/hooks/useI18n";
 import { CartProvider } from "@/hooks/useCart";
 import { CurrencyProvider } from "@/hooks/useCurrency";
+import { CountryProvider } from "@/hooks/useCountry";
 import ProtectedRoute from "@/components/layout/ProtectedRoute";
 import AppShell from "@/components/layout/AppShell";
 import Index from "./pages/Index.tsx";
@@ -57,6 +58,7 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider>
     <CurrencyProvider>
+    <CountryProvider>
     <I18nProvider>
     <TooltipProvider>
       <Toaster />
@@ -113,6 +115,7 @@ const App = () => (
       </BrowserRouter>
     </TooltipProvider>
     </I18nProvider>
+    </CountryProvider>
     </CurrencyProvider>
     </ThemeProvider>
   </QueryClientProvider>

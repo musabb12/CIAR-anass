@@ -21,7 +21,7 @@ const groups = [
     items: [
       { title: "الصفحة ال€سية", url: "/", icon: Home },
       { title: "المتجر", url: "/shop", icon: Store },
-      { title: "تصفح الفئات", url: "/categories", icon: Layers },
+      { title: "تصفح الأقسام", url: "/categories", icon: Layers },
       { title: "البحث الذكي", url: "/search", icon: Search },
     ],
   },

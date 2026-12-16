@@ -70,7 +70,7 @@ const AIListingDialog = ({ open, onClose, onGenerated }: Props) => {
           </div>
 
           <div>
-            <label className="text-xs text-muted-foreground mb-1 block">الفئة (اختياري)</label>
+            <label className="text-xs text-muted-foreground mb-1 block">القسم (اختياري)</label>
             <Input value={category} onChange={(e) => setCategory(e.target.value)} placeholder="أغذية، إلكترونيات، ملابس..." />
           </div>
 

@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import SectionHeader from "@/components/landing/SectionHeader";
 import ProductCard from "@/components/shop/ProductCard";
+import { useCountry } from "@/hooks/useCountry";
+import { matchesCountry } from "@/lib/countries";
 
-const useProducts = (mode: "deals" | "best") => {
+const useProducts = (mode: "deals" | "best", countryCode: string) => {
   const [items, setItems] = useState<any[]>([]);
   useEffect(() => {
     let q = supabase.from("products").select("*").eq("is_active", true);
@@ -12,8 +14,11 @@ const useProducts = (mode: "deals" | "best") => {
     } else {
       q = q.order("sales_count", { ascending: false }).order("rating", { ascending: false });
     }
-    q.limit(16).then(({ data }) => setItems(data ?? []));
-  }, [mode]);
+    q.limit(mode === "deals" ? 40 : 16).then(({ data }) => {
+      const rows = data ?? [];
+      setItems(rows.filter((p) => matchesCountry(p.tags, countryCode)).slice(0, 16));
+    });
+  }, [mode, countryCode]);
   return items;
 };
 
@@ -30,8 +35,9 @@ const Row = ({ products }: { products: any[] }) => (
 );
 
 const ProductRows = () => {
-  const deals = useProducts("deals");
-  const best = useProducts("best");
+  const { country } = useCountry();
+  const deals = useProducts("deals", country.code);
+  const best = useProducts("best", country.code);
 
   if (deals.length === 0 && best.length === 0) return null;
 

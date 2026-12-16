@@ -422,7 +422,7 @@ function StoreForm({ form, setForm, categories }: { form: any; setForm: (v: any)
       <div><Label className="text-xs">المدينة</Label><Input value={form.city} onChange={(e) => set("city", e.target.value)} /></div>
       <div><Label className="text-xs">الهاتف</Label><Input value={form.phone} onChange={(e) => set("phone", e.target.value)} /></div>
       <div>
-        <Label className="text-xs">الفئة</Label>
+        <Label className="text-xs">القسم</Label>
         <Select value={form.category_id || "none"} onValueChange={(v) => set("category_id", v === "none" ? "" : v)}>
           <SelectTrigger><SelectValue /></SelectTrigger>
           <SelectContent>
