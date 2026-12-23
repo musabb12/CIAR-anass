@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/layout/Navbar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { categoryImage } from "@/lib/category-images";
+import { useSiteContent, DEFAULT_PAGE_TEXTS, type PageTextsContent } from "@/hooks/useSiteContent";
 
 type Category = {
   id: string;
@@ -27,6 +28,9 @@ const SORT_OPTIONS: { value: SortMode; label: string; icon: any }[] = [
 ];
 
 const Categories = () => {
+  const pageTexts = useSiteContent<PageTextsContent>("page_texts", DEFAULT_PAGE_TEXTS);
+  const customTitle = pageTexts["/categories"]?.title?.trim();
+  const customSubtitle = pageTexts["/categories"]?.subtitle?.trim();
   const [cats, setCats] = useState<Category[]>([]);
   const [storeCounts, setStoreCounts] = useState<Record<string, number>>({});
   const [stats, setStats] = useState<Record<string, { products: number; deals: number; thumbs: string[] }>>({});
@@ -149,10 +153,14 @@ const Categories = () => {
               MALL SECTIONS
             </div>
             <h1 className="mt-4 font-display text-5xl font-black leading-[1.1] text-white md:text-7xl">
+              {customTitle ? customTitle : (
+                <>
               أقسام <span className="bg-gradient-to-l from-amber-200 via-amber-400 to-amber-200 bg-clip-text text-transparent">المول</span>
+                            </>
+              )}
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300/80">
-              كل قسم عالم مستقل — متاجره ومنتجاته وعروضه في مكان واحد
+              {customSubtitle || "كل قسم عالم مستقل — متاجره ومنتجاته وعروضه في مكان واحد"}
             </p>
             <div className="mt-6 flex flex-wrap gap-6 text-sm text-slate-300/70">
               <span><b className="font-display text-xl text-amber-300">{roots.length}</b> قسم رئيسي</span>

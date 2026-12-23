@@ -11,6 +11,7 @@ import { useCountry } from "@/hooks/useCountry";
 import { matchesCountry } from "@/lib/countries";
 import { formatYER } from "@/lib/format";
 import { useCart } from "@/hooks/useCart";
+import { useSiteContent, DEFAULT_PAGE_TEXTS, type PageTextsContent } from "@/hooks/useSiteContent";
 
 const pct = (p: any) =>
   p.discount_price && Number(p.discount_price) < Number(p.price)
@@ -32,6 +33,9 @@ const SORTS = [
 
 /** عدّاد تنازلي حي حتى منتصف الليل — عروض الفلاش اليومية */
 const useMidnightCountdown = () => {
+  const pageTexts = useSiteContent<PageTextsContent>("page_texts", DEFAULT_PAGE_TEXTS);
+  const customTitle = pageTexts["/deals"]?.title?.trim();
+  const customSubtitle = pageTexts["/deals"]?.subtitle?.trim();
   const [left, setLeft] = useState({ h: 0, m: 0, s: 0 });
   useEffect(() => {
     const tick = () => {
@@ -112,10 +116,14 @@ const Deals = () => {
               FLASH DEALS — محدودة
             </div>
             <h1 className="mt-4 font-display text-5xl font-black leading-[1.1] text-white md:text-7xl">
+              {customTitle ? customTitle : (
+                <>
               عروض <span className="bg-gradient-to-l from-[#FDBA74] via-[#F97316] to-[#FDBA74] bg-clip-text text-transparent">حصرية</span>
+                            </>
+              )}
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300/80">
-              خصومات حقيقية من متاجر المول — تتجدد يومياً وتنتهي عند منتصف الليل
+              {customSubtitle || "خصومات حقيقية من متاجر المول — تتجدد يومياً وتنتهي عند منتصف الليل"}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">

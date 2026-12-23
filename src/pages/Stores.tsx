@@ -5,8 +5,12 @@ import { Input } from "@/components/ui/input";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/landing/Footer";
 import StoreCard, { MallStore } from "@/components/landing/StoreCard";
+import { useSiteContent, DEFAULT_PAGE_TEXTS, type PageTextsContent } from "@/hooks/useSiteContent";
 
 const Stores = () => {
+  const pageTexts = useSiteContent<PageTextsContent>("page_texts", DEFAULT_PAGE_TEXTS);
+  const customTitle = pageTexts["/stores"]?.title?.trim();
+  const customSubtitle = pageTexts["/stores"]?.subtitle?.trim();
   const [stores, setStores] = useState<MallStore[]>([]);
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
@@ -43,9 +47,9 @@ const Stores = () => {
             <StoreIcon className="h-3.5 w-3.5" /> دليل المتاجر
           </span>
           <h1 className="mt-4 font-display text-3xl font-bold text-white md:text-5xl">
-            جميع متاجر <span className="text-gradient-gold">المول</span>
+            {customTitle || (<>جميع متاجر <span className="text-gradient-gold">المول</span></>)}
           </h1>
-          <p className="mt-3 text-sm text-slate-400">{stores.length} متجر موثّق ومعتمد داخل مول CIAR</p>
+          <p className="mt-3 text-sm text-slate-400">{customSubtitle || `${stores.length} متجر موثّق ومعتمد داخل مول CIAR`}</p>
 
           <div className="relative mt-6 w-full max-w-md">
             <Search className="absolute top-1/2 -translate-y-1/2 start-4 h-4 w-4 text-slate-400" />

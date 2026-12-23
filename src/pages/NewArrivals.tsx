@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { formatYER } from "@/lib/format";
 import { useCart } from "@/hooks/useCart";
+import { useSiteContent, DEFAULT_PAGE_TEXTS, type PageTextsContent } from "@/hooks/useSiteContent";
 
 const DAY = 864e5;
 const ageDays = (p: any) => (Date.now() - new Date(p.created_at).getTime()) / DAY;
@@ -30,6 +31,9 @@ const FILTERS = [
 ];
 
 const NewArrivals = () => {
+  const pageTexts = useSiteContent<PageTextsContent>("page_texts", DEFAULT_PAGE_TEXTS);
+  const customTitle = pageTexts["/new-arrivals"]?.title?.trim();
+  const customSubtitle = pageTexts["/new-arrivals"]?.subtitle?.trim();
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [freshness, setFreshness] = useState(0);
@@ -88,10 +92,14 @@ const NewArrivals = () => {
               JUST LANDED — وصل للتو
             </div>
             <h1 className="mt-4 font-display text-5xl font-black leading-[1.1] text-white md:text-7xl">
+              {customTitle ? customTitle : (
+                <>
               الجديد <span className="bg-gradient-to-l from-amber-200 via-amber-400 to-amber-200 bg-clip-text text-transparent">أولاً بأول</span>
+                            </>
+              )}
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300/80">
-              أحدث القطع التي رست في متاجر المول — قبل أن يعرف بها أحد
+              {customSubtitle || "أحدث القطع التي رست في متاجر المول — قبل أن يعرف بها أحد"}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-slate-300/70">
               <span className="flex items-center gap-2 rounded-2xl border border-amber-300/25 bg-amber-400/10 px-4 py-2.5 text-xs font-bold text-amber-200 backdrop-blur">

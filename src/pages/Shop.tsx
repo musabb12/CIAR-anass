@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { formatYER } from "@/lib/format";
 import { useCart } from "@/hooks/useCart";
+import { useSiteContent, DEFAULT_PAGE_TEXTS, type PageTextsContent } from "@/hooks/useSiteContent";
 
 const SORTS = [
   { value: "featured", label: "المختارات المميزة" },
@@ -19,6 +20,9 @@ const SORTS = [
 ];
 
 const Shop = () => {
+  const pageTexts = useSiteContent<PageTextsContent>("page_texts", DEFAULT_PAGE_TEXTS);
+  const customTitle = pageTexts["/shop"]?.title?.trim();
+  const customSubtitle = pageTexts["/shop"]?.subtitle?.trim();
   const [params, setParams] = useSearchParams();
   const [raw, setRaw] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
@@ -124,12 +128,12 @@ const Shop = () => {
               THE COLLECTION — ٠١
             </div>
             <h1 className="mt-4 font-display text-5xl font-black leading-[1.1] text-white md:text-7xl">
-              {activeCatName ?? (
+              {activeCatName || customTitle || (
                 <>تسوّق <span className="bg-gradient-to-l from-amber-200 via-amber-400 to-amber-200 bg-clip-text text-transparent">بذوق</span> مختلف</>
               )}
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300/80">
-              قطع منتقاة بعناية من متاجر المول الموثوقة — جودة تستحقها، وأسعار تُحدّث يومياً
+              {customSubtitle || "قطع منتقاة بعناية من متاجر المول الموثوقة — جودة تستحقها، وأسعار تُحدّث يومياً"}
             </p>
           </motion.div>
         </div>

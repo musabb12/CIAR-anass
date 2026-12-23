@@ -8,7 +8,7 @@ import {
   Mail, PhoneCall, MapPin, Smartphone, UserCircle, Clock, Hash, Plug,
   Plus, Trash2, Edit2, Eye, EyeOff, Briefcase, FileText,
   Menu, Bell, LogOut, RefreshCw, BarChart3, Hexagon, Home, Store,
-  Image as ImageIcon
+  Image as ImageIcon, SlidersHorizontal
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
@@ -19,6 +19,7 @@ import StoresCommandCenter from "@/components/admin/StoresCommandCenter";
 import OrdersCommandCenter from "@/components/admin/OrdersCommandCenter";
 import WalletsCommandCenter from "@/components/admin/WalletsCommandCenter";
 import StoreControlCenter from "@/components/admin/StoreControlCenter";
+import SiteContentCenter from "@/components/admin/SiteContentCenter";
 import { supabase } from "@/integrations/supabase/client";
 import { formatYER } from "@/lib/format";
 import { Button } from "@/components/ui/button";
@@ -430,6 +431,7 @@ const AdminDashboard = () => {
     { id: "users",          label: "المستخدمون",       sub: "إدارة الحسابات والأدوار",          icon: Users,          color: "text-blue-400" },
     { id: "content",        label: "المحتوى",          sub: "المنتجات والوظائف الديناميكية",    icon: FileSearch,     color: "text-pink-400" },
     { id: "hero",           label: "الواجهة الرئيسية", sub: "وسائط ومحتوى الصفحة الأولى",       icon: ImageIcon,      color: "text-cyan-400" },
+    { id: "site-content",   label: "إدارة المحتوى",    sub: "النصوص والألوان والأقسام وSEO",     icon: SlidersHorizontal, color: "text-amber-400" },
     { id: "integrations",   label: "التكاملات",        sub: "البوابات وخدمات الربط الخارجية",   icon: Plug,           color: "text-orange-400" },
     { id: "security",       label: "الأمان",           sub: "ضوابط الحماية والمراقبة",          icon: Shield,         color: "text-red-400" },
     { id: "logs",           label: "سجل العمليات",     sub: "تتبع جميع الإجراءات الإدارية",     icon: Activity,       color: "text-slate-400" },
@@ -982,6 +984,10 @@ const AdminDashboard = () => {
         </TabsContent>
 
         {/* === ORDERS === */}
+        <TabsContent value="site-content">
+          <SiteContentCenter />
+        </TabsContent>
+
         <TabsContent value="orders">
           <OrdersCommandCenter />
         </TabsContent>

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useSiteContent, DEFAULT_FOOTER, type FooterContent } from "@/hooks/useSiteContent";
 
 const COLS = [
   {
@@ -29,7 +30,9 @@ const COLS = [
   },
 ];
 
-const Footer = () => (
+const Footer = () => {
+  const footer = useSiteContent<FooterContent>("footer", DEFAULT_FOOTER);
+  return (
   <footer className="relative overflow-hidden bg-[hsl(209_63%_10%)] py-14 text-slate-300">
     <div className="dot-pattern absolute inset-0 opacity-40" />
     <div className="glow-line-gold absolute inset-x-0 top-0" />
@@ -41,7 +44,7 @@ const Footer = () => (
             <div className="mt-3 text-[10px] tracking-[0.35em] text-amber-200/50">MALL · GLOBAL COMMERCE</div>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-400">
-            مول CIAR — عالم التسوق في مكان واحد. متاجر موثّقة، توصيل ذكي، ومحفظة موحّدة لتجربة شراء سلسة وآمنة.
+            {footer.about || "مول CIAR — عالم التسوق في مكان واحد. متاجر موثّقة، توصيل ذكي، ومحفظة موحّدة لتجربة شراء سلسة وآمنة."}
           </p>
         </div>
         {COLS.map((col) => (
@@ -59,10 +62,15 @@ const Footer = () => (
       </div>
       <div className="flex flex-col items-center justify-between gap-3 border-t border-amber-200/10 pt-6 text-xs text-slate-500 md:flex-row">
         <div>© {new Date().getFullYear()} مول CIAR — كل الحقوق محفوظة.</div>
-        <div className="text-amber-200/60">معنا مستقبلك أفضل</div>
+        <div className="flex items-center gap-4">
+          {footer.email && <a href={`mailto:${footer.email}`} className="transition hover:text-amber-300" dir="ltr">{footer.email}</a>}
+          {footer.phone && <a href={`tel:${footer.phone}`} className="transition hover:text-amber-300" dir="ltr">{footer.phone}</a>}
+          <span className="text-amber-200/60">معنا مستقبلك أفضل</span>
+        </div>
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 export default Footer;
