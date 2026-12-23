@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Search, ChevronLeft, ChevronRight, PackageSearch, Sparkles } from "lucide-react";
+import { Search, ChevronLeft, ChevronRight, PackageSearch, SlidersHorizontal, Check } from "lucide-react";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/layout/Navbar";
@@ -8,10 +8,10 @@ import ProductCard from "@/components/shop/ProductCard";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const SORTS = [
-  { value: "featured", label: "الأكثر تميزاً" },
-  { value: "newest", label: "الأحدث" },
-  { value: "price_asc", label: "السعر: من الأقل" },
-  { value: "price_desc", label: "السعر: من الأعلى" },
+  { value: "featured", label: "المختارات المميزة" },
+  { value: "newest", label: "وصل حديثاً" },
+  { value: "price_asc", label: "السعر — من الأقل" },
+  { value: "price_desc", label: "السعر — من الأعلى" },
   { value: "rating", label: "الأعلى تقييماً" },
 ];
 
@@ -35,7 +35,6 @@ const Shop = () => {
     setLoading(true);
     let q = supabase.from("products").select("*").eq("is_active", true);
     if (activeCat) {
-      // القسم الرئيسي يشمل منتجات أقسامه الفرعية أيضاً
       const ids = [activeCat, ...categories.filter((c) => c.parent_id === activeCat).map((c) => c.id)];
       q = q.in("category_id", ids);
     }
@@ -48,6 +47,9 @@ const Shop = () => {
     q.limit(60).then(({ data }) => { setProducts(data ?? []); setLoading(false); });
   }, [activeCat, search, sort, categories]);
 
+  const roots = useMemo(() => categories.filter((c) => !c.parent_id), [categories]);
+  const activeCatName = categories.find((c) => c.id === activeCat)?.name_ar;
+
   const updateArrows = () => {
     const el = scrollRef.current;
     if (!el) return;
@@ -57,148 +59,214 @@ const Shop = () => {
   useEffect(updateArrows, [categories]);
   const nudge = (dir: number) => scrollRef.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
 
-  const activeCatName = categories.find((c) => c.id === activeCat)?.name_ar;
+  const setCat = (id: string | null) =>
+    setParams((p) => { if (id) p.set("cat", id); else p.delete("cat"); return p; });
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* ترويسة كحلية فاخرة */}
-      <section className="relative overflow-hidden bg-[hsl(209_63%_10%)] pb-10 pt-28">
-        <div className="dot-pattern absolute inset-0 opacity-40" />
+      {/* ═══ الترويسة التحريرية ═══ */}
+      <section className="relative overflow-hidden bg-[hsl(209_63%_10%)] pb-24 pt-32">
+        <div className="dot-pattern absolute inset-0 opacity-30" />
         <div className="mesh-gradient-gold absolute inset-0" />
-        <div className="glow-line-gold absolute inset-x-0 bottom-0" />
-        <div className="container relative">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <div className="mb-2 flex items-center gap-2 text-[11px] font-bold tracking-[0.3em] text-amber-300/80">
-              <Sparkles className="h-3.5 w-3.5" />
-              CIAR MALL SHOP
-            </div>
-            <h1 className="font-display text-4xl font-black text-white md:text-5xl">
-              {activeCatName ?? "المتجر"}
-            </h1>
-            <p className="mt-2 max-w-xl text-sm text-slate-300/85">
-              اكتشف آلاف المنتجات من متاجر المول الموثوقة — بأسعار وعروض محدثة يومياً
-            </p>
-          </motion.div>
 
-          {/* البحث بارز داخل الترويسة */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="relative mx-auto mt-7 max-w-2xl"
-          >
-            <Search className="absolute start-5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="ابحث عن منتج، عطر، ساعة، قهوة..."
-              className="h-14 w-full rounded-2xl border border-white/15 bg-white/10 ps-13 pe-5 text-base text-white shadow-2xl outline-none backdrop-blur-xl transition placeholder:text-slate-400 focus:border-amber-300/50 focus:bg-white/15 focus:ring-4 focus:ring-amber-400/10"
-              style={{ paddingInlineStart: "3.25rem" }}
-            />
+        {/* علامة مائية ضخمة — حروف مفرّغة */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-10 left-0 select-none font-display text-[22vw] font-black leading-none tracking-tighter text-transparent opacity-[0.06] lg:text-[16rem]"
+          style={{ WebkitTextStroke: "1.5px rgba(222,202,150,0.9)" }}
+        >
+          CIAR
+        </div>
+
+        <div className="container relative">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <div className="flex items-center gap-3 text-[11px] font-bold tracking-[0.35em] text-amber-300/90">
+              <span className="h-px w-10 bg-gradient-to-l from-transparent to-amber-300/80" />
+              THE COLLECTION — ٠١
+            </div>
+            <h1 className="mt-4 font-display text-5xl font-black leading-[1.1] text-white md:text-7xl">
+              {activeCatName ?? (
+                <>تسوّق <span className="bg-gradient-to-l from-amber-200 via-amber-400 to-amber-200 bg-clip-text text-transparent">بذوق</span> مختلف</>
+              )}
+            </h1>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300/80">
+              قطع منتقاة بعناية من متاجر المول الموثوقة — جودة تستحقها، وأسعار تُحدّث يومياً
+            </p>
           </motion.div>
         </div>
       </section>
 
-      {/* شريط الفلاتر — لاصق تحت النافبار */}
-      <div className="sticky top-14 z-30 border-b border-border/60 bg-background/85 backdrop-blur-xl">
-        <div className="container flex items-center gap-3 py-3">
-          {/* أقسام قابلة للتمرير مع أسهم */}
-          <div className="relative min-w-0 flex-1">
-            {canScrollR && (
+      {/* ═══ بطاقة البحث — تتداخل بين الترويسة والمحتوى ═══ */}
+      <div className="container relative z-10 -mt-12">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.15 }}
+          className="rounded-3xl border border-border/50 bg-card/95 p-2.5 shadow-[0_20px_60px_-15px_rgba(15,42,67,0.35)] backdrop-blur-xl"
+        >
+          <div className="relative">
+            <Search className="absolute start-5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="عمّ تبحث اليوم؟ عطر، ساعة، قهوة مختصة..."
+              className="h-13 w-full rounded-2xl bg-transparent pe-5 ps-13 text-base outline-none transition placeholder:text-muted-foreground/70"
+              style={{ height: "3.25rem", paddingInlineStart: "3.25rem" }}
+            />
+            {search && (
               <button
-                onClick={() => nudge(-320)}
-                className="absolute -start-1 top-1/2 z-10 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-border/70 bg-card/95 shadow-md transition hover:border-amber-400/60 hover:text-amber-500 md:flex"
-                aria-label="تمرير لليمين"
+                onClick={() => setSearch("")}
+                className="absolute end-4 top-1/2 -translate-y-1/2 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-muted-foreground transition hover:bg-secondary/70"
               >
-                <ChevronRight className="h-4 w-4" />
+                مسح
               </button>
             )}
-            {canScrollL && (
-              <button
-                onClick={() => nudge(320)}
-                className="absolute -end-1 top-1/2 z-10 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-border/70 bg-card/95 shadow-md transition hover:border-amber-400/60 hover:text-amber-500 md:flex"
-                aria-label="تمرير لليسار"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-            )}
-            <div
-              ref={scrollRef}
-              onScroll={updateArrows}
-              className="flex gap-2 overflow-x-auto scroll-smooth px-1 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              <button
-                onClick={() => setParams((p) => { p.delete("cat"); return p; })}
-                className={`h-9 shrink-0 rounded-full border px-4 text-sm font-semibold transition-all duration-300 ${
-                  !activeCat
-                    ? "border-transparent bg-gradient-to-l from-amber-500 to-amber-400 text-white shadow-[0_4px_14px_-4px_rgba(201,168,106,0.7)]"
-                    : "border-border bg-card/60 hover:border-amber-400/60 hover:text-amber-600 dark:hover:text-amber-400"
-                }`}
-              >
-                الكل
-              </button>
-              {categories.filter((c) => !c.parent_id).map((c) => (
-                <button
-                  key={c.id}
-                  onClick={() => setParams((p) => { p.set("cat", c.id); return p; })}
-                  className={`h-9 shrink-0 rounded-full border px-4 text-sm font-semibold transition-all duration-300 ${
-                    activeCat === c.id
-                      ? "border-transparent bg-gradient-to-l from-amber-500 to-amber-400 text-white shadow-[0_4px_14px_-4px_rgba(201,168,106,0.7)]"
-                      : "border-border bg-card/60 hover:border-amber-400/60 hover:text-amber-600 dark:hover:text-amber-400"
-                  }`}
-                >
-                  {c.name_ar ?? c.name}
-                </button>
-              ))}
-            </div>
           </div>
+        </motion.div>
+      </div>
 
-          {/* الترتيب */}
-          <select
-            value={sort}
-            onChange={(e) => { setSort(e.target.value); setParams((p) => { p.set("sort", e.target.value); return p; }); }}
-            className="h-9 shrink-0 rounded-full border border-border bg-card/60 px-4 text-sm font-semibold outline-none transition hover:border-amber-400/60 focus:ring-2 focus:ring-amber-400/30"
+      {/* ═══ شرائح الأقسام — جوال فقط ═══ */}
+      <div className="container mt-6 lg:hidden">
+        <div className="relative">
+          {canScrollR && (
+            <button onClick={() => nudge(-320)} className="absolute -start-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-border/70 bg-card/95 shadow-md" aria-label="تمرير">
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          )}
+          {canScrollL && (
+            <button onClick={() => nudge(320)} className="absolute -end-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-border/70 bg-card/95 shadow-md" aria-label="تمرير">
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+          )}
+          <div
+            ref={scrollRef}
+            onScroll={updateArrows}
+            className="flex gap-2 overflow-x-auto scroll-smooth px-1 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
-          </select>
+            <button
+              onClick={() => setCat(null)}
+              className={`h-9 shrink-0 rounded-full border px-4 text-sm font-semibold transition-all ${!activeCat ? "border-transparent bg-[hsl(209_63%_16%)] text-white shadow-md dark:bg-amber-500 dark:text-[hsl(209_63%_14%)]" : "border-border bg-card/60 hover:border-amber-400/60"}`}
+            >
+              الكل
+            </button>
+            {roots.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => setCat(c.id)}
+                className={`h-9 shrink-0 rounded-full border px-4 text-sm font-semibold transition-all ${activeCat === c.id ? "border-transparent bg-[hsl(209_63%_16%)] text-white shadow-md dark:bg-amber-500 dark:text-[hsl(209_63%_14%)]" : "border-border bg-card/60 hover:border-amber-400/60"}`}
+              >
+                {c.name_ar ?? c.name}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* النتائج */}
-      <main className="container py-8">
-        {!loading && (
-          <div className="mb-5 flex items-center gap-2 text-sm text-muted-foreground">
-            <PackageSearch className="h-4 w-4 text-amber-500" />
-            <span><b className="text-foreground">{products.length}</b> منتج{activeCatName ? ` في قسم ${activeCatName}` : ""}</span>
-          </div>
-        )}
+      {/* ═══ الجسم: شريط جانبي تحريري + موزاييك منتجات ═══ */}
+      <main className="container py-10">
+        <div className="flex gap-10">
 
-        {loading ? (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-            {Array.from({ length: 10 }).map((_, i) => <Skeleton key={i} className="h-72 rounded-2xl" />)}
+          {/* الشريط الجانبي — سطح المكتب */}
+          <aside className="sticky top-24 hidden h-fit w-60 shrink-0 space-y-8 lg:block">
+            <div>
+              <div className="mb-4 flex items-center gap-2.5">
+                <span className="font-display text-sm font-black tracking-wide">الأقسام</span>
+                <span className="h-px flex-1 bg-border" />
+              </div>
+              <ul className="space-y-1">
+                <li>
+                  <button
+                    onClick={() => setCat(null)}
+                    className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition-all ${!activeCat ? "bg-amber-400/10 font-bold text-amber-700 dark:text-amber-300" : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"}`}
+                  >
+                    <span className={`flex h-4 w-4 items-center justify-center rounded-full border transition ${!activeCat ? "border-amber-500 bg-amber-500 text-white" : "border-border"}`}>
+                      {!activeCat && <Check className="h-2.5 w-2.5" />}
+                    </span>
+                    كل المنتجات
+                  </button>
+                </li>
+                {roots.map((c) => (
+                  <li key={c.id}>
+                    <button
+                      onClick={() => setCat(c.id)}
+                      className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition-all ${activeCat === c.id ? "bg-amber-400/10 font-bold text-amber-700 dark:text-amber-300" : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"}`}
+                    >
+                      <span className={`flex h-4 w-4 items-center justify-center rounded-full border transition ${activeCat === c.id ? "border-amber-500 bg-amber-500 text-white" : "border-border"}`}>
+                        {activeCat === c.id && <Check className="h-2.5 w-2.5" />}
+                      </span>
+                      {c.name_ar ?? c.name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <div className="mb-4 flex items-center gap-2.5">
+                <SlidersHorizontal className="h-3.5 w-3.5 text-amber-500" />
+                <span className="font-display text-sm font-black tracking-wide">الترتيب</span>
+                <span className="h-px flex-1 bg-border" />
+              </div>
+              <ul className="space-y-1">
+                {SORTS.map((s) => (
+                  <li key={s.value}>
+                    <button
+                      onClick={() => { setSort(s.value); setParams((p) => { p.set("sort", s.value); return p; }); }}
+                      className={`w-full rounded-xl px-3 py-2 text-start text-[13px] transition-all ${sort === s.value ? "bg-[hsl(209_63%_16%)] font-bold text-white dark:bg-amber-500 dark:text-[hsl(209_63%_14%)]" : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"}`}
+                    >
+                      {s.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+
+          {/* الموزاييك */}
+          <div className="min-w-0 flex-1">
+            {!loading && (
+              <div className="mb-6 flex items-center gap-3 text-[13px] tracking-wide text-muted-foreground">
+                <span className="font-display text-lg font-black text-foreground">{products.length}</span>
+                <span>قطعة {activeCatName ? `في ${activeCatName}` : "منتقاة"}</span>
+                <span className="h-px flex-1 bg-border/70" />
+                <span className="hidden font-bold tracking-[0.25em] text-amber-600/70 sm:block dark:text-amber-400/70">CIAR ÉDITION</span>
+              </div>
+            )}
+
+            {loading ? (
+              <div className="grid grid-cols-2 gap-5 md:grid-cols-3 xl:grid-cols-4">
+                {Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="aspect-[4/5] rounded-3xl" />)}
+              </div>
+            ) : products.length === 0 ? (
+              <div className="rounded-3xl border border-dashed border-border py-28 text-center">
+                <PackageSearch className="mx-auto mb-4 h-12 w-12 text-muted-foreground/40" />
+                <div className="font-display text-xl font-bold">لا توجد قطع مطابقة</div>
+                <div className="mt-2 text-sm text-muted-foreground">جرّب كلمة أخرى أو تصفّح قسماً مختلفاً</div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-5 md:grid-cols-3 xl:grid-cols-4">
+                {products.map((p, i) => {
+                  // المنتجات المميزة تحتل ضعف المساحة — موزاييك تحريري
+                  const featured = !!p.is_featured && !search;
+                  return (
+                    <motion.div
+                      key={p.id}
+                      initial={{ opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-40px" }}
+                      transition={{ duration: 0.45, delay: Math.min((i % 8) * 0.05, 0.4) }}
+                      className={featured ? "col-span-2 row-span-2" : ""}
+                    >
+                      <ProductCard product={p} large={featured} />
+                    </motion.div>
+                  );
+                })}
+              </div>
+            )}
           </div>
-        ) : products.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-border py-24 text-center">
-            <PackageSearch className="mx-auto mb-4 h-12 w-12 text-muted-foreground/50" />
-            <div className="text-lg font-bold">لا توجد منتجات مطابقة</div>
-            <div className="mt-1 text-sm text-muted-foreground">جرّب كلمة بحث مختلفة أو غيّر القسم</div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-            {products.map((p, i) => (
-              <motion.div
-                key={p.id}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: Math.min(i * 0.03, 0.5) }}
-              >
-                <ProductCard product={p} />
-              </motion.div>
-            ))}
-          </div>
-        )}
+        </div>
       </main>
     </div>
   );
