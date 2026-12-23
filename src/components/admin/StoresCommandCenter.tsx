@@ -105,6 +105,25 @@ export default function StoresCommandCenter() {
     if (data) setStats((p) => ({ ...p, [id]: data as any }));
   };
 
+  // تحميل إحصائيات المتاجر الظاهرة في الكروت دفعة واحدة
+  useEffect(() => {
+    const missing = filtered.filter((s) => !stats[s.id]).slice(0, 24);
+    if (!missing.length) return;
+    (async () => {
+      const results = await Promise.all(
+        missing.map(async (s) => {
+          const { data } = await supabase.rpc("admin_store_stats", { _store_id: s.id });
+          return [s.id, data] as const;
+        })
+      );
+      setStats((p) => {
+        const next = { ...p };
+        results.forEach(([id, data]) => { if (data) next[id] = data as any; });
+        return next;
+      });
+    })();
+  }, [filtered]);
+
   const call = async (fn: string, args: any, okMsg: string, id: string) => {
     setBusy(id);
     const { error } = await supabase.rpc(fn as any, args);
@@ -226,59 +245,97 @@ export default function StoresCommandCenter() {
       ) : filtered.length === 0 ? (
         <div className="text-center py-14 text-sm text-muted-foreground">لا توجد متاجر بهذه المعايير</div>
       ) : (
-        <div className="space-y-2 max-h-[70vh] overflow-y-auto pe-1">
-          {filtered.map((s) => {
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 max-h-[75vh] overflow-y-auto pe-1 pb-2">
+          {filtered.map((s, idx) => {
             const st = stats[s.id];
             return (
-              <motion.div key={s.id} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}
-                className="border border-border/50 rounded-xl p-3 bg-secondary/20 hover:bg-secondary/40 transition">
-                <div className="flex items-start gap-3">
-                  <div className="h-14 w-14 rounded-lg bg-secondary/60 overflow-hidden flex items-center justify-center shrink-0">
-                    {s.logo_url ? <img src={s.logo_url} className="h-full w-full object-cover" alt={s.name} /> : <ShoppingBag className="h-6 w-6 text-muted-foreground" />}
+              <motion.div
+                key={s.id}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: Math.min(idx * 0.04, 0.4), duration: 0.35 }}
+                className="group overflow-hidden rounded-2xl border border-border/60 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5"
+              >
+                {/* الغلاف */}
+                <div className="relative h-20 overflow-hidden bg-gradient-to-l from-slate-800 to-slate-900">
+                  {s.cover_url ? (
+                    <img src={s.cover_url} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" alt="" />
+                  ) : (
+                    <div className="dot-pattern h-full w-full opacity-40" />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                  {/* الشارات فوق الغلاف */}
+                  <div className="absolute top-2 start-2 flex flex-wrap gap-1">
+                    {s.is_featured && <Badge className="h-5 px-1.5 text-[9px] bg-accent text-accent-foreground shadow">مميّز ⭐</Badge>}
+                    {s.suspended && <Badge className="h-5 px-1.5 text-[9px] bg-destructive text-destructive-foreground shadow">معلّق</Badge>}
+                    {s.approval_status === "pending" && <Badge className="h-5 px-1.5 text-[9px] bg-amber-500 text-white shadow">بانتظار المراجعة</Badge>}
+                    {s.approval_status === "rejected" && <Badge className="h-5 px-1.5 text-[9px] bg-destructive/80 text-white shadow">مرفوض</Badge>}
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-bold text-sm truncate">{s.name}</span>
-                      {s.is_verified && <ShieldCheck className="h-3.5 w-3.5 text-primary" />}
-                      {s.is_featured && <Badge className="h-4 px-1 text-[9px] bg-accent text-accent-foreground">مميّز ⭐</Badge>}
-                      <Badge variant="outline" className="h-4 px-1 text-[9px]">{s.approval_status}</Badge>
-                      {s.suspended && <Badge className="h-4 px-1 text-[9px] bg-destructive/20 text-destructive">معلّق</Badge>}
-                      {!s.is_active && !s.suspended && <Badge variant="outline" className="h-4 px-1 text-[9px]">مخفي</Badge>}
-                      {s.commission_pct_override != null && <Badge className="h-4 px-1 text-[9px] bg-primary/20 text-primary"><Percent className="h-2.5 w-2.5 ms-0.5" />{s.commission_pct_override}%</Badge>}
+                  {s.commission_pct_override != null && (
+                    <span className="absolute top-2 end-2 flex items-center gap-0.5 rounded-full bg-black/50 px-2 py-0.5 text-[9px] font-bold text-emerald-300 backdrop-blur">
+                      <Percent className="h-2.5 w-2.5" />{s.commission_pct_override}%
+                    </span>
+                  )}
+                </div>
+
+                {/* الشعار والاسم */}
+                <div className="relative px-4 pb-4">
+                  <div className="-mt-7 mb-2 flex items-end gap-3">
+                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border-2 border-card bg-secondary shadow-lg">
+                      {s.logo_url ? <img src={s.logo_url} className="h-full w-full object-cover" alt={s.name} /> : <div className="flex h-full w-full items-center justify-center"><ShoppingBag className="h-6 w-6 text-muted-foreground" /></div>}
                     </div>
-                    <div className="text-[10px] text-muted-foreground mt-1 flex gap-2 flex-wrap">
-                      <span>📍 {s.city || "—"}</span>
-                      <span>📞 {s.phone || "—"}</span>
-                      <span>🕐 {new Date(s.created_at).toLocaleDateString("ar")}</span>
-                      {s.categories?.name_ar && <span>🏷️ {s.categories.name_ar}</span>}
-                    </div>
-                    {st && (
-                      <div className="flex gap-3 mt-1.5 text-[10px] text-muted-foreground">
-                        <span><Package className="inline h-3 w-3 ms-0.5" />{st.active_products}/{st.products_count}</span>
-                        <span>🛒 {st.orders_count}</span>
-                        <span><Users2 className="inline h-3 w-3 ms-0.5" />{st.followers_count}</span>
-                        {st.reports_count > 0 && <span className="text-destructive"><Flag className="inline h-3 w-3 ms-0.5" />{st.reports_count}</span>}
+                    <div className="min-w-0 flex-1 pb-0.5">
+                      <div className="flex items-center gap-1.5">
+                        <span className="truncate font-display font-bold">{s.name}</span>
+                        {s.is_verified && <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />}
                       </div>
-                    )}
+                      <div className="truncate text-[10px] text-muted-foreground" dir="ltr">/{s.slug}</div>
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-1 justify-end shrink-0">
-                    {s.approval_status === "pending" && (
-                      <>
-                        <Button size="sm" variant="hero" onClick={() => approve(s, true)} disabled={busy === s.id}><CheckCircle2 className="h-3.5 w-3.5" /></Button>
-                        <Button size="sm" variant="outline" onClick={() => approve(s, false, prompt("سبب الرفض؟") || undefined)}><XCircle className="h-3.5 w-3.5" /></Button>
-                      </>
-                    )}
-                    <Button size="sm" variant="outline" title="عرض" onClick={() => { setDetailStore(s); loadStats(s.id); }}><Eye className="h-3.5 w-3.5" /></Button>
-                    <Button size="sm" variant="outline" title="تعديل" onClick={() => openEdit(s)}><Edit2 className="h-3.5 w-3.5" /></Button>
-                    <Button size="sm" variant="outline" title={s.suspended ? "إعادة تفعيل" : "تعليق"} onClick={() => setSuspendDlg({ open: true, store: s, reason: "" })}>
-                      {s.suspended ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+
+                  {/* معلومات */}
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
+                    <span>📍 {s.city || "—"}</span>
+                    {s.categories?.name_ar && <span>🏷️ {s.categories.name_ar}</span>}
+                    <span>🕐 {new Date(s.created_at).toLocaleDateString("ar")}</span>
+                  </div>
+
+                  {/* إحصائيات */}
+                  {st && (
+                    <div className="mt-2.5 grid grid-cols-4 gap-1 rounded-xl bg-secondary/40 p-2 text-center">
+                      <div><div className="text-xs font-black">{st.active_products}</div><div className="text-[8px] text-muted-foreground">منتج</div></div>
+                      <div><div className="text-xs font-black">{st.orders_count}</div><div className="text-[8px] text-muted-foreground">طلب</div></div>
+                      <div><div className="text-xs font-black">{st.followers_count}</div><div className="text-[8px] text-muted-foreground">متابع</div></div>
+                      <div><div className={`text-xs font-black ${st.reports_count > 0 ? "text-destructive" : ""}`}>{st.reports_count}</div><div className="text-[8px] text-muted-foreground">بلاغ</div></div>
+                    </div>
+                  )}
+
+                  {/* الموافقة للمعلّقين */}
+                  {s.approval_status === "pending" && (
+                    <div className="mt-2.5 flex gap-1.5">
+                      <Button size="sm" variant="hero" className="h-8 flex-1 text-xs" onClick={() => approve(s, true)} disabled={busy === s.id}>
+                        <CheckCircle2 className="h-3.5 w-3.5 ms-1" /> اعتماد
+                      </Button>
+                      <Button size="sm" variant="outline" className="h-8 flex-1 text-xs text-destructive" onClick={() => approve(s, false, prompt("سبب الرفض؟") || undefined)}>
+                        <XCircle className="h-3.5 w-3.5 ms-1" /> رفض
+                      </Button>
+                    </div>
+                  )}
+
+                  {/* الإجراءات */}
+                  <div className="mt-2.5 flex items-center gap-1 border-t border-border/40 pt-2.5">
+                    <Button size="icon" variant="ghost" className="h-8 w-8" title="التفاصيل" onClick={() => { setDetailStore(s); loadStats(s.id); }}><Eye className="h-3.5 w-3.5" /></Button>
+                    <Button size="icon" variant="ghost" className="h-8 w-8" title="تعديل" onClick={() => openEdit(s)}><Edit2 className="h-3.5 w-3.5" /></Button>
+                    <Button size="icon" variant="ghost" className="h-8 w-8" title={s.suspended ? "إعادة تفعيل" : "تعليق"} onClick={() => setSuspendDlg({ open: true, store: s, reason: "" })}>
+                      {s.suspended ? <Play className="h-3.5 w-3.5 text-emerald-400" /> : <Pause className="h-3.5 w-3.5" />}
                     </Button>
-                    <Button size="sm" variant="outline" title={s.is_featured ? "إلغاء الإبراز" : "إبراز"} onClick={() => setFeatureDlg({ open: true, store: s, days: 7 })}>
+                    <Button size="icon" variant="ghost" className="h-8 w-8" title={s.is_featured ? "إلغاء الإبراز" : "إبراز"} onClick={() => setFeatureDlg({ open: true, store: s, days: 7 })}>
                       {s.is_featured ? <StarOff className="h-3.5 w-3.5" /> : <Star className="h-3.5 w-3.5 text-accent" />}
                     </Button>
-                    <Button size="sm" variant="hero" title="افتح لوحة كتاجر (Impersonate)" onClick={() => window.open(`/dashboard/seller?impersonate_store_id=${s.id}`, "_blank")}><ExternalLink className="h-3.5 w-3.5" /></Button>
-                    <Button size="sm" variant="outline" title="عرض الواجهة العامة" onClick={() => window.open(`/store/${s.id}`, "_blank")}><Eye className="h-3.5 w-3.5 opacity-70" /></Button>
-                    <Button size="sm" className="bg-destructive/10 hover:bg-destructive/20 text-destructive border border-destructive/30" title="حذف نهائي" onClick={() => setDeleteDlg({ open: true, store: s, confirm: "" })}>
+                    <div className="flex-1" />
+                    <Button size="icon" variant="ghost" className="h-8 w-8 text-emerald-400" title="افتح لوحة البائع" onClick={() => window.open(`/dashboard/seller?impersonate_store_id=${s.id}`, "_blank")}><ExternalLink className="h-3.5 w-3.5" /></Button>
+                    <Button size="icon" variant="ghost" className="h-8 w-8" title="الواجهة العامة" onClick={() => window.open(`/store/${s.id}`, "_blank")}><Eye className="h-3.5 w-3.5 opacity-70" /></Button>
+                    <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive" title="حذف نهائي" onClick={() => setDeleteDlg({ open: true, store: s, confirm: "" })}>
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
                   </div>

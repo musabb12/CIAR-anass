@@ -184,18 +184,40 @@ export const DEFAULT_FOOTER: FooterContent = {
   phone: "",
 };
 
+export type AiFeatures = {
+  chat: boolean;
+  sentiment: boolean;
+  seo: boolean;
+  recommendations: boolean;
+  inventory: boolean;
+  fraud: boolean;
+};
+
 export type AiContent = {
   enabled: boolean;
   name: string;
   greeting: string;
+  greetingEn: string;
   instructions: string;
   suggestions: string[];
+  features: AiFeatures;
+};
+
+export const DEFAULT_AI_FEATURES: AiFeatures = {
+  chat: true,
+  sentiment: true,
+  seo: false,
+  recommendations: true,
+  inventory: true,
+  fraud: true,
 };
 
 export const DEFAULT_AI: AiContent = {
   enabled: true,
   name: "جني",
   greeting: "أهلاً بك في مول CIAR ✨ أنا مساعدك الذكي — أساعدك في إيجاد أفضل المنتجات والعروض. كيف أخدمك؟",
+  greetingEn: "Welcome to CIAR Mall ✨ I'm your smart assistant. How can I help you?",
   instructions: "",
   suggestions: ["ما هي أفضل العروض اليوم؟", "ساعدني في إيجاد هدية", "كيف أتتبع طلبي؟"],
+  features: DEFAULT_AI_FEATURES,
 };

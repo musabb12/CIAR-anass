@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   Megaphone, LayoutGrid, Type, Search, Palette, PanelBottom, Plus, Trash2,
-  ArrowUp, ArrowDown, Save, Eye, EyeOff, Sparkles,
+  ArrowUp, ArrowDown, Save, Eye, EyeOff,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -13,9 +13,9 @@ import { Label } from "@/components/ui/label";
 import {
   useSiteContent, useSiteContentAdmin,
   DEFAULT_TICKER, DEFAULT_HOME_SECTIONS, DEFAULT_PAGE_TEXTS,
-  DEFAULT_SEO, DEFAULT_APPEARANCE, DEFAULT_FOOTER, DEFAULT_AI,
+  DEFAULT_SEO, DEFAULT_APPEARANCE, DEFAULT_FOOTER,
   type TickerContent, type HomeSectionsContent, type PageTextsContent,
-  type SeoContent, type AppearanceContent, type FooterContent, type AiContent,
+  type SeoContent, type AppearanceContent, type FooterContent,
   type HomeSectionKey,
 } from "@/hooks/useSiteContent";
 
@@ -52,7 +52,6 @@ const TABS = [
   { id: "seo", label: "SEO", icon: Search },
   { id: "appearance", label: "المظهر والخطوط", icon: Palette },
   { id: "footer", label: "الفوتر", icon: PanelBottom },
-  { id: "ai", label: "الذكاء الاصطناعي", icon: Sparkles },
 ];
 
 /** مزامنة القيمة المحفوظة مع الحالة المحلية مرة واحدة عند التحميل */
@@ -79,7 +78,6 @@ const SiteContentCenter = () => {
   const storedSeo = useSiteContent<SeoContent>("seo", DEFAULT_SEO);
   const storedAppearance = useSiteContent<AppearanceContent>("appearance", DEFAULT_APPEARANCE);
   const storedFooter = useSiteContent<FooterContent>("footer", DEFAULT_FOOTER);
-  const storedAi = useSiteContent<AiContent>("ai_assistant", DEFAULT_AI);
 
   const [ticker, setTicker] = useSynced(storedTicker, ready);
   const [sections, setSections] = useSynced(storedSections, ready);
@@ -87,7 +85,6 @@ const SiteContentCenter = () => {
   const [seo, setSeo] = useSynced(storedSeo, ready);
   const [appearance, setAppearance] = useSynced(storedAppearance, ready);
   const [footer, setFooter] = useSynced(storedFooter, ready);
-  const [ai, setAi] = useSynced(storedAi, ready);
 
   const persist = async (key: string, value: any, label: string) => {
     setSaving(true);
@@ -378,53 +375,6 @@ const SiteContentCenter = () => {
         </Card>
       )}
 
-      {/* ═══ الذكاء الاصطناعي ═══ */}
-      {tab === "ai" && (
-        <Card className="p-6 space-y-5">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-bold text-lg">مساعد الجني الذكي</h3>
-              <p className="text-xs text-muted-foreground">التحكم الكامل بمساعد الذكاء الاصطناعي الظاهر للزوار</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <Label className="text-sm">مفعّل</Label>
-              <Switch checked={ai.enabled} onCheckedChange={(v) => setAi({ ...ai, enabled: v })} />
-            </div>
-          </div>
-          <div className="space-y-3">
-            <div>
-              <Label className="text-xs">اسم المساعد</Label>
-              <Input value={ai.name} onChange={(e) => setAi({ ...ai, name: e.target.value })} placeholder="جني" />
-            </div>
-            <div>
-              <Label className="text-xs">رسالة الترحيب الأولى</Label>
-              <Textarea rows={3} value={ai.greeting} onChange={(e) => setAi({ ...ai, greeting: e.target.value })} />
-            </div>
-            <div>
-              <Label className="text-xs">شخصية المساعد وتعليماته</Label>
-              <Textarea
-                rows={4}
-                value={ai.instructions}
-                onChange={(e) => setAi({ ...ai, instructions: e.target.value })}
-                placeholder="مثال: كن ودوداً ومختصراً، ركّز على عروض اليوم، تحدث باللهجة اليمنية..."
-              />
-              <p className="mt-1 text-[11px] text-muted-foreground">تُمرَّر للمساعد في كل محادثة — تحكم بأسلوبه وما يروّج له</p>
-            </div>
-            <div>
-              <Label className="text-xs">اقتراحات سريعة تظهر للزائر (كل اقتراح في سطر)</Label>
-              <Textarea
-                rows={3}
-                value={ai.suggestions.join("\n")}
-                onChange={(e) => setAi({ ...ai, suggestions: e.target.value.split("\n") })}
-                placeholder={"ما هي أفضل العروض اليوم؟\nساعدني في إيجاد هدية\nتتبع طلبي"}
-              />
-            </div>
-          </div>
-          <Button variant="hero" disabled={saving} onClick={() => persist("ai_assistant", { ...ai, suggestions: ai.suggestions.map((x) => x.trim()).filter(Boolean) }, "إعدادات الذكاء الاصطناعي")}>
-            <Save className="h-4 w-4 me-1" /> حفظ ونشر
-          </Button>
-        </Card>
-      )}
     </div>
   );
 };

@@ -99,7 +99,7 @@ const GenieAssistant = () => {
     } finally { setLoading(false); }
   };
 
-  if (!ai.enabled) return null;
+  if (!ai.enabled || ai.features?.chat === false) return null;
 
   return (
     <>
