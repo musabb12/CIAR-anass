@@ -37,7 +37,7 @@ const HeroMediaManager = () => {
   const [subtitle, setSubtitle] = useState("");
 
   const load = async () => {
-    const { data } = await supabase.from("hero_media" as any).select("*").order("sort_order", { ascending: true });
+    const { data } = await supabase.from("hero_media" as any).select("*").neq("media_type", "cms").order("sort_order", { ascending: true });
     setItems((data as any) || []);
     setLoading(false);
   };

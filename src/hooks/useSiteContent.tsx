@@ -11,16 +11,26 @@ let cache: Record<string, any> | null = null;
 let loadPromise: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 
+/**
+ * التخزين: صفوف hero_media من نوع "cms" — جدول موجود مسبقاً بصلاحيات جاهزة
+ * (قراءة عامة + كتابة للأدمن). المفتاح في title والمحتوى JSON في url.
+ * is_active=false دائماً فلا تظهر في سلايدر الهيرو إطلاقاً — تخزين خفي بالكامل.
+ */
+const CMS_TYPE = "cms";
+
 const load = () => {
   if (!loadPromise) {
     loadPromise = (async () => {
       try {
-        const { data, error } = await supabase.from("site_content" as any).select("key,value");
+        const { data, error } = await supabase
+          .from("hero_media" as any)
+          .select("title,url")
+          .eq("media_type", CMS_TYPE);
+        cache = {};
         if (!error && data) {
-          cache = {};
-          (data as any[]).forEach((row) => { cache![row.key] = row.value; });
-        } else {
-          cache = {};
+          (data as any[]).forEach((row) => {
+            try { cache![row.title] = JSON.parse(row.url); } catch { /* skip */ }
+          });
         }
       } catch {
         cache = {};
@@ -61,11 +71,31 @@ export function useSiteContentAdmin() {
   }, []);
 
   const save = useCallback(async (key: string, value: any) => {
-    // upsert يدوي يعمل حتى بدون توليد أنواع للجدول الجديد
-    const { error } = await supabase.from("site_content" as any).upsert(
-      { key, value, updated_at: new Date().toISOString() } as any,
-      { onConflict: "key" }
-    );
+    const payload = JSON.stringify(value);
+    // حدّث إن وُجد، وإلا أدرج — upsert يدوي لأن لا قيد فريد على title
+    const { data: existing } = await supabase
+      .from("hero_media" as any)
+      .select("id")
+      .eq("media_type", CMS_TYPE)
+      .eq("title", key)
+      .limit(1);
+    let error: any = null;
+    if (existing && (existing as any[]).length) {
+      const res = await supabase
+        .from("hero_media" as any)
+        .update({ url: payload, updated_at: new Date().toISOString() } as any)
+        .eq("id", (existing as any[])[0].id);
+      error = res.error;
+    } else {
+      const res = await supabase.from("hero_media" as any).insert({
+        media_type: CMS_TYPE,
+        title: key,
+        url: payload,
+        is_active: false,
+        sort_order: 9999,
+      } as any);
+      error = res.error;
+    }
     if (!error) {
       if (cache) cache[key] = value;
       listeners.forEach((fn) => fn());
@@ -73,8 +103,7 @@ export function useSiteContentAdmin() {
     return error;
   }, []);
 
-  const ready = cache !== null;
-  return { save, ready, tableMissing: ready && cache !== null && Object.keys(cache ?? {}).length === 0 };
+  return { save, ready: cache !== null };
 }
 
 /* ─────────── البنية الافتراضية لكل كتلة ─────────── */
@@ -132,6 +161,7 @@ export type AppearanceContent = {
   goldAccent: string;
   buyOrange: string;
   background: string;
+  fontFamily: string;
 };
 
 export const DEFAULT_APPEARANCE: AppearanceContent = {
@@ -139,6 +169,7 @@ export const DEFAULT_APPEARANCE: AppearanceContent = {
   goldAccent: "#C9A86A",
   buyOrange: "#F97316",
   background: "#F7F5F0",
+  fontFamily: "Tajawal",
 };
 
 export type FooterContent = {
@@ -151,4 +182,20 @@ export const DEFAULT_FOOTER: FooterContent = {
   about: "",
   email: "support@ciar-mall.com",
   phone: "",
+};
+
+export type AiContent = {
+  enabled: boolean;
+  name: string;
+  greeting: string;
+  instructions: string;
+  suggestions: string[];
+};
+
+export const DEFAULT_AI: AiContent = {
+  enabled: true,
+  name: "جني",
+  greeting: "أهلاً بك في مول CIAR ✨ أنا مساعدك الذكي — أساعدك في إيجاد أفضل المنتجات والعروض. كيف أخدمك؟",
+  instructions: "",
+  suggestions: ["ما هي أفضل العروض اليوم؟", "ساعدني في إيجاد هدية", "كيف أتتبع طلبي؟"],
 };

@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   Megaphone, LayoutGrid, Type, Search, Palette, PanelBottom, Plus, Trash2,
-  ArrowUp, ArrowDown, Save, Eye, EyeOff, Database, Copy, ExternalLink,
+  ArrowUp, ArrowDown, Save, Eye, EyeOff, Sparkles,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,12 +11,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import {
-  useSiteContentAdmin, DEFAULT_TICKER, DEFAULT_HOME_SECTIONS, DEFAULT_PAGE_TEXTS,
-  DEFAULT_SEO, DEFAULT_APPEARANCE, DEFAULT_FOOTER,
+  useSiteContent, useSiteContentAdmin,
+  DEFAULT_TICKER, DEFAULT_HOME_SECTIONS, DEFAULT_PAGE_TEXTS,
+  DEFAULT_SEO, DEFAULT_APPEARANCE, DEFAULT_FOOTER, DEFAULT_AI,
   type TickerContent, type HomeSectionsContent, type PageTextsContent,
-  type SeoContent, type AppearanceContent, type FooterContent, type HomeSectionKey,
+  type SeoContent, type AppearanceContent, type FooterContent, type AiContent,
+  type HomeSectionKey,
 } from "@/hooks/useSiteContent";
-import { supabase } from "@/integrations/supabase/client";
 
 const SECTION_LABELS: Record<HomeSectionKey, string> = {
   hero: "الهيرو (السلايدر الرئيسي)",
@@ -35,102 +36,66 @@ const PAGE_LABELS: Record<string, string> = {
   "/stores": "المتاجر",
 };
 
+const FONT_OPTIONS = [
+  { id: "Tajawal", label: "Tajawal — الحالي" },
+  { id: "Cairo", label: "Cairo" },
+  { id: "Almarai", label: "Almarai" },
+  { id: "Rubik", label: "Rubik" },
+  { id: "IBM Plex Sans Arabic", label: "IBM Plex Arabic" },
+  { id: "Changa", label: "Changa" },
+];
+
 const TABS = [
   { id: "ticker", label: "شريط الأخبار", icon: Megaphone },
   { id: "sections", label: "أقسام الرئيسية", icon: LayoutGrid },
   { id: "texts", label: "نصوص الصفحات", icon: Type },
   { id: "seo", label: "SEO", icon: Search },
-  { id: "appearance", label: "المظهر والألوان", icon: Palette },
+  { id: "appearance", label: "المظهر والخطوط", icon: Palette },
   { id: "footer", label: "الفوتر", icon: PanelBottom },
+  { id: "ai", label: "الذكاء الاصطناعي", icon: Sparkles },
 ];
 
-const MIGRATION_SQL = `create table if not exists public.site_content (
-  key text primary key,
-  value jsonb not null default '{}'::jsonb,
-  updated_at timestamptz not null default now()
-);
-alter table public.site_content enable row level security;
-create policy "site_content_public_read" on public.site_content for select using (true);
-create policy "site_content_admin_write" on public.site_content for insert with check (public.has_role(auth.uid(), 'admin'));
-create policy "site_content_admin_update" on public.site_content for update using (public.has_role(auth.uid(), 'admin'));
-create policy "site_content_admin_delete" on public.site_content for delete using (public.has_role(auth.uid(), 'admin'));`;
+/** مزامنة القيمة المحفوظة مع الحالة المحلية مرة واحدة عند التحميل */
+function useSynced<T>(stored: T, ready: boolean) {
+  const [local, setLocal] = useState<T>(stored);
+  const synced = useRef(false);
+  useEffect(() => {
+    if (ready && !synced.current) {
+      synced.current = true;
+      setLocal(stored);
+    }
+  }, [ready, stored]);
+  return [local, setLocal] as const;
+}
 
 const SiteContentCenter = () => {
-  const { save } = useSiteContentAdmin();
+  const { save, ready } = useSiteContentAdmin();
   const [tab, setTab] = useState("ticker");
-  const [tableState, setTableState] = useState<"checking" | "ok" | "missing">("checking");
   const [saving, setSaving] = useState(false);
 
-  // فحص وجود الجدول
-  useEffect(() => {
-    supabase.from("site_content" as any).select("key").limit(1)
-      .then(({ error }) => setTableState(error ? "missing" : "ok"));
-  }, []);
+  const storedTicker = useSiteContent<TickerContent>("news_ticker", DEFAULT_TICKER);
+  const storedSections = useSiteContent<HomeSectionsContent>("home_sections", DEFAULT_HOME_SECTIONS);
+  const storedTexts = useSiteContent<PageTextsContent>("page_texts", DEFAULT_PAGE_TEXTS);
+  const storedSeo = useSiteContent<SeoContent>("seo", DEFAULT_SEO);
+  const storedAppearance = useSiteContent<AppearanceContent>("appearance", DEFAULT_APPEARANCE);
+  const storedFooter = useSiteContent<FooterContent>("footer", DEFAULT_FOOTER);
+  const storedAi = useSiteContent<AiContent>("ai_assistant", DEFAULT_AI);
 
-  // حالات كل كتلة
-  const [ticker, setTicker] = useState<TickerContent>(DEFAULT_TICKER);
-  const [sections, setSections] = useState<HomeSectionsContent>(DEFAULT_HOME_SECTIONS);
-  const [texts, setTexts] = useState<PageTextsContent>(DEFAULT_PAGE_TEXTS);
-  const [seo, setSeo] = useState<SeoContent>(DEFAULT_SEO);
-  const [appearance, setAppearance] = useState<AppearanceContent>(DEFAULT_APPEARANCE);
-  const [footer, setFooter] = useState<FooterContent>(DEFAULT_FOOTER);
-
-  // تحميل القيم الحالية
-  useEffect(() => {
-    if (tableState !== "ok") return;
-    supabase.from("site_content" as any).select("key,value").then(({ data }) => {
-      const map: Record<string, any> = {};
-      (data as any[] ?? []).forEach((r) => { map[r.key] = r.value; });
-      if (map.news_ticker) setTicker({ ...DEFAULT_TICKER, ...map.news_ticker });
-      if (map.home_sections) setSections({ ...DEFAULT_HOME_SECTIONS, ...map.home_sections });
-      if (map.page_texts) setTexts({ ...DEFAULT_PAGE_TEXTS, ...map.page_texts });
-      if (map.seo) setSeo({ ...DEFAULT_SEO, ...map.seo });
-      if (map.appearance) setAppearance({ ...DEFAULT_APPEARANCE, ...map.appearance });
-      if (map.footer) setFooter({ ...DEFAULT_FOOTER, ...map.footer });
-    });
-  }, [tableState]);
+  const [ticker, setTicker] = useSynced(storedTicker, ready);
+  const [sections, setSections] = useSynced(storedSections, ready);
+  const [texts, setTexts] = useSynced(storedTexts, ready);
+  const [seo, setSeo] = useSynced(storedSeo, ready);
+  const [appearance, setAppearance] = useSynced(storedAppearance, ready);
+  const [footer, setFooter] = useSynced(storedFooter, ready);
+  const [ai, setAi] = useSynced(storedAi, ready);
 
   const persist = async (key: string, value: any, label: string) => {
     setSaving(true);
     const err = await save(key, value);
     setSaving(false);
-    if (err) toast.error(`فشل حفظ ${label}: ${err.message}`);
+    if (err) toast.error(`فشل حفظ ${label}`);
     else toast.success(`تم حفظ ${label} — ظاهر فوراً في الموقع`);
   };
-
-  if (tableState === "checking") {
-    return <Card className="p-10 text-center text-muted-foreground">جاري فحص قاعدة البيانات...</Card>;
-  }
-
-  if (tableState === "missing") {
-    return (
-      <Card className="p-6 space-y-4 border-amber-500/40">
-        <div className="flex items-center gap-3">
-          <Database className="h-8 w-8 text-amber-400" />
-          <div>
-            <h3 className="font-bold text-lg">خطوة واحدة لتفعيل إدارة المحتوى</h3>
-            <p className="text-sm text-muted-foreground">جدول site_content غير موجود بعد — نفّذ هذا SQL مرة واحدة في لوحة Supabase ثم حدّث الصفحة</p>
-          </div>
-        </div>
-        <ol className="text-sm space-y-1.5 list-decimal list-inside text-muted-foreground">
-          <li>افتح <a href="https://supabase.com/dashboard/project/tuvekruxhyntaxxsivyv/sql/new" target="_blank" rel="noreferrer" className="text-primary underline inline-flex items-center gap-1">محرر SQL في Supabase <ExternalLink className="h-3 w-3" /></a></li>
-          <li>الصق الكود التالي واضغط Run</li>
-          <li>عُد لهذه الصفحة وحدّثها</li>
-        </ol>
-        <div className="relative">
-          <pre className="rounded-xl bg-slate-950 text-slate-200 text-xs p-4 overflow-x-auto whitespace-pre-wrap" dir="ltr">{MIGRATION_SQL}</pre>
-          <Button
-            size="sm"
-            variant="gold"
-            className="absolute top-2 end-2"
-            onClick={() => { navigator.clipboard.writeText(MIGRATION_SQL); toast.success("تم النسخ"); }}
-          >
-            <Copy className="h-3.5 w-3.5 me-1" /> نسخ
-          </Button>
-        </div>
-      </Card>
-    );
-  }
 
   return (
     <div className="space-y-5">
@@ -267,7 +232,7 @@ const SiteContentCenter = () => {
           <div className="space-y-4">
             {Object.keys(PAGE_LABELS).map((path) => (
               <div key={path} className="rounded-xl border border-border p-4 space-y-3">
-                <div className="font-bold text-sm text-emerald-400">{PAGE_LABELS[path]} <span className="text-xs text-muted-foreground font-normal" dir="ltr">{path}</span></div>
+                <div className="font-bold text-sm text-emerald-400">{PAGE_LABELS[path]}</div>
                 <div className="grid gap-3 md:grid-cols-2">
                   <div>
                     <Label className="text-xs">العنوان الرئيسي</Label>
@@ -313,10 +278,10 @@ const SiteContentCenter = () => {
             </div>
             <div>
               <Label className="text-xs">الكلمات المفتاحية (مفصولة بفواصل)</Label>
-              <Input value={seo.keywords} onChange={(e) => setSeo({ ...seo, keywords: e.target.value })} placeholder="مول, تسوق, يمن, متاجر" dir="rtl" />
+              <Input value={seo.keywords} onChange={(e) => setSeo({ ...seo, keywords: e.target.value })} placeholder="مول, تسوق, متاجر" dir="rtl" />
             </div>
             <div>
-              <Label className="text-xs">صورة المشاركة (OG Image) — رابط</Label>
+              <Label className="text-xs">صورة المشاركة — رابط</Label>
               <Input value={seo.ogImage} onChange={(e) => setSeo({ ...seo, ogImage: e.target.value })} placeholder="https://..." dir="ltr" />
             </div>
           </div>
@@ -326,12 +291,12 @@ const SiteContentCenter = () => {
         </Card>
       )}
 
-      {/* ═══ المظهر ═══ */}
+      {/* ═══ المظهر والخطوط ═══ */}
       {tab === "appearance" && (
         <Card className="p-6 space-y-5">
           <div>
-            <h3 className="font-bold text-lg">المظهر والألوان</h3>
-            <p className="text-xs text-muted-foreground">هوية الموقع اللونية — تتطبق فوراً على الوضع الفاتح</p>
+            <h3 className="font-bold text-lg">المظهر والألوان والخطوط</h3>
+            <p className="text-xs text-muted-foreground">هوية الموقع البصرية — تتطبق فوراً على كل الصفحات</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {([
@@ -354,6 +319,27 @@ const SiteContentCenter = () => {
               </div>
             ))}
           </div>
+
+          <div>
+            <Label className="text-xs">خط الموقع العربي</Label>
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {FONT_OPTIONS.map((f) => (
+                <button
+                  key={f.id}
+                  onClick={() => setAppearance({ ...appearance, fontFamily: f.id })}
+                  className={`rounded-xl border p-3 text-sm font-semibold transition ${
+                    appearance.fontFamily === f.id
+                      ? "border-emerald-500 bg-emerald-500/10 text-emerald-400"
+                      : "border-border hover:border-emerald-400/50"
+                  }`}
+                  style={{ fontFamily: `'${f.id}', sans-serif` }}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="flex gap-2">
             <Button variant="hero" disabled={saving} onClick={() => persist("appearance", appearance, "المظهر")}>
               <Save className="h-4 w-4 me-1" /> حفظ ونشر
@@ -387,6 +373,54 @@ const SiteContentCenter = () => {
             </div>
           </div>
           <Button variant="hero" disabled={saving} onClick={() => persist("footer", footer, "الفوتر")}>
+            <Save className="h-4 w-4 me-1" /> حفظ ونشر
+          </Button>
+        </Card>
+      )}
+
+      {/* ═══ الذكاء الاصطناعي ═══ */}
+      {tab === "ai" && (
+        <Card className="p-6 space-y-5">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="font-bold text-lg">مساعد الجني الذكي</h3>
+              <p className="text-xs text-muted-foreground">التحكم الكامل بمساعد الذكاء الاصطناعي الظاهر للزوار</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <Label className="text-sm">مفعّل</Label>
+              <Switch checked={ai.enabled} onCheckedChange={(v) => setAi({ ...ai, enabled: v })} />
+            </div>
+          </div>
+          <div className="space-y-3">
+            <div>
+              <Label className="text-xs">اسم المساعد</Label>
+              <Input value={ai.name} onChange={(e) => setAi({ ...ai, name: e.target.value })} placeholder="جني" />
+            </div>
+            <div>
+              <Label className="text-xs">رسالة الترحيب الأولى</Label>
+              <Textarea rows={3} value={ai.greeting} onChange={(e) => setAi({ ...ai, greeting: e.target.value })} />
+            </div>
+            <div>
+              <Label className="text-xs">شخصية المساعد وتعليماته</Label>
+              <Textarea
+                rows={4}
+                value={ai.instructions}
+                onChange={(e) => setAi({ ...ai, instructions: e.target.value })}
+                placeholder="مثال: كن ودوداً ومختصراً، ركّز على عروض اليوم، تحدث باللهجة اليمنية..."
+              />
+              <p className="mt-1 text-[11px] text-muted-foreground">تُمرَّر للمساعد في كل محادثة — تحكم بأسلوبه وما يروّج له</p>
+            </div>
+            <div>
+              <Label className="text-xs">اقتراحات سريعة تظهر للزائر (كل اقتراح في سطر)</Label>
+              <Textarea
+                rows={3}
+                value={ai.suggestions.join("\n")}
+                onChange={(e) => setAi({ ...ai, suggestions: e.target.value.split("\n") })}
+                placeholder={"ما هي أفضل العروض اليوم؟\nساعدني في إيجاد هدية\nتتبع طلبي"}
+              />
+            </div>
+          </div>
+          <Button variant="hero" disabled={saving} onClick={() => persist("ai_assistant", { ...ai, suggestions: ai.suggestions.map((x) => x.trim()).filter(Boolean) }, "إعدادات الذكاء الاصطناعي")}>
             <Save className="h-4 w-4 me-1" /> حفظ ونشر
           </Button>
         </Card>

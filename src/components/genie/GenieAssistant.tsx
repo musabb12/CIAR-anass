@@ -6,13 +6,13 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { useSiteContent, DEFAULT_AI, type AiContent } from "@/hooks/useSiteContent";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-const GREETING = "أهلاً بك في عالمك يا سيدي ✨ لقد حللتُ تفضيلاتك ووفّرت لك أفضل عروض ألمانيا اليوم في مدينتك. هل تود €تها؟";
-
 const GenieAssistant = () => {
   const { user } = useAuth();
+  const ai = useSiteContent<AiContent>("ai_assistant", DEFAULT_AI);
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -33,7 +33,7 @@ const GenieAssistant = () => {
         .order("sales_count", { ascending: false })
         .limit(3);
       setSmartDeals(data || []);
-      if (!messages.length) setMessages([{ role: "assistant", content: GREETING }]);
+      if (!messages.length) setMessages([{ role: "assistant", content: ai.greeting || DEFAULT_AI.greeting }]);
     })();
   }, [open]);
 
@@ -53,7 +53,10 @@ const GenieAssistant = () => {
           Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
         },
         body: JSON.stringify({
-          messages: [...messages, userMsg].map((m) => ({ role: m.role, content: m.content })),
+          messages: [
+            ...(ai.instructions?.trim() ? [{ role: "system", content: ai.instructions.trim() }] : []),
+            ...[...messages, userMsg].map((m) => ({ role: m.role, content: m.content })),
+          ],
           context: user ? { user_id: user.id } : null,
         }),
       });
@@ -96,6 +99,8 @@ const GenieAssistant = () => {
     } finally { setLoading(false); }
   };
 
+  if (!ai.enabled) return null;
+
   return (
     <>
       {/* Floating Genie Button */}
@@ -124,7 +129,7 @@ const GenieAssistant = () => {
                   <Wand2 className="h-5 w-5 text-accent" />
                 </div>
                 <div>
-                  <div className="font-display font-bold text-sm">خادم مول CIAR</div>
+                  <div className="font-display font-bold text-sm">{ai.name || "جني"} — مول CIAR</div>
                   <div className="text-[10px] text-muted-foreground">مساعدك الذكي ✨</div>
                 </div>
               </div>
@@ -163,6 +168,22 @@ const GenieAssistant = () => {
                 </div>
               )}
             </div>
+
+            {/* اقتراحات سريعة */}
+            {messages.length <= 1 && ai.suggestions.filter(Boolean).length > 0 && (
+              <div className="flex flex-wrap gap-1.5 px-3 pb-2">
+                {ai.suggestions.filter(Boolean).slice(0, 3).map((sg) => (
+                  <button
+                    key={sg}
+                    onClick={() => askGenie(sg)}
+                    disabled={loading}
+                    className="rounded-full border border-accent/30 bg-accent/5 px-3 py-1 text-[11px] font-semibold text-accent transition hover:bg-accent/15"
+                  >
+                    {sg}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* input */}
             <div className="p-3 border-t border-accent/20 flex gap-2">

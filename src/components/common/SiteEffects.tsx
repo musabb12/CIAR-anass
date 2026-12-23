@@ -61,6 +61,13 @@ const SiteEffects = () => {
     }
     if (bg) root.style.setProperty("--background", bg);
 
+    // الخط العربي
+    if (appearance.fontFamily && appearance.fontFamily !== "Tajawal") {
+      document.body.style.fontFamily = `'${appearance.fontFamily}', 'Tajawal', system-ui, sans-serif`;
+    } else {
+      document.body.style.fontFamily = "";
+    }
+
     // لون زر الشراء — تجاوز الأصناف المضمّنة في Tailwind
     const styleId = "buy-orange-override";
     let styleEl = document.getElementById(styleId) as HTMLStyleElement | null;
@@ -84,6 +91,7 @@ const SiteEffects = () => {
       root.style.removeProperty("--accent");
       root.style.removeProperty("--gold");
       root.style.removeProperty("--background");
+      document.body.style.fontFamily = "";
     };
   }, [appearance]);
 
