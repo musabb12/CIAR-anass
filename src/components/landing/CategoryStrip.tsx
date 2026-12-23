@@ -4,27 +4,8 @@ import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import SectionHeader from "@/components/landing/SectionHeader";
+import { categoryImage } from "@/lib/category-images";
 
-const IMG = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=480&q=70`;
-
-const CATEGORY_IMAGES: Record<string, string> = {
-  electronics: IMG("photo-1498049794561-7780e7231661"),
-  fashion: IMG("photo-1445205170230-053b83016050"),
-  food: IMG("photo-1504674900247-0877df9cc836"),
-  home: IMG("photo-1586023492125-27b2c045efd7"),
-  beauty: IMG("photo-1596462502278-27bfdc403348"),
-  sports: IMG("photo-1461896836934-ffe607ba8211"),
-  kids: IMG("photo-1596461404969-9ae70f2830c1"),
-  books: IMG("photo-1512820790803-83ca734da794"),
-  health: IMG("photo-1576091160399-112ba8d25d1d"),
-  education: IMG("photo-1522202176988-66273c2fd55f"),
-  freelancers: IMG("photo-1504148455328-c376907d081c"),
-  trade: IMG("photo-1486406146926-c627a92ad1ab"),
-  restaurants: IMG("photo-1517248135467-4c7edcad34c4"),
-  tourism: IMG("photo-1488646953014-85cb44e25828"),
-  services: IMG("photo-1581578731548-c64695cc6952"),
-};
-const FALLBACK_IMAGE = IMG("photo-1472851294608-062f824d29cc");
 
 const CategoryStrip = () => {
   const [cats, setCats] = useState<any[]>([]);
@@ -107,7 +88,7 @@ const CategoryStrip = () => {
               >
                 <div className="relative h-24 overflow-hidden sm:h-28">
                   <img
-                    src={(c.slug && CATEGORY_IMAGES[c.slug]) || FALLBACK_IMAGE}
+                    src={categoryImage(c.slug)}
                     alt={c.name_ar}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
