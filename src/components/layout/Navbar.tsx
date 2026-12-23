@@ -11,6 +11,7 @@ import ThemeToggle from "@/components/common/ThemeToggle";
 import CountryPicker from "@/components/common/CountryPicker";
 
 const NAV_LINKS = [
+  { label: "الرئيسية", to: "/" },
   { label: "المتجر", to: "/shop" },
   { label: "الأقسام", to: "/categories" },
   { label: "العروض", to: "/deals" },
