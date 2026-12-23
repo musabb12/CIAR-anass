@@ -57,7 +57,7 @@ const ProductDetail = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="container py-8">
+      <main className="container pb-8 pt-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
           {/* Gallery */}
           <div>

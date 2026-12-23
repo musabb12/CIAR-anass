@@ -36,7 +36,7 @@ const Shop = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="container py-8">
+      <main className="container pb-8 pt-24">
         <div className="mb-6">
           <h1 className="text-3xl md:text-4xl font-black mb-2">المتجر</h1>
           <p className="text-sm text-muted-foreground">اكتشف آلاف المنتجات من متاجر ألمانية موثوقة</p>

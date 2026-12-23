@@ -93,7 +93,7 @@ const AdminContact = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
-        <main className="container py-6 max-w-3xl">
+        <main className="container max-w-3xl pb-6 pt-24">
           <Button variant="ghost" size="sm" onClick={() => { setActive(null); load(); }} className="mb-4">
             <ChevronLeft className="h-4 w-4 ms-1" /> عودة
           </Button>

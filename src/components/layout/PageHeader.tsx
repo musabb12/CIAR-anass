@@ -11,7 +11,7 @@ interface Props {
 const PageHeader = ({ title, subtitle, badge, children }: Props) => {
   useEffect(() => { document.title = `${title} — مول CIAR`; }, [title]);
   return (
-    <section className="relative py-16 border-b border-border/50 overflow-hidden">
+    <section className="relative overflow-hidden border-b border-border/50 pb-14 pt-24">
       <div className="absolute inset-0 grid-bg opacity-30" />
       <div className="absolute top-0 -right-32 h-64 w-64 rounded-full bg-primary/15 blur-[100px]" />
       <div className="absolute bottom-0 -left-32 h-64 w-64 rounded-full bg-accent/15 blur-[100px]" />

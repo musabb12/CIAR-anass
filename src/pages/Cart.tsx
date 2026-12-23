@@ -30,7 +30,7 @@ const Cart = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="container py-8">
+      <main className="container pb-8 pt-24">
         <h1 className="text-3xl font-black mb-6">سلة التسوق ({count})</h1>
 
         {loading ? (

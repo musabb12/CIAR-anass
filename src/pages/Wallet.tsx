@@ -58,7 +58,7 @@ const Wallet = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="container py-8">
+      <main className="container pb-8 pt-24">
         <WalletGuard>
           <div className="flex items-center justify-between mb-6">
             <div>

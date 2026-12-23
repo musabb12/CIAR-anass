@@ -70,7 +70,7 @@ const OrderDetail = () => {
       <Navbar />
       <ActionHero show={hero} title="تم التسليم بنجاح!" subtitle="جزاك الله خيراً" onClose={() => setHero(false)} />
 
-      <main className="container py-8">
+      <main className="container pb-8 pt-24">
         <Link to="/orders" className="text-sm text-primary hover:underline mb-4 inline-block">← العودة إلى الطلبات</Link>
 
         <div className="glass rounded-2xl p-6 mb-6">
