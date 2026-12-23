@@ -86,7 +86,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-[78vh] overflow-hidden bg-[hsl(230_32%_7%)] pt-16">
+    <section className="relative min-h-[78vh] overflow-hidden bg-[hsl(209_63%_10%)] pt-16">
       {/* Slideshow — gentle cross-fade only, no zoom/kenburns */}
       <div className="absolute inset-0">
         {slides.map((s, i) => {
@@ -125,7 +125,7 @@ const Hero = () => {
           className="absolute inset-0 z-[3] pointer-events-none"
           style={{
             background:
-              `linear-gradient(180deg, hsl(230 32% 7% / 0.28) 0%, hsl(230 32% 7% / ${0.15 + (current.overlay_opacity ?? 0.45) * 0.2}) 55%, hsl(var(--background)) 100%)`,
+              `linear-gradient(180deg, hsl(209 63% 10% / 0.28) 0%, hsl(209 63% 10% / ${0.15 + (current.overlay_opacity ?? 0.45) * 0.2}) 55%, hsl(var(--background)) 100%)`,
           }}
         />
 

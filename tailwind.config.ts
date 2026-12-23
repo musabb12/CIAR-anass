@@ -21,6 +21,20 @@ export default {
         cyber: ['Changa', 'El Messiri', 'Tajawal', 'sans-serif'],
       },
       colors: {
+        // درجات الذهبي الهادئ (#C9A86A) — تحل محل amber في كل الموقع
+        amber: {
+          50: "#FBF7EE",
+          100: "#F5EDDA",
+          200: "#EBDDBA",
+          300: "#DECA96",
+          400: "#C9A86A",
+          500: "#BD9758",
+          600: "#A88145",
+          700: "#87683A",
+          800: "#6D5431",
+          900: "#5A4629",
+          950: "#332617",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

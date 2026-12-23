@@ -35,7 +35,7 @@ const Stores = () => {
       <Navbar />
 
       {/* Navy-gold page header — CIAR VIP style */}
-      <section className="relative overflow-hidden bg-[hsl(230_32%_7%)] pb-14 pt-28">
+      <section className="relative overflow-hidden bg-[hsl(209_63%_10%)] pb-14 pt-28">
         <div className="dot-pattern absolute inset-0 opacity-40" />
         <div className="mesh-gradient-gold absolute inset-0" />
         <div className="container relative">

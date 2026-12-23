@@ -30,7 +30,7 @@ const COLS = [
 ];
 
 const Footer = () => (
-  <footer className="relative overflow-hidden bg-[hsl(230_32%_7%)] py-14 text-slate-300">
+  <footer className="relative overflow-hidden bg-[hsl(209_63%_10%)] py-14 text-slate-300">
     <div className="dot-pattern absolute inset-0 opacity-40" />
     <div className="glow-line-gold absolute inset-x-0 top-0" />
     <div className="container relative">
