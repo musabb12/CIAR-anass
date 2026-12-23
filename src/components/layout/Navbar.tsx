@@ -51,8 +51,8 @@ const Navbar = () => {
       <div className={`container relative flex items-center justify-between gap-2 overflow-hidden transition-all duration-500 ${scrolled ? "h-14" : "h-16"}`}>
         <div className="flex items-center gap-2 shrink-0">
           <Link to="/" className="flex items-baseline gap-2 group">
-            <span className={`brand-logo-text text-xl sm:text-2xl ${scrolled ? "" : "brand-logo-on-dark"}`}>CIAR</span>
-            <span className={`hidden font-display text-[11px] font-semibold tracking-wide sm:block ${scrolled ? "text-muted-foreground" : "text-white/65"}`}>
+            <span className={`brand-logo-text text-3xl sm:text-4xl ${scrolled ? "" : "brand-logo-on-dark"}`}>CIAR</span>
+            <span className={`hidden font-display text-sm font-semibold tracking-wide sm:block ${scrolled ? "text-muted-foreground" : "text-white/65"}`}>
               مـول
             </span>
           </Link>

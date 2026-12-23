@@ -37,7 +37,7 @@ const Footer = () => (
       <div className="grid grid-cols-2 gap-10 pb-10 md:grid-cols-5">
         <div className="col-span-2">
           <div className="mb-4">
-            <span className="brand-logo-text text-3xl">CIAR</span>
+            <span className="brand-logo-text text-4xl">CIAR</span>
             <div className="mt-3 text-[10px] tracking-[0.35em] text-amber-200/50">MALL · GLOBAL COMMERCE</div>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-400">
