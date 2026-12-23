@@ -26,7 +26,6 @@ import Wallet from "./pages/Wallet";
 import Wishlist from "./pages/Wishlist";
 import Profile from "./pages/Profile";
 import Notifications from "./pages/Notifications";
-import Jobs from "./pages/Jobs";
 import Deals from "./pages/Deals";
 import NewArrivals from "./pages/NewArrivals";
 import Bestsellers from "./pages/Bestsellers";
@@ -47,7 +46,6 @@ import CustomerDashboard from "./pages/dashboard/Customer";
 import SellerDashboard from "./pages/dashboard/Seller";
 import FactoryDashboard from "./pages/dashboard/Factory";
 import PilotDashboard from "./pages/dashboard/Pilot";
-import JobseekerDashboard from "./pages/dashboard/Jobseeker";
 import AdminDashboard from "./pages/dashboard/Admin";
 import SellerUpgrade from "./pages/seller/Upgrade";
 import SellerPromote from "./pages/seller/Promote";
@@ -74,7 +72,6 @@ const App = () => (
               <Route path="/stores" element={<Stores />} />
               <Route path="/product/:id" element={<ProductDetail />} />
               <Route path="/store/:id" element={<StoreDetail />} />
-              <Route path="/jobs" element={<Jobs />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
               <Route path="/orders" element={<ProtectedRoute><Orders /></ProtectedRoute>} />
@@ -105,7 +102,6 @@ const App = () => (
               <Route path="/seller/promote"      element={<ProtectedRoute requireRole="seller"><SellerPromote /></ProtectedRoute>} />
               <Route path="/dashboard/factory"   element={<ProtectedRoute requireRole="factory"><FactoryDashboard /></ProtectedRoute>} />
               <Route path="/dashboard/pilot"     element={<ProtectedRoute requireRole="pilot"><PilotDashboard /></ProtectedRoute>} />
-              <Route path="/dashboard/jobseeker" element={<ProtectedRoute requireRole="jobseeker"><JobseekerDashboard /></ProtectedRoute>} />
               <Route path="/dashboard/admin"     element={<ProtectedRoute requireRole="admin"><AdminDashboard /></ProtectedRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>

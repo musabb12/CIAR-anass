@@ -3,6 +3,7 @@ import Hero from "@/components/landing/Hero";
 import CategoryStrip from "@/components/landing/CategoryStrip";
 import MallStores from "@/components/landing/MallStores";
 import ProductRows from "@/components/landing/ProductRows";
+import PaymentMethods from "@/components/landing/PaymentMethods";
 import Footer from "@/components/landing/Footer";
 import { useEffect } from "react";
 import { Truck, ShieldCheck, RotateCcw, BadgePercent } from "lucide-react";
@@ -19,7 +20,7 @@ const Index = () => {
     document.title = "مول CIAR — بوابتك إلى عالم التسوق";
     const meta = document.querySelector('meta[name="description"]') ||
       Object.assign(document.createElement("meta"), { name: "description" });
-    (meta as HTMLMetaElement).content = "مول CIAR — منصة تجارة عالمية متكاملة: متاجر، توصيل ذكي، محفظة موحّدة، ووظائف وB2B.";
+    (meta as HTMLMetaElement).content = "مول CIAR — منصة تجارة عالمية متكاملة: متاجر، توصيل ذكي، محفظة موحّدة، وتجربة شراء فاخرة.";
     if (!meta.parentElement) document.head.appendChild(meta);
   }, []);
 
@@ -33,6 +34,8 @@ const Index = () => {
       <MallStores />
       <div className="section-divider-gold mx-auto max-w-7xl" />
       <ProductRows />
+      <div className="section-divider-gold mx-auto max-w-7xl" />
+      <PaymentMethods />
 
       {/* Trust strip */}
       <section className="border-t border-border/50 py-10">

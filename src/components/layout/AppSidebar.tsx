@@ -62,7 +62,6 @@ const groups = [
       { title: "كن بائعاً", url: "/dashboard/seller", icon: Store, auth: true },
       { title: "بوابة المصانع B2B", url: "/dashboard/factory", icon: Factory, auth: true },
       { title: "كن موصِّلاً", url: "/dashboard/pilot", icon: Bike, auth: true },
-      { title: "الوظائف", url: "/jobs", icon: Briefcase },
     ],
   },
   {

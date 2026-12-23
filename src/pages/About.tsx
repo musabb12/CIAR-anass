@@ -9,7 +9,7 @@ const About = () => (
       <Card className="p-8 mb-6">
         <p className="text-lg leading-relaxed text-muted-foreground">
           <span className="text-gradient-primary font-bold">مول CIAR</span> منصة يمنية متكاملة تجمع بين التجارة الإلكترونية،
-          التوصيل الذكي، الوظائف، وخدمات B2B في مكان واحد. نؤمن بأن مستقبلك معنا أفضل — تسوّق من مكانك، وتمتع بتجربة سينمائية لا مثيل لها.
+          التوصيل الذكي، وخدمات B2B في مكان واحد. نؤمن بأن مستقبلك معنا أفضل — تسوّق من مكانك، وتمتع بتجربة سينمائية لا مثيل لها.
         </p>
       </Card>
       <div className="grid md:grid-cols-2 gap-4">

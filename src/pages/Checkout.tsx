@@ -232,9 +232,9 @@ const Checkout = () => {
                   <div className="flex items-center gap-2 flex-wrap text-xs text-[#565959] mb-3">
                     <ShieldCheck className="h-4 w-4 text-[#067D62] shrink-0" />
                     <span>Your payment is encrypted and secure. We accept:</span>
-                    <div className="flex gap-1.5">
-                      {["VISA","MC","AMEX"].map(b => (
-                        <span key={b} className="px-1.5 py-0.5 rounded border border-[#d5d9d9] bg-white text-[10px] font-bold text-[#232f3e]">{b}</span>
+                    <div className="flex items-center gap-1.5">
+                      {["/payment/visa.svg","/payment/mastercard.svg","/payment/mada.svg","/payment/apple-pay.svg","/payment/stc-pay.svg"].map(src => (
+                        <img key={src} src={src} alt="" className="h-6 w-auto rounded border border-[#d5d9d9] bg-white px-1 py-0.5 object-contain" />
                       ))}
                     </div>
                   </div>

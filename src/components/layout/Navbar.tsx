@@ -12,11 +12,9 @@ import CountryPicker from "@/components/common/CountryPicker";
 
 const NAV_LINKS = [
   { label: "المتجر", to: "/shop" },
-  { label: "المتاجر", to: "/stores" },
   { label: "الأقسام", to: "/categories" },
   { label: "العروض", to: "/deals" },
   { label: "الجديد", to: "/new-arrivals" },
-  { label: "الوظائف", to: "/jobs" },
 ];
 
 const Navbar = () => {

@@ -25,7 +25,6 @@ const COLS = [
       { label: "مركز المساعدة", to: "/support" },
       { label: "من نحن", to: "/about" },
       { label: "تتبع الطلب", to: "/tracking" },
-      { label: "الوظائف", to: "/jobs" },
     ],
   },
 ];

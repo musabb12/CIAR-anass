@@ -48,11 +48,6 @@ const CustomerDashboard = () => {
           <h3 className="font-bold mb-1">تسوّق الآن</h3>
           <p className="text-sm text-muted-foreground">آلاف المنتجات بانتظارك</p>
         </Link>
-        <Link to="/jobs" className="glass rounded-2xl p-6 hover:border-accent/50 border border-border/50 transition">
-          <Package className="h-8 w-8 text-accent mb-3" />
-          <h3 className="font-bold mb-1">الوظائف</h3>
-          <p className="text-sm text-muted-foreground">فرص عمل في انتظارك</p>
-        </Link>
         <Link to="/notifications" className="glass rounded-2xl p-6 hover:border-primary/50 border border-border/50 transition">
           <Bell className="h-8 w-8 text-primary mb-3" />
           <h3 className="font-bold mb-1">الإشعارات</h3>
