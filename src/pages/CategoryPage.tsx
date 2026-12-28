@@ -37,11 +37,12 @@ const CategoryPage = () => {
       if (!slug) return;
       setLoading(true);
 
-      // Resolve category by slug (or fallback by id)
+      // Resolve category by slug — مع الرجوع للـ id فقط إن كان UUID صالحاً
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug);
       const { data: cat } = await supabase
         .from("categories")
         .select("*")
-        .or(`slug.eq.${slug},id.eq.${slug}`)
+        .or(isUuid ? `slug.eq.${slug},id.eq.${slug}` : `slug.eq.${slug}`)
         .maybeSingle();
 
       if (!alive) return;
