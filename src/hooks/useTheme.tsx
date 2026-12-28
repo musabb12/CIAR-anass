@@ -8,16 +8,16 @@ const Ctx = createContext<ThemeCtx>({ theme: "light", toggle: () => {}, setTheme
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window === "undefined") return "light";
-    const saved = localStorage.getItem("ciar-theme") as Theme | null;
+    const saved = localStorage.getItem("ciar-theme-v2") as Theme | null;
     if (saved === "light" || saved === "dark") return saved;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return "light";
   });
 
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
     root.style.colorScheme = theme;
-    localStorage.setItem("ciar-theme", theme);
+    localStorage.setItem("ciar-theme-v2", theme);
   }, [theme]);
 
   const setTheme = (t: Theme) => setThemeState(t);

@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { AppSidebar } from "./AppSidebar";
 import GenieAssistant from "@/components/genie/GenieAssistant";
+import WhatsAppFloat from "@/components/common/WhatsAppFloat";
 import SiteEffects from "@/components/common/SiteEffects";
 import PageTransition from "@/components/common/PageTransition";
 import { useFraudShield } from "@/hooks/useFraudShield";
@@ -24,6 +25,7 @@ const AppShell = ({ children }: { children: ReactNode }) => {
         </div>
       </div>
       <GenieAssistant />
+      <WhatsAppFloat />
     </>
   );
 };
