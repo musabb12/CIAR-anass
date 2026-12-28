@@ -233,3 +233,50 @@ export const DEFAULT_AI: AiContent = {
   suggestions: ["ما هي أفضل العروض اليوم؟", "ساعدني في إيجاد هدية", "كيف أتتبع طلبي؟"],
   features: DEFAULT_AI_FEATURES,
 };
+
+/* ─────────── خلفيات ترويسات الصفحات ─────────── */
+
+export type PageHeaderMedia = {
+  images: string[];   // 3-5 صور تتناوب بتلاشٍ ناعم
+  video?: string;     // فيديو خلفية (لصفحة العروض)
+  enabled: boolean;
+};
+
+export type PageHeadersContent = Record<string, PageHeaderMedia>;
+
+const U = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=80`;
+
+export const DEFAULT_PAGE_HEADERS: PageHeadersContent = {
+  "/shop": {
+    enabled: true,
+    images: [
+      U("photo-1441986300917-64674bd600d8"),
+      U("photo-1445205170230-053b83016050"),
+      U("photo-1483985988355-763728e1935b"),
+      U("photo-1490481651871-ab68de25d43d"),
+    ],
+  },
+  "/categories": {
+    enabled: true,
+    images: [
+      U("photo-1555529669-e69e7aa0ba9a"),
+      U("photo-1586023492125-27b2c045efd7"),
+      U("photo-1504674900247-0877df9cc836"),
+      U("photo-1498049794561-7780e7231661"),
+    ],
+  },
+  "/new-arrivals": {
+    enabled: true,
+    images: [
+      U("photo-1607083206869-4c7672e72a8a"),
+      U("photo-1472851294608-062f824d29cc"),
+      U("photo-1556742049-0cfed4f6a45d"),
+      U("photo-1445205170230-053b83016050"),
+    ],
+  },
+  "/deals": {
+    enabled: true,
+    images: [U("photo-1483985988355-763728e1935b")],
+    video: "https://tuvekruxhyntaxxsivyv.supabase.co/storage/v1/object/public/store-media/28c38a39-2ce0-4a7c-bcf0-953d35aedfb2/cms/deals-header.mp4",
+  },
+};

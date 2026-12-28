@@ -13,11 +13,14 @@ import { Label } from "@/components/ui/label";
 import {
   useSiteContent, useSiteContentAdmin,
   DEFAULT_TICKER, DEFAULT_HOME_SECTIONS, DEFAULT_PAGE_TEXTS,
-  DEFAULT_SEO, DEFAULT_APPEARANCE, DEFAULT_FOOTER,
+  DEFAULT_SEO, DEFAULT_APPEARANCE, DEFAULT_FOOTER, DEFAULT_PAGE_HEADERS,
   type TickerContent, type HomeSectionsContent, type PageTextsContent,
   type SeoContent, type AppearanceContent, type FooterContent,
-  type HomeSectionKey,
+  type HomeSectionKey, type PageHeadersContent,
 } from "@/hooks/useSiteContent";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { Images, Upload, Loader2, Film } from "lucide-react";
 
 const SECTION_LABELS: Record<HomeSectionKey, string> = {
   hero: "الهيرو (السلايدر الرئيسي)",
@@ -51,6 +54,7 @@ const TABS = [
   { id: "texts", label: "نصوص الصفحات", icon: Type },
   { id: "seo", label: "SEO", icon: Search },
   { id: "appearance", label: "المظهر والخطوط", icon: Palette },
+  { id: "headers", label: "خلفيات الصفحات", icon: Images },
   { id: "footer", label: "الفوتر", icon: PanelBottom },
 ];
 
@@ -78,6 +82,7 @@ const SiteContentCenter = () => {
   const storedSeo = useSiteContent<SeoContent>("seo", DEFAULT_SEO);
   const storedAppearance = useSiteContent<AppearanceContent>("appearance", DEFAULT_APPEARANCE);
   const storedFooter = useSiteContent<FooterContent>("footer", DEFAULT_FOOTER);
+  const storedHeaders = useSiteContent<PageHeadersContent>("page_headers", DEFAULT_PAGE_HEADERS);
 
   const [ticker, setTicker] = useSynced(storedTicker, ready);
   const [sections, setSections] = useSynced(storedSections, ready);
@@ -85,6 +90,23 @@ const SiteContentCenter = () => {
   const [seo, setSeo] = useSynced(storedSeo, ready);
   const [appearance, setAppearance] = useSynced(storedAppearance, ready);
   const [footer, setFooter] = useSynced(storedFooter, ready);
+  const [headers, setHeaders] = useSynced(storedHeaders, ready);
+  const { user } = useAuth();
+  const [uploading, setUploading] = useState<string | null>(null);
+
+  const uploadFile = async (file: File, kind: "image" | "video"): Promise<string | null> => {
+    if (!user) return null;
+    const maxMb = kind === "video" ? 80 : 6;
+    if (file.size > maxMb * 1024 * 1024) {
+      toast.error(`الحجم أكبر من ${maxMb}MB`);
+      return null;
+    }
+    const ext = file.name.split(".").pop() ?? (kind === "video" ? "mp4" : "jpg");
+    const path = `${user.id}/cms/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    const { error } = await supabase.storage.from("store-media").upload(path, file, { cacheControl: "3600", upsert: false });
+    if (error) { toast.error("فشل الرفع: " + error.message); return null; }
+    return supabase.storage.from("store-media").getPublicUrl(path).data.publicUrl;
+  };
 
   const persist = async (key: string, value: any, label: string) => {
     setSaving(true);
@@ -343,6 +365,160 @@ const SiteContentCenter = () => {
             </Button>
             <Button variant="outline" onClick={() => setAppearance(DEFAULT_APPEARANCE)}>استعادة الافتراضي</Button>
           </div>
+        </Card>
+      )}
+
+
+      {/* ═══ خلفيات الصفحات ═══ */}
+      {tab === "headers" && (
+        <Card className="p-6 space-y-6">
+          <div>
+            <h3 className="font-bold text-lg">خلفيات ترويسات الصفحات</h3>
+            <p className="text-xs text-muted-foreground">صور تتناوب بتلاشٍ ناعم خلف ترويسة كل صفحة — وفيديو حلقي لصفحة العروض</p>
+          </div>
+
+          {/* صفحات الصور */}
+          {(["/shop", "/categories", "/new-arrivals"] as const).map((path) => {
+            const names: Record<string, string> = { "/shop": "المول", "/categories": "الأقسام", "/new-arrivals": "الجديد" };
+            const conf = headers[path] ?? { images: [], enabled: true };
+            const setConf = (next: typeof conf) => setHeaders({ ...headers, [path]: next });
+            return (
+              <div key={path} className="rounded-xl border border-border p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="font-bold text-sm text-emerald-400">صفحة {names[path]}</h4>
+                  <div className="flex items-center gap-2">
+                    <Label className="text-xs">مفعّلة</Label>
+                    <Switch checked={conf.enabled} onCheckedChange={(v) => setConf({ ...conf, enabled: v })} />
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+                  {(conf.images ?? []).map((img, i) => (
+                    <div key={i} className="group relative aspect-video overflow-hidden rounded-lg border border-border">
+                      <img src={img} className="h-full w-full object-cover" alt="" />
+                      <button
+                        onClick={() => setConf({ ...conf, images: conf.images.filter((_, xi) => xi !== i) })}
+                        className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 transition group-hover:opacity-100"
+                      >
+                        <Trash2 className="h-4 w-4 text-red-400" />
+                      </button>
+                    </div>
+                  ))}
+                  {(conf.images ?? []).length < 5 && (
+                    <label className={`flex aspect-video cursor-pointer items-center justify-center rounded-lg border-2 border-dashed border-border transition hover:border-emerald-400/60 ${uploading === path ? "opacity-50" : ""}`}>
+                      {uploading === path ? <Loader2 className="h-5 w-5 animate-spin text-emerald-400" /> : <Upload className="h-5 w-5 text-muted-foreground" />}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        disabled={uploading !== null}
+                        onChange={async (e) => {
+                          const f = e.target.files?.[0];
+                          e.target.value = "";
+                          if (!f) return;
+                          setUploading(path);
+                          const url = await uploadFile(f, "image");
+                          setUploading(null);
+                          if (url) setConf({ ...conf, images: [...(conf.images ?? []), url] });
+                        }}
+                      />
+                    </label>
+                  )}
+                </div>
+                <div className="flex gap-2">
+                  <Input
+                    placeholder="أو الصق رابط صورة واضغط إضافة"
+                    dir="ltr"
+                    id={`img-url-${path}`}
+                    className="h-9 text-xs"
+                  />
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={(conf.images ?? []).length >= 5}
+                    onClick={() => {
+                      const el = document.getElementById(`img-url-${path}`) as HTMLInputElement;
+                      const v = el.value.trim();
+                      if (!v) return;
+                      setConf({ ...conf, images: [...(conf.images ?? []), v] });
+                      el.value = "";
+                    }}
+                  >
+                    <Plus className="h-3.5 w-3.5 me-1" /> إضافة
+                  </Button>
+                </div>
+                <p className="text-[11px] text-muted-foreground">{(conf.images ?? []).length}/5 صور — يُفضّل 3-5 صور أفقية عالية الجودة</p>
+              </div>
+            );
+          })}
+
+          {/* فيديو صفحة العروض */}
+          {(() => {
+            const conf = headers["/deals"] ?? { images: [], enabled: true, video: "" };
+            const setConf = (next: typeof conf) => setHeaders({ ...headers, "/deals": next });
+            return (
+              <div className="rounded-xl border border-[#F97316]/30 bg-[#F97316]/5 p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="flex items-center gap-2 font-bold text-sm text-[#FB923C]"><Film className="h-4 w-4" /> فيديو صفحة العروض</h4>
+                  <div className="flex items-center gap-2">
+                    <Label className="text-xs">مفعّل</Label>
+                    <Switch checked={conf.enabled} onCheckedChange={(v) => setConf({ ...conf, enabled: v })} />
+                  </div>
+                </div>
+                {conf.video ? (
+                  <div className="relative overflow-hidden rounded-xl border border-border">
+                    <video src={conf.video} className="aspect-video w-full object-cover" autoPlay muted loop playsInline />
+                    <button
+                      onClick={() => setConf({ ...conf, video: "" })}
+                      className="absolute end-2 top-2 rounded-full bg-black/70 p-2 text-red-400 transition hover:bg-black"
+                      title="إزالة الفيديو"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <p className="text-xs text-muted-foreground">لا فيديو — ستظهر صور الخلفية بدلاً منه</p>
+                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  <label className={`flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-l from-[#F97316] to-[#EA580C] px-4 py-2 text-sm font-bold text-white shadow transition hover:opacity-90 ${uploading === "deals-video" ? "opacity-50" : ""}`}>
+                    {uploading === "deals-video" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+                    {uploading === "deals-video" ? "جاري الرفع..." : "رفع فيديو جديد"}
+                    <input
+                      type="file"
+                      accept="video/*"
+                      className="hidden"
+                      disabled={uploading !== null}
+                      onChange={async (e) => {
+                        const f = e.target.files?.[0];
+                        e.target.value = "";
+                        if (!f) return;
+                        setUploading("deals-video");
+                        const url = await uploadFile(f, "video");
+                        setUploading(null);
+                        if (url) { setConf({ ...conf, video: url }); toast.success("تم رفع الفيديو"); }
+                      }}
+                    />
+                  </label>
+                  <Input
+                    placeholder="أو الصق رابط فيديو mp4"
+                    dir="ltr"
+                    defaultValue=""
+                    className="h-9 max-w-xs text-xs"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        const v = (e.target as HTMLInputElement).value.trim();
+                        if (v) { setConf({ ...conf, video: v }); (e.target as HTMLInputElement).value = ""; }
+                      }
+                    }}
+                  />
+                </div>
+                <p className="text-[11px] text-muted-foreground">يُشغَّل حلقياً بصمت خلف الترويسة — يقبل أي مدة وحتى 80MB، ويُفضّل mp4 أفقي</p>
+              </div>
+            );
+          })()}
+
+          <Button variant="hero" disabled={saving} onClick={() => persist("page_headers", headers, "خلفيات الصفحات")}>
+            <Save className="h-4 w-4 me-1" /> حفظ ونشر
+          </Button>
         </Card>
       )}
 

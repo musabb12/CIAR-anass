@@ -12,6 +12,7 @@ import { matchesCountry } from "@/lib/countries";
 import { formatYER } from "@/lib/format";
 import { useCart } from "@/hooks/useCart";
 import { useSiteContent, DEFAULT_PAGE_TEXTS, type PageTextsContent } from "@/hooks/useSiteContent";
+import PageHeaderMedia from "@/components/common/PageHeaderMedia";
 
 const pct = (p: any) =>
   p.discount_price && Number(p.discount_price) < Number(p.price)
@@ -33,9 +34,6 @@ const SORTS = [
 
 /** عدّاد تنازلي حي حتى منتصف الليل — عروض الفلاش اليومية */
 const useMidnightCountdown = () => {
-  const pageTexts = useSiteContent<PageTextsContent>("page_texts", DEFAULT_PAGE_TEXTS);
-  const customTitle = pageTexts["/deals"]?.title?.trim();
-  const customSubtitle = pageTexts["/deals"]?.subtitle?.trim();
   const [left, setLeft] = useState({ h: 0, m: 0, s: 0 });
   useEffect(() => {
     const tick = () => {
@@ -57,6 +55,9 @@ const useMidnightCountdown = () => {
 };
 
 const Deals = () => {
+  const pageTexts = useSiteContent<PageTextsContent>("page_texts", DEFAULT_PAGE_TEXTS);
+  const customTitle = pageTexts["/deals"]?.title?.trim();
+  const customSubtitle = pageTexts["/deals"]?.subtitle?.trim();
   const [all, setAll] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [tier, setTier] = useState(0);
@@ -97,6 +98,7 @@ const Deals = () => {
 
       {/* ═══ الترويسة التحريرية — نار على كحلي ═══ */}
       <section className="relative overflow-hidden bg-[hsl(209_63%_10%)] pb-20 pt-32">
+        <PageHeaderMedia page="/deals" />
         <div className="dot-pattern absolute inset-0 opacity-30" />
         <div className="mesh-gradient-gold absolute inset-0" />
         {/* توهج برتقالي ناري */}

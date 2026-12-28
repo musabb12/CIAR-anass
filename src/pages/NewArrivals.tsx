@@ -10,6 +10,7 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { formatYER } from "@/lib/format";
 import { useCart } from "@/hooks/useCart";
 import { useSiteContent, DEFAULT_PAGE_TEXTS, type PageTextsContent } from "@/hooks/useSiteContent";
+import PageHeaderMedia from "@/components/common/PageHeaderMedia";
 
 const DAY = 864e5;
 const ageDays = (p: any) => (Date.now() - new Date(p.created_at).getTime()) / DAY;
@@ -76,6 +77,7 @@ const NewArrivals = () => {
 
       {/* ═══ الترويسة التحريرية ═══ */}
       <section className="relative overflow-hidden bg-[hsl(209_63%_10%)] pb-20 pt-32">
+        <PageHeaderMedia page="/new-arrivals" />
         <div className="dot-pattern absolute inset-0 opacity-30" />
         <div className="mesh-gradient-gold absolute inset-0" />
         <div

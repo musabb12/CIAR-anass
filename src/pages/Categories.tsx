@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { categoryImage } from "@/lib/category-images";
 import { useSiteContent, DEFAULT_PAGE_TEXTS, type PageTextsContent } from "@/hooks/useSiteContent";
+import PageHeaderMedia from "@/components/common/PageHeaderMedia";
 
 type Category = {
   id: string;
@@ -137,6 +138,7 @@ const Categories = () => {
 
       {/* ═══ الترويسة التحريرية ═══ */}
       <section className="relative overflow-hidden bg-[hsl(209_63%_10%)] pb-24 pt-32">
+        <PageHeaderMedia page="/categories" />
         <div className="dot-pattern absolute inset-0 opacity-30" />
         <div className="mesh-gradient-gold absolute inset-0" />
         <div
