@@ -187,60 +187,58 @@ const Hero = () => {
         </motion.div>
         </motion.div>
 
-        {/* البحث — لوح زجاجي متكامل يوازن عمود النصوص */}
+        {/* البحث — عناصر حرة أنيقة بلا إطار */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
-          className="mt-8 w-full max-w-xl shrink-0 lg:mt-0 lg:max-w-sm"
+          className="mt-8 w-full max-w-xl shrink-0 lg:mt-0 lg:max-w-sm xl:max-w-md"
         >
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-white/[0.08] p-5 shadow-2xl shadow-black/30 backdrop-blur-2xl md:p-6">
-            {/* لمعان زجاجي علوي */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-white/50 to-transparent" />
-            <div className="pointer-events-none absolute -end-16 -top-16 h-40 w-40 rounded-full bg-amber-400/15 blur-3xl" />
-
-            <div className="mb-4 flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 shadow-lg shadow-amber-500/30">
-                <Search className="h-4 w-4 text-slate-950" />
-              </span>
-              <div>
-                <p className="text-sm font-bold text-white">ماذا تبحث عن اليوم؟</p>
-                <p className="text-[11px] text-white/55">ابحث في {stats.products}+ منتج و{stats.stores}+ متجر</p>
-              </div>
+          {/* ترويسة نصية حرة فوق الصورة */}
+          <div className="mb-4 flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-yellow-600 shadow-lg shadow-amber-500/40 ring-2 ring-white/20">
+              <Search className="h-3.5 w-3.5 text-slate-950" />
+            </span>
+            <div>
+              <p className="text-sm font-bold text-white drop-shadow-md">ماذا تبحث عن اليوم؟</p>
+              <p className="text-[11px] text-white/70 drop-shadow">ابحث في {stats.products}+ منتج و{stats.stores}+ متجر</p>
             </div>
+          </div>
 
-            <form onSubmit={submitSearch} className="group relative">
-              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-l from-amber-400/30 via-transparent to-amber-400/30 opacity-0 blur-md transition-opacity duration-500 group-focus-within:opacity-100" />
-              <div className="relative flex items-center gap-1 rounded-2xl bg-white py-1 pe-1 ps-4 shadow-lg ring-1 ring-black/5 transition group-focus-within:ring-amber-400/60">
-                <input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="منتج، متجر، أو قسم..."
-                  className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400 md:text-base"
-                />
-                <button
-                  type="submit"
-                  className="shrink-0 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:from-amber-400 hover:to-yellow-500"
-                >
-                  ابحث
-                </button>
-              </div>
-            </form>
-
-            {/* اقتراحات سريعة داخل اللوح */}
-            <div className="mt-4 flex flex-wrap items-center gap-1.5">
-              <span className="text-[10px] font-medium tracking-wide text-white/45">جرّب:</span>
-              {["عطر فاخر", "ساعة رجالية", "قهوة مختصة", "عسل سدر"].map((q) => (
-                <button
-                  key={q}
-                  type="button"
-                  onClick={() => navigate(`/shop?q=${encodeURIComponent(q)}`)}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] text-white/80 transition hover:border-amber-300/50 hover:bg-amber-400/15 hover:text-white"
-                >
-                  {q}
-                </button>
-              ))}
+          {/* حبّة البحث — تطفو بظل ناعم وتوهج ذهبي عند التركيز */}
+          <form onSubmit={submitSearch} className="group relative">
+            <div className="absolute -inset-1.5 rounded-full bg-gradient-to-l from-amber-400/40 via-amber-300/10 to-amber-400/40 opacity-0 blur-lg transition-opacity duration-500 group-focus-within:opacity-100" />
+            <div className="relative flex items-center gap-1 rounded-full bg-white p-1.5 shadow-[0_8px_40px_-6px_hsl(209_63%_5%/0.5)] transition duration-300 group-focus-within:shadow-[0_8px_50px_-4px_hsl(42_85%_48%/0.45)]">
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="منتج، متجر، أو قسم..."
+                className="min-w-0 flex-1 bg-transparent px-4 text-sm text-slate-800 outline-none placeholder:text-slate-400 md:text-base"
+              />
+              <button
+                type="submit"
+                className="flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-br from-amber-500 to-yellow-600 px-6 py-2.5 text-sm font-bold text-slate-950 shadow-md shadow-amber-500/25 transition hover:scale-[1.03] hover:from-amber-400 hover:to-yellow-500 active:scale-95"
+              >
+                <Search className="h-3.5 w-3.5" />
+                ابحث
+              </button>
             </div>
+          </form>
+
+          {/* اقتراحات عائمة بلا إطار — نصوص ذهبية تتضخم عند التمرير */}
+          <div className="mt-4 flex flex-wrap items-center gap-x-1 gap-y-2">
+            <span className="me-1 text-[11px] font-medium text-white/60 drop-shadow">جرّب:</span>
+            {["عطر فاخر", "ساعة رجالية", "قهوة مختصة", "عسل سدر"].map((q) => (
+              <button
+                key={q}
+                type="button"
+                onClick={() => navigate(`/shop?q=${encodeURIComponent(q)}`)}
+                className="group/sug relative px-2.5 py-1 text-[12px] font-medium text-white/85 drop-shadow transition hover:text-amber-200"
+              >
+                {q}
+                <span className="absolute inset-x-2.5 -bottom-0.5 h-px origin-right scale-x-0 bg-gradient-to-l from-amber-300 to-transparent transition-transform duration-300 group-hover/sug:scale-x-100" />
+              </button>
+            ))}
           </div>
         </motion.div>
 
