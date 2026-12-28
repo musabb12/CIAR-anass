@@ -125,7 +125,7 @@ const Hero = () => {
           className="absolute inset-0 z-[3] pointer-events-none"
           style={{
             background:
-              `linear-gradient(180deg, hsl(209 63% 10% / 0.42) 0%, hsl(209 63% 10% / ${0.3 + (current.overlay_opacity ?? 0.45) * 0.25}) 55%, hsl(209 63% 10% / 0.92) 100%)`,
+              `linear-gradient(180deg, hsl(209 63% 10% / 0.25) 0%, hsl(209 63% 10% / ${0.15 + (current.overlay_opacity ?? 0.45) * 0.15}) 55%, hsl(209 63% 10% / 0.68) 100%)`,
           }}
         />
 
@@ -157,10 +157,10 @@ const Hero = () => {
               {current.badge_text}
             </span>
           )}
-          <h1 className="text-4xl font-bold leading-[1.15] md:text-6xl">
+          <h1 className="font-display text-4xl font-black leading-[1.12] drop-shadow-lg md:text-6xl">
             {current.title || "مول CIAR"}
           </h1>
-          <p className="max-w-xl text-sm leading-relaxed text-white/85 md:text-lg">
+          <p className="max-w-xl text-sm leading-relaxed text-white/90 drop-shadow md:text-lg">
             {current.subtitle || "كل المتاجر التي تحتاجها في مكان واحد."}
           </p>
         </motion.div>
@@ -173,8 +173,8 @@ const Hero = () => {
           transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
           className="mt-3 w-full max-w-xl"
         >
-          <div className="flex items-center gap-2 rounded-2xl bg-white p-1.5 shadow-2xl shadow-black/30 ring-1 ring-black/5">
-            <Search className="ms-3 h-5 w-5 shrink-0 text-slate-400" />
+          <div className="flex items-center gap-1 rounded-full bg-white/95 py-1 pe-1 ps-4 shadow-2xl shadow-black/25 ring-1 ring-white/40 backdrop-blur">
+            <Search className="h-4 w-4 shrink-0 text-slate-400" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -183,7 +183,7 @@ const Hero = () => {
             />
             <button
               type="submit"
-              className="shrink-0 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:from-amber-400 hover:to-yellow-500 md:px-7"
+              className="shrink-0 rounded-full bg-gradient-to-br from-amber-500 to-yellow-600 px-6 py-2.5 text-sm font-bold text-slate-950 transition hover:from-amber-400 hover:to-yellow-500 md:px-8"
             >
               ابحث
             </button>
@@ -219,16 +219,25 @@ const Hero = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.45, ease: "easeOut" }}
-        className="absolute inset-x-0 bottom-0 z-10 border-t border-white/10 bg-black/25 backdrop-blur-xl"
+        className="absolute inset-x-0 bottom-0 z-10 border-t border-white/10 bg-black/20 backdrop-blur-md"
       >
         <div className="container flex items-center justify-between gap-4 py-3.5">
           {/* الإحصائيات — الطرف الأول */}
-          <div className="flex shrink-0 items-center gap-4 text-[11px] text-white/80 md:gap-7 md:text-sm">
-            <span className="flex items-center gap-1.5"><StoreIcon className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.stores}</b> <span className="hidden sm:inline">متجر</span></span>
-            <span className="h-4 w-px bg-white/15" />
-            <span className="flex items-center gap-1.5"><Package className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.products}</b> <span className="hidden sm:inline">منتج</span></span>
-            <span className="h-4 w-px bg-white/15" />
-            <span className="flex items-center gap-1.5"><Grid3X3 className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.categories}</b> <span className="hidden sm:inline">قسم</span></span>
+          <div className="flex shrink-0 items-center gap-4 md:gap-8">
+            {[
+              { icon: StoreIcon, n: stats.stores, label: "متجر" },
+              { icon: Package, n: stats.products, label: "منتج" },
+              { icon: Grid3X3, n: stats.categories, label: "قسم" },
+            ].map((it, i) => (
+              <span key={i} className="flex items-center gap-2.5">
+                {i > 0 && <span className="me-1 h-6 w-px bg-gradient-to-b from-transparent via-amber-300/30 to-transparent md:me-3" />}
+                <it.icon className="h-4 w-4 text-amber-300/90" />
+                <span className="flex items-baseline gap-1.5">
+                  <b className="font-display text-lg font-bold text-white md:text-xl">{it.n}</b>
+                  <span className="hidden text-[10px] font-medium tracking-wide text-white/60 sm:inline">{it.label}</span>
+                </span>
+              </span>
+            ))}
           </div>
 
           {/* الأقسام الشائعة — الطرف الآخر */}
@@ -239,7 +248,7 @@ const Hero = () => {
                 <button
                   key={c.id}
                   onClick={() => navigate(c.slug ? `/category/${c.slug}` : "/categories")}
-                  className="shrink-0 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur transition hover:border-amber-300/50 hover:bg-amber-400/15"
+                  className="shrink-0 rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/85 transition hover:border-amber-300/60 hover:bg-amber-400/15 hover:text-white"
                 >
                   {c.name_ar}
                 </button>
