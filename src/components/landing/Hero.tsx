@@ -130,7 +130,7 @@ const Hero = () => {
         />
 
         {slides.length > 1 && (
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
+          <div className="absolute bottom-[4.5rem] left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
             {slides.map((s, i) => (
               <button
                 key={s.id}
@@ -143,24 +143,24 @@ const Hero = () => {
         )}
       </div>
 
-      {/* Foreground content */}
-      <div className="container relative z-10 flex min-h-[calc(78vh-4rem)] flex-col items-center justify-center gap-6 pb-16 pt-10 text-center text-white">
+      {/* Foreground content — تخطيط جانبي تحريري */}
+      <div className="container relative z-10 flex min-h-[calc(78vh-4rem)] flex-col justify-center pb-28 pt-10 text-white">
         <motion.div
           key={current.id}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="flex flex-col items-center gap-4"
+          className="flex max-w-2xl flex-col items-start gap-4 text-start"
         >
           {current.badge_text && (
             <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold text-amber-200 backdrop-blur-md">
               {current.badge_text}
             </span>
           )}
-          <h1 className="max-w-3xl text-4xl font-bold leading-[1.15] md:text-6xl">
+          <h1 className="text-4xl font-bold leading-[1.15] md:text-6xl">
             {current.title || "مول CIAR"}
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-white/85 md:text-lg">
+          <p className="max-w-xl text-sm leading-relaxed text-white/85 md:text-lg">
             {current.subtitle || "كل المتاجر التي تحتاجها في مكان واحد."}
           </p>
         </motion.div>
@@ -171,7 +171,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-          className="w-full max-w-xl"
+          className="mt-3 w-full max-w-xl"
         >
           <div className="flex items-center gap-2 rounded-2xl bg-white p-1.5 shadow-2xl shadow-black/30 ring-1 ring-black/5">
             <Search className="ms-3 h-5 w-5 shrink-0 text-slate-400" />
@@ -190,40 +190,12 @@ const Hero = () => {
           </div>
         </motion.form>
 
-        {/* Quick categories */}
-        {chips.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap items-center justify-center gap-2"
-          >
-            <span className="text-xs text-white/60">شائع:</span>
-            {chips.map((c) => (
-              <button
-                key={c.id}
-                onClick={() => navigate(c.slug ? `/category/${c.slug}` : "/categories")}
-                className="rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-medium text-white backdrop-blur transition hover:bg-white/20"
-              >
-                {c.name_ar}
-              </button>
-            ))}
-          </motion.div>
-        )}
-
-        {/* Live stats strip */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.45 }}
-          className="mt-2 flex items-center gap-5 text-xs text-white/75 md:gap-8 md:text-sm"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
+          className="mt-5 flex flex-wrap items-center gap-3"
         >
-          <span className="flex items-center gap-1.5"><StoreIcon className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.stores}</b> متجر</span>
-          <span className="flex items-center gap-1.5"><Package className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.products}</b> منتج</span>
-          <span className="flex items-center gap-1.5"><Grid3X3 className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.categories}</b> قسم</span>
-        </motion.div>
-
-        <div className="mt-1 flex flex-wrap items-center justify-center gap-3">
           <Button
             size="lg"
             className="h-11 rounded-full bg-gradient-to-br from-amber-500 to-yellow-600 px-7 font-bold text-slate-950 shadow-lg shadow-amber-500/30 hover:from-amber-400 hover:to-yellow-500"
@@ -239,8 +211,43 @@ const Hero = () => {
           >
             تصفّح المتاجر
           </Button>
-        </div>
+        </motion.div>
       </div>
+
+      {/* الشريط السفلي — الإحصائيات على طرف والأقسام على الطرف الآخر */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.45, ease: "easeOut" }}
+        className="absolute inset-x-0 bottom-0 z-10 border-t border-white/10 bg-black/25 backdrop-blur-xl"
+      >
+        <div className="container flex items-center justify-between gap-4 py-3.5">
+          {/* الإحصائيات — الطرف الأول */}
+          <div className="flex shrink-0 items-center gap-4 text-[11px] text-white/80 md:gap-7 md:text-sm">
+            <span className="flex items-center gap-1.5"><StoreIcon className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.stores}</b> <span className="hidden sm:inline">متجر</span></span>
+            <span className="h-4 w-px bg-white/15" />
+            <span className="flex items-center gap-1.5"><Package className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.products}</b> <span className="hidden sm:inline">منتج</span></span>
+            <span className="h-4 w-px bg-white/15" />
+            <span className="flex items-center gap-1.5"><Grid3X3 className="h-4 w-4 text-amber-300" /> <b className="text-white">{stats.categories}</b> <span className="hidden sm:inline">قسم</span></span>
+          </div>
+
+          {/* الأقسام الشائعة — الطرف الآخر */}
+          {chips.length > 0 && (
+            <div className="flex min-w-0 items-center gap-2 overflow-x-auto no-scrollbar">
+              <span className="shrink-0 text-[11px] text-white/60">شائع:</span>
+              {chips.map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => navigate(c.slug ? `/category/${c.slug}` : "/categories")}
+                  className="shrink-0 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur transition hover:border-amber-300/50 hover:bg-amber-400/15"
+                >
+                  {c.name_ar}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </motion.div>
     </section>
   );
 };

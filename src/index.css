@@ -300,6 +300,14 @@
     box-shadow: 0 0 12px hsl(45 85% 60% / 0.4);
   }
 
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .mesh-gradient-gold {
     background:
       radial-gradient(ellipse 80% 60% at 50% -10%, hsl(45 85% 58% / 0.14) 0%, transparent 60%),
