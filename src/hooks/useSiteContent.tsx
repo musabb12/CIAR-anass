@@ -60,6 +60,18 @@ export function useSiteContent<T>(key: string, fallback: T): T {
   return (v === undefined || v === null ? fallback : v) as T;
 }
 
+/** قراءة القيمة المخزّنة فقط — undefined إن لم يحفظها الأدمن (لا قيمة افتراضية) */
+export function useStoredContent<T>(key: string): T | undefined {
+  const [, force] = useState(0);
+  useEffect(() => {
+    load();
+    const fn = () => force((x) => x + 1);
+    listeners.add(fn);
+    return () => { listeners.delete(fn); };
+  }, []);
+  return cache?.[key] as T | undefined;
+}
+
 /** قراءة + كتابة — للوحة الأدمن */
 export function useSiteContentAdmin() {
   const [, force] = useState(0);

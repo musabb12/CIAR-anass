@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import {
-  useSiteContent, DEFAULT_SEO, DEFAULT_APPEARANCE,
+  useStoredContent,
   type SeoContent, type AppearanceContent,
 } from "@/hooks/useSiteContent";
 
@@ -25,11 +25,13 @@ const hexToHsl = (hex: string): string | null => {
 
 /** يطبّق إعدادات SEO والمظهر المُدارة من لوحة الأدمن على كامل الموقع */
 const SiteEffects = () => {
-  const seo = useSiteContent<SeoContent>("seo", DEFAULT_SEO);
-  const appearance = useSiteContent<AppearanceContent>("appearance", DEFAULT_APPEARANCE);
+  // undefined = لم يحفظ الأدمن شيئاً — لا نلمس أي متغير (يبقى الثيم الافتراضي سليماً)
+  const seo = useStoredContent<SeoContent>("seo");
+  const appearance = useStoredContent<AppearanceContent>("appearance");
 
   // SEO
   useEffect(() => {
+    if (!seo) return;
     if (seo.title) document.title = seo.title;
     const setMeta = (name: string, content: string, prop = false) => {
       if (!content) return;
@@ -48,49 +50,45 @@ const SiteEffects = () => {
     if (seo.ogImage) setMeta("og:image", seo.ogImage, true);
   }, [seo]);
 
-  // المظهر — متغيرات CSS + تجاوز البرتقالي المضمّن
+  // المظهر — تُحقن في الوضع النهاري فقط حتى لا يتعطّل الداكن
   useEffect(() => {
-    const root = document.documentElement;
+    if (!appearance) return;
     const navy = hexToHsl(appearance.primaryNavy);
     const gold = hexToHsl(appearance.goldAccent);
     const bg = hexToHsl(appearance.background);
-    if (navy) root.style.setProperty("--primary", navy);
-    if (gold) {
-      root.style.setProperty("--accent", gold);
-      root.style.setProperty("--gold", gold);
-    }
-    if (bg) root.style.setProperty("--background", bg);
 
-    // الخط العربي
+    const styleId = "admin-appearance-override";
+    let styleEl = document.getElementById(styleId) as HTMLStyleElement | null;
+    if (!styleEl) {
+      styleEl = document.createElement("style");
+      styleEl.id = styleId;
+      document.head.appendChild(styleEl);
+    }
+    const vars: string[] = [];
+    if (navy) vars.push(`--primary: ${navy};`);
+    if (gold) vars.push(`--accent: ${gold}; --gold: ${gold};`);
+    if (bg) vars.push(`--background: ${bg};`);
+    let css = `:root:not(.dark) { ${vars.join(" ")} }`;
+
+    // لون زر الشراء — تجاوز الأصناف المضمّنة في Tailwind
+    if (appearance.buyOrange && appearance.buyOrange.toLowerCase() !== "#f97316") {
+      css += `
+        [class*="bg-[#F97316]"] { background-color: ${appearance.buyOrange} !important; }
+        [class*="border-[#F97316]"] { border-color: ${appearance.buyOrange} !important; }
+        [class*="text-[#F97316]"] { color: ${appearance.buyOrange} !important; }
+      `;
+    }
+    styleEl.textContent = css;
+
+    // الخط العربي — مستقل عن الثيم
     if (appearance.fontFamily && appearance.fontFamily !== "Tajawal") {
       document.body.style.fontFamily = `'${appearance.fontFamily}', 'Tajawal', system-ui, sans-serif`;
     } else {
       document.body.style.fontFamily = "";
     }
 
-    // لون زر الشراء — تجاوز الأصناف المضمّنة في Tailwind
-    const styleId = "buy-orange-override";
-    let styleEl = document.getElementById(styleId) as HTMLStyleElement | null;
-    if (appearance.buyOrange.toLowerCase() !== "#f97316") {
-      if (!styleEl) {
-        styleEl = document.createElement("style");
-        styleEl.id = styleId;
-        document.head.appendChild(styleEl);
-      }
-      styleEl.textContent = `
-        [class*="bg-[#F97316]"] { background-color: ${appearance.buyOrange} !important; }
-        [class*="border-[#F97316]"] { border-color: ${appearance.buyOrange} !important; }
-        [class*="text-[#F97316]"] { color: ${appearance.buyOrange} !important; }
-      `;
-    } else if (styleEl) {
-      styleEl.remove();
-    }
-
     return () => {
-      root.style.removeProperty("--primary");
-      root.style.removeProperty("--accent");
-      root.style.removeProperty("--gold");
-      root.style.removeProperty("--background");
+      styleEl?.remove();
       document.body.style.fontFamily = "";
     };
   }, [appearance]);
