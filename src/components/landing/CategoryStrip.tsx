@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useI18n } from "@/hooks/useI18n";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -8,6 +9,7 @@ import { categoryImage } from "@/lib/category-images";
 
 
 const CategoryStrip = () => {
+  const { t } = useI18n();
   const [cats, setCats] = useState<any[]>([]);
   const scroller = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
@@ -59,7 +61,7 @@ const CategoryStrip = () => {
     <section className="relative py-10 md:py-14">
       <div className="dot-pattern pointer-events-none absolute inset-0 opacity-30" />
       <div className="container relative">
-        <SectionHeader title="تسوّق حسب القسم" linkTo="/categories" linkLabel="كل الأقسام" />
+        <SectionHeader title={t("sec_shop_by_cat")} linkTo="/categories" linkLabel={t("sec_all_cats")} />
       </div>
 
       <div className="relative">

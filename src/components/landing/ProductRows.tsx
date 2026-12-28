@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import SectionHeader from "@/components/landing/SectionHeader";
 import ProductCard from "@/components/shop/ProductCard";
 import { useCountry } from "@/hooks/useCountry";
+import { useI18n } from "@/hooks/useI18n";
 import { matchesCountry } from "@/lib/countries";
 
 const useProducts = (mode: "deals" | "best", countryCode: string) => {
@@ -35,6 +36,7 @@ const Row = ({ products }: { products: any[] }) => (
 );
 
 const ProductRows = () => {
+  const { t } = useI18n();
   const { country } = useCountry();
   const deals = useProducts("deals", country.code);
   const best = useProducts("best", country.code);
@@ -47,7 +49,7 @@ const ProductRows = () => {
         <section className="bg-secondary/30 py-10 md:py-14">
           <div className="container">
             <SectionHeader
-              title="عروض وخصومات"
+              title={t("sec_deals")}
               subtitle="أفضل الأسعار المخفّضة من متاجر المول"
               linkTo="/deals"
             />

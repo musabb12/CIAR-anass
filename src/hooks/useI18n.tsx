@@ -138,6 +138,37 @@ const DICT: Record<string, Record<Lang, string>> = {
   order_failed: D("تعذر إنشاء الطلب","Failed to create order","Échec de la commande","Sipariş oluşturulamadı","آرڈر ناکام","No se pudo crear"),
   new_order_title: D("🧞 طلب جديد","🧞 New order","🧞 Nouvelle commande","🧞 Yeni sipariş","🧞 نیا آرڈر","🧞 Nuevo pedido"),
   new_order_msg: D("أُنشئ طلبك","Your order was created","Votre commande a été créée","Siparişiniz oluşturuldu","آپ کا آرڈر بن گیا","Tu pedido se creó"),
+  // ─── واجهة المتجر الأساسية ───
+  nav_home: D("الرئيسية","Home","Accueil","Ana sayfa","گھر","Inicio"),
+  nav_mall: D("المول","Mall","Le Mall","AVM","مال","Centro"),
+  nav_categories: D("الأقسام","Categories","Catégories","Kategoriler","اقسام","Categorías"),
+  nav_deals: D("العروض","Deals","Promotions","Fırsatlar","آفرز","Ofertas"),
+  nav_new: D("الجديد","New","Nouveautés","Yeni","نیا","Novedades"),
+  sign_in: D("دخول","Sign in","Connexion","Giriş","لاگ ان","Entrar"),
+  start_now: D("أبدأ","Start","Commencer","Başla","شروع","Empezar"),
+  mall_word: D("مول","Mall","Mall","Mall","مال","Mall"),
+  hero_badge: D("متاجر موثّقة ومنتجات أصلية","Trusted stores, authentic products","Boutiques vérifiées, produits authentiques","Güvenilir mağazalar, orijinal ürünler","قابل اعتماد اسٹورز","Tiendas verificadas"),
+  hero_search_ph: D("عرض، متجر، أو قسم...","Deal, store, or category...","Offre, boutique ou catégorie...","Fırsat, mağaza veya kategori...","آفر، اسٹور...","Oferta, tienda o categoría..."),
+  hero_search_btn: D("ابحث","Search","Rechercher","Ara","تلاش","Buscar"),
+  hero_search_title: D("ماذا تبحث عن اليوم؟","What are you looking for today?","Que cherchez-vous aujourd'hui ?","Bugün ne arıyorsunuz?","آج کیا تلاش ہے؟","¿Qué buscas hoy?"),
+  hero_try: D("جرّب:","Try:","Essayez :","Dene:","آزمائیں:","Prueba:"),
+  hero_stat_stores: D("متجر","Stores","Boutiques","Mağaza","اسٹورز","Tiendas"),
+  hero_stat_products: D("عرض","Deals","Offres","Fırsat","آفرز","Ofertas"),
+  hero_stat_cats: D("قسم","Categories","Catégories","Kategori","اقسام","Categorías"),
+  hero_cta_shop: D("ابدأ التسوّق","Start shopping","Commencer le shopping","Alışverişe başla","خریداری شروع","Empezar a comprar"),
+  hero_cta_stores: D("تصفّح المتاجر","Browse stores","Voir les boutiques","Mağazalara göz at","اسٹورز دیکھیں","Ver tiendas"),
+  search_in_stats: D("منتج ومتجر موثّق في انتظارك","products and trusted stores await","produits et boutiques vous attendent","ürün ve güvenilir mağaza sizi bekliyor","مصنوعات اور اسٹورز","productos y tiendas te esperan"),
+  sec_shop_by_cat: D("تسوّق حسب القسم","Shop by category","Acheter par catégorie","Kategoriye göre alışveriş","زمرہ وار خریداری","Comprar por categoría"),
+  sec_all_cats: D("كل الأقسام","All categories","Toutes les catégories","Tüm kategoriler","تمام اقسام","Todas las categorías"),
+  sec_mall_stores: D("متاجر المول","Mall stores","Boutiques du mall","AVM mağazaları","مال اسٹورز","Tiendas del mall"),
+  sec_deals: D("عروض وخصومات","Deals & discounts","Promos et réductions","Fırsatlar ve indirimler","آفرز اور رعایت","Ofertas y descuentos"),
+  sec_trending: D("الأكثر طلباً","Most wanted","Les plus demandés","En çok istenenler","مقبول ترین","Los más pedidos"),
+  sec_all: D("عرض الكل","View all","Tout voir","Tümünü gör","سب دیکھیں","Ver todo"),
+  feat_daily_deals: D("عروض يومية","Daily deals","Promos quotidiennes","Günlük fırsatlar","روزانہ آفرز","Ofertas diarias"),
+  footer_rights: D("كل الحقوق محفوظة","All rights reserved","Tous droits réservés","Tüm hakları saklıdır","جملہ حقوق محفوظ","Todos los derechos reservados"),
+  footer_links: D("روابط سريعة","Quick links","Liens rapides","Hızlı bağlantılar","فوری روابط","Enlaces rápidos"),
+  footer_support: D("الدعم","Support","Support","Destek","سپورٹ","Soporte"),
+  footer_about: D("عن المول","About","À propos","Hakkında","کے بارے میں","Acerca de"),
 };
 
 interface Ctx {
@@ -166,6 +197,7 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
   const t = (key: string) => DICT[key]?.[lang] ?? DICT[key]?.ar ?? key;
 
   return <I18nContext.Provider value={{ lang, setLang, t, dir }}>{children}</I18nContext.Provider>;
+
 };
 
 export const useI18n = () => useContext(I18nContext);

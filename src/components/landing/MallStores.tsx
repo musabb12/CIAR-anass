@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import SectionHeader from "@/components/landing/SectionHeader";
+import { useI18n } from "@/hooks/useI18n";
 import StoreCard, { MallStore } from "@/components/landing/StoreCard";
 import { Store as StoreIcon } from "lucide-react";
 
 const MallStores = () => {
+  const { t } = useI18n();
   const [stores, setStores] = useState<MallStore[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -31,7 +33,7 @@ const MallStores = () => {
       <div className="mesh-gradient-gold pointer-events-none absolute inset-0" />
       <div className="container relative">
         <SectionHeader
-          title="متاجر المول"
+          title={t("sec_mall_stores")}
           subtitle="تسوّق من متاجر موثّقة ومعتمدة داخل المول"
           linkTo="/stores"
           linkLabel="جميع المتاجر"

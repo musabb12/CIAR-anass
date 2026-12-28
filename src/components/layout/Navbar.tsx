@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { LogOut, LayoutDashboard, ShoppingCart, Heart, Bell, Wallet, User, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
+import { useI18n } from "@/hooks/useI18n";
 import { useCart } from "@/hooks/useCart";
 import { ROLES } from "@/lib/roles";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,15 +12,16 @@ import ThemeToggle from "@/components/common/ThemeToggle";
 import CountryPicker from "@/components/common/CountryPicker";
 
 const NAV_LINKS = [
-  { label: "الرئيسية", to: "/" },
-  { label: "المول", to: "/shop" },
-  { label: "الأقسام", to: "/categories" },
-  { label: "العروض", to: "/deals" },
-  { label: "الجديد", to: "/new-arrivals" },
+  { key: "nav_home", to: "/" },
+  { key: "nav_mall", to: "/shop" },
+  { key: "nav_categories", to: "/categories" },
+  { key: "nav_deals", to: "/deals" },
+  { key: "nav_new", to: "/new-arrivals" },
 ];
 
 const Navbar = () => {
   const { user, roles, signOut } = useAuth();
+  const { t } = useI18n();
   const { count } = useCart();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -56,7 +58,7 @@ const Navbar = () => {
           <Link to="/" className="flex items-baseline gap-2 group">
             <span className={`brand-logo-text text-3xl sm:text-4xl ${solid ? "" : "brand-logo-on-dark"}`}>CIAR</span>
             <span className={`hidden font-display text-xl font-bold tracking-wide sm:block ${solid ? "text-foreground" : "text-white"}`}>
-              مـول
+              {t("mall_word")}
             </span>
           </Link>
         </div>
@@ -74,7 +76,7 @@ const Navbar = () => {
                     : solid ? "text-foreground/75 hover:text-foreground" : "text-white/80 hover:text-white"
                 }`}
               >
-                {l.label}
+                {t(l.key)}
                 <span
                   className={`absolute -bottom-0.5 right-0 h-[2px] rounded-full bg-gradient-to-l from-amber-300 via-amber-400 to-yellow-500 transition-all duration-300 ease-out ${
                     active ? "w-full shadow-[0_0_10px_rgba(251,191,36,0.7)]" : "w-0 group-hover:w-full group-hover:shadow-[0_0_10px_rgba(251,191,36,0.7)]"
@@ -117,7 +119,7 @@ const Navbar = () => {
             </>
           ) : (
             <>
-              <Button variant="ghost" size="sm" onClick={() => navigate("/auth")} className="hidden sm:inline-flex">دخول</Button>
+              <Button variant="ghost" size="sm" onClick={() => navigate("/auth")} className="hidden sm:inline-flex">{t("sign_in")}</Button>
               <Button variant="hero" size="sm" onClick={() => navigate("/auth?mode=signup")} className="hidden sm:inline-flex">ابدأ</Button>
             </>
           )}

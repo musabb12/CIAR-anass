@@ -18,7 +18,7 @@ const AppShell = ({ children }: { children: ReactNode }) => {
     <>
       <ShieldRunner />
       <SiteEffects />
-      <div className="min-h-screen w-full max-w-full overflow-x-clip bg-background" dir="rtl">
+      <div className="min-h-screen w-full max-w-full overflow-x-clip bg-background">
         <AppSidebar />
         <div className="min-w-0 max-w-full overflow-x-clip">
           <PageTransition>{children}</PageTransition>

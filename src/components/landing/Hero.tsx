@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useHeroMedia, HeroMediaItem } from "@/hooks/useHeroMedia";
+import { useI18n } from "@/hooks/useI18n";
 import { supabase } from "@/integrations/supabase/client";
 
 const HERO_SLIDE_INTERVAL_MS = 5500;
@@ -39,6 +40,7 @@ const FALLBACK_SLIDES: HeroMediaItem[] = [
 ];
 
 const Hero = () => {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const { items } = useHeroMedia();
   const [idx, setIdx] = useState(0);
@@ -174,7 +176,7 @@ const Hero = () => {
             className="h-11 rounded-full bg-gradient-to-br from-amber-500 to-yellow-600 px-7 font-bold text-slate-950 shadow-lg shadow-amber-500/30 hover:from-amber-400 hover:to-yellow-500"
             onClick={() => navigate("/shop")}
           >
-            ابدأ التسوّق <ArrowLeft className="h-4 w-4" />
+            {t("hero_cta_shop")} <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
           </Button>
           <Button
             size="lg"
@@ -182,7 +184,7 @@ const Hero = () => {
             className="h-11 rounded-full border-white/30 bg-white/10 px-7 font-semibold text-white backdrop-blur hover:bg-white/20 hover:text-white"
             onClick={() => navigate("/stores")}
           >
-            تصفّح المتاجر
+            {t("hero_cta_stores")}
           </Button>
         </motion.div>
         </motion.div>
@@ -200,8 +202,8 @@ const Hero = () => {
               <Search className="h-3.5 w-3.5 text-slate-950" />
             </span>
             <div>
-              <p className="text-sm font-bold text-white drop-shadow-md">ماذا تبحث عن اليوم؟</p>
-              <p className="text-[11px] text-white/70 drop-shadow">ابحث في {stats.products}+ عرض و{stats.stores}+ متجر</p>
+              <p className="text-sm font-bold text-white drop-shadow-md">{t("hero_search_title")}</p>
+              <p className="text-[11px] text-white/70 drop-shadow">{stats.products}+ {t("hero_stat_products")} · {stats.stores}+ {t("hero_stat_stores")}</p>
             </div>
           </div>
 
@@ -212,7 +214,7 @@ const Hero = () => {
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="عرض، متجر، أو قسم..."
+                placeholder={t("hero_search_ph")}
                 className="min-w-0 flex-1 bg-transparent px-4 text-sm text-slate-800 outline-none placeholder:text-slate-400 md:text-base"
               />
               <button
@@ -220,14 +222,14 @@ const Hero = () => {
                 className="flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-br from-amber-500 to-yellow-600 px-6 py-2.5 text-sm font-bold text-slate-950 shadow-md shadow-amber-500/25 transition hover:scale-[1.03] hover:from-amber-400 hover:to-yellow-500 active:scale-95"
               >
                 <Search className="h-3.5 w-3.5" />
-                ابحث
+                {t("hero_search_btn")}
               </button>
             </div>
           </form>
 
           {/* اقتراحات عائمة بلا إطار — نصوص ذهبية تتضخم عند التمرير */}
           <div className="mt-4 flex flex-wrap items-center gap-x-1 gap-y-2">
-            <span className="me-1 text-[11px] font-medium text-white/60 drop-shadow">جرّب:</span>
+            <span className="me-1 text-[11px] font-medium text-white/60 drop-shadow">{t("hero_try")}</span>
             {["عطر فاخر", "ساعة رجالية", "قهوة مختصة", "عسل سدر"].map((q) => (
               <button
                 key={q}
@@ -255,9 +257,9 @@ const Hero = () => {
           {/* الإحصائيات — الطرف الأول */}
           <div className="flex shrink-0 items-center gap-4 md:gap-8">
             {[
-              { icon: StoreIcon, n: stats.stores, label: "متجر" },
-              { icon: Package, n: stats.products, label: "عرض" },
-              { icon: Grid3X3, n: stats.categories, label: "قسم" },
+              { icon: StoreIcon, n: stats.stores, label: t("hero_stat_stores") },
+              { icon: Package, n: stats.products, label: t("hero_stat_products") },
+              { icon: Grid3X3, n: stats.categories, label: t("hero_stat_cats") },
             ].map((it, i) => (
               <span key={i} className="flex items-center gap-2.5">
                 {i > 0 && <span className="me-1 h-6 w-px bg-gradient-to-b from-transparent via-amber-300/30 to-transparent md:me-3" />}
