@@ -144,7 +144,7 @@ const Hero = () => {
       </div>
 
       {/* Foreground content — تخطيط جانبي تحريري */}
-      <div className="container relative z-10 flex min-h-[calc(78vh-4rem)] flex-col justify-center pb-28 pt-10 text-white lg:flex-row lg:items-center lg:justify-center lg:gap-14 xl:gap-20">
+      <div className="container relative z-10 flex min-h-[calc(78vh-4rem)] flex-col justify-center pb-28 pt-10 text-white lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-16 xl:px-24">
         <motion.div
           key={current.id}
           initial={{ opacity: 0, y: 16 }}
