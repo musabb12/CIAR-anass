@@ -49,7 +49,7 @@ const Categories = () => {
       const [{ data: catsData }, { data: storesData }, { data: prodData }] = await Promise.all([
         supabase.from("categories").select("*").order("display_order"),
         supabase.from("stores").select("category_id").eq("approval_status", "approved").eq("suspended", false),
-        supabase.from("products").select("category_id,images,discount_price,price").eq("is_active", true).limit(600),
+        supabase.from("products").select("category_id,images,discount_price,price").eq("is_active", true).limit(2000),
       ]);
       if (!alive) return;
 
@@ -295,8 +295,7 @@ const Categories = () => {
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
                         <span><b className="text-foreground">{t.stores}</b> متجر</span>
-                        <span><b className="text-foreground">{t.products}</b> منتج</span>
-                        {t.deals > 0 && <span className="font-bold text-[#F97316]">{t.deals} عرض</span>}
+                        <span><b className={t.deals > 0 ? "text-[#F97316]" : "text-foreground"}>{t.deals}</b> عرض</span>
                         {kids.length > 0 && <span>{kids.length} قسم فرعي</span>}
                       </div>
                     </div>
@@ -378,7 +377,7 @@ const Categories = () => {
                         </span>
                         <span className="flex items-center gap-1.5">
                           <ShoppingBag className="h-3.5 w-3.5 text-amber-500" />
-                          <b className="text-foreground">{t.products}</b> منتج
+                          <b className="text-foreground">{t.deals}</b> عرض
                         </span>
                         {/* معاينة حية — مصغّرات منتجات القسم */}
                         {t.thumbs.length > 0 && (
