@@ -144,7 +144,7 @@ const Hero = () => {
       </div>
 
       {/* Foreground content — تخطيط جانبي تحريري */}
-      <div className="container relative z-10 flex min-h-[calc(78vh-4rem)] flex-col justify-center pb-28 pt-10 text-white lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+      <div className="container relative z-10 flex min-h-[calc(78vh-4rem)] flex-col justify-center pb-28 pt-10 text-white lg:flex-row lg:items-center lg:justify-center lg:gap-14 xl:gap-20">
         <motion.div
           key={current.id}
           initial={{ opacity: 0, y: 16 }}
@@ -192,7 +192,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
-          className="mt-8 w-full max-w-xl shrink-0 lg:mt-0 lg:max-w-sm xl:max-w-md"
+          className="mt-8 w-full max-w-xl shrink-0 lg:mt-0 lg:max-w-sm"
         >
           <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-white/[0.08] p-5 shadow-2xl shadow-black/30 backdrop-blur-2xl md:p-6">
             {/* لمعان زجاجي علوي */}
