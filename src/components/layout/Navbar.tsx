@@ -12,7 +12,7 @@ import CountryPicker from "@/components/common/CountryPicker";
 
 const NAV_LINKS = [
   { label: "الرئيسية", to: "/" },
-  { label: "المتجر", to: "/shop" },
+  { label: "المول", to: "/shop" },
   { label: "الأقسام", to: "/categories" },
   { label: "العروض", to: "/deals" },
   { label: "الجديد", to: "/new-arrivals" },
@@ -55,7 +55,7 @@ const Navbar = () => {
         <div className="flex items-center gap-2 shrink-0">
           <Link to="/" className="flex items-baseline gap-2 group">
             <span className={`brand-logo-text text-3xl sm:text-4xl ${solid ? "" : "brand-logo-on-dark"}`}>CIAR</span>
-            <span className={`hidden font-display text-sm font-semibold tracking-wide sm:block ${solid ? "text-muted-foreground" : "text-white/65"}`}>
+            <span className={`hidden font-display text-xl font-bold tracking-wide sm:block ${solid ? "text-foreground" : "text-white"}`}>
               مـول
             </span>
           </Link>
