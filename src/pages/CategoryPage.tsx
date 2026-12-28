@@ -342,8 +342,8 @@ const CategoryPage = () => {
             className="overflow-hidden rounded-3xl border border-border bg-card shadow-2xl shadow-primary/5"
           >
             <div className="grid md:grid-cols-2">
-              <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto">
-                <img src={spotlight.images?.[0]} alt={spotlight.name} className="h-full w-full object-cover" />
+              <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto md:min-h-[340px] md:max-h-[420px]">
+                <img src={spotlight.images?.[0]} alt={spotlight.name} className="absolute inset-0 h-full w-full object-cover" />
                 <span className="absolute end-4 top-4 flex items-center gap-1.5 rounded-full bg-gradient-to-l from-[#F97316] to-[#EA580C] px-3.5 py-1.5 text-sm font-black text-white shadow-lg shadow-orange-500/40">
                   <Flame className="h-4 w-4" /> خصم {pct(spotlight)}%
                 </span>
