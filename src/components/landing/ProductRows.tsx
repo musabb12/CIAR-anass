@@ -61,7 +61,7 @@ const ProductRows = () => {
           <div className="container">
             <SectionHeader
               title="الأكثر مبيعاً"
-              subtitle="المنتجات الأعلى طلباً من متاجرنا"
+              subtitle="العروض الأعلى طلباً من متاجرنا"
               linkTo="/shop"
             />
             <Row products={best} />

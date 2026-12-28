@@ -142,7 +142,7 @@ const CategoryPage = () => {
       <PageHeader
         badge={parent ? (parent.name_ar ?? parent.name) : "CATEGORY"}
         title={category ? (category.name_ar ?? category.name) : "..."}
-        subtitle={category?.description ?? "اكتشف كل المنتجات والمتاجر ضمن هذا القسم"}
+        subtitle={category?.description ?? "اكتشف كل العروض والمتاجر ضمن هذا القسم"}
       />
 
       <div className="container py-6 space-y-8">
@@ -198,7 +198,7 @@ const CategoryPage = () => {
           <TabsList className="grid grid-cols-2 max-w-sm">
             <TabsTrigger value="products" className="gap-2">
               <ShoppingBag className="h-4 w-4" />
-              المنتجات
+              العروض
               <Badge variant="secondary" className="ms-1 h-5">{products.length}</Badge>
             </TabsTrigger>
             <TabsTrigger value="stores" className="gap-2">
@@ -218,7 +218,7 @@ const CategoryPage = () => {
             ) : products.length === 0 ? (
               <Card className="p-10 text-center">
                 <ShoppingBag className="mx-auto h-10 w-10 text-muted-foreground mb-3" />
-                <div className="text-muted-foreground">لا توجد منتجات في هذا القسم بعد</div>
+                <div className="text-muted-foreground">لا توجد عروض في هذا القسم بعد</div>
               </Card>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -237,7 +237,7 @@ const CategoryPage = () => {
             ) : stores.length === 0 ? (
               <Card className="p-10 text-center">
                 <StoreIcon className="mx-auto h-10 w-10 text-muted-foreground mb-3" />
-                <div className="text-muted-foreground">لا توجد متاجر تعرض منتجات في هذا القسم بعد</div>
+                <div className="text-muted-foreground">لا توجد متاجر تعرض عروضاً في هذا القسم بعد</div>
               </Card>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">

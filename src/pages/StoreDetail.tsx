@@ -185,7 +185,7 @@ const StoreDetail = () => {
                 </div>
               </div>
             )}
-            <h2 className="text-lg font-bold mb-3">المنتجات المميزة</h2>
+            <h2 className="text-lg font-bold mb-3">العروض المميزة</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
               {products.slice(0, 8).map(p => <ProductCard key={p.id} product={p} />)}
             </div>

@@ -201,7 +201,7 @@ const Hero = () => {
             </span>
             <div>
               <p className="text-sm font-bold text-white drop-shadow-md">ماذا تبحث عن اليوم؟</p>
-              <p className="text-[11px] text-white/70 drop-shadow">ابحث في {stats.products}+ منتج و{stats.stores}+ متجر</p>
+              <p className="text-[11px] text-white/70 drop-shadow">ابحث في {stats.products}+ عرض و{stats.stores}+ متجر</p>
             </div>
           </div>
 
@@ -212,7 +212,7 @@ const Hero = () => {
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="منتج، متجر، أو قسم..."
+                placeholder="عرض، متجر، أو قسم..."
                 className="min-w-0 flex-1 bg-transparent px-4 text-sm text-slate-800 outline-none placeholder:text-slate-400 md:text-base"
               />
               <button
@@ -256,7 +256,7 @@ const Hero = () => {
           <div className="flex shrink-0 items-center gap-4 md:gap-8">
             {[
               { icon: StoreIcon, n: stats.stores, label: "متجر" },
-              { icon: Package, n: stats.products, label: "منتج" },
+              { icon: Package, n: stats.products, label: "عرض" },
               { icon: Grid3X3, n: stats.categories, label: "قسم" },
             ].map((it, i) => (
               <span key={i} className="flex items-center gap-2.5">

@@ -24,7 +24,6 @@ const SORT_OPTIONS: { value: SortMode; label: string; icon: any }[] = [
   { value: "default", label: "الترتيب الافتراضي", icon: Layers },
   { value: "deals", label: "الأكثر عروضاً", icon: BadgePercent },
   { value: "stores", label: "الأكثر متاجر", icon: StoreIcon },
-  { value: "products", label: "الأكثر منتجات", icon: Package },
   { value: "alpha", label: "أبجدي", icon: ArrowDownAZ },
 ];
 
@@ -162,12 +161,12 @@ const Categories = () => {
               )}
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300/80">
-              {customSubtitle || "كل قسم عالم مستقل — متاجره ومنتجاته وعروضه في مكان واحد"}
+              {customSubtitle || "كل قسم عالم مستقل — متاجره وعروضه في مكان واحد"}
             </p>
             <div className="mt-6 flex flex-wrap gap-6 text-sm text-slate-300/70">
               <span><b className="font-display text-xl text-amber-300">{roots.length}</b> قسم رئيسي</span>
               <span><b className="font-display text-xl text-amber-300">{totalStores}</b> متجر</span>
-              <span><b className="font-display text-xl text-amber-300">{totalProducts}</b> منتج</span>
+              <span><b className="font-display text-xl text-amber-300">{totalProducts}</b> عرض</span>
               <span className="flex items-center gap-1.5"><Flame className="h-4 w-4 text-[#F97316]" /><b className="font-display text-xl text-[#F97316]">{totalDeals}</b> عرض نشط</span>
             </div>
           </motion.div>

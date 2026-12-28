@@ -234,7 +234,7 @@ const Shop = () => {
                     <span className={`flex h-4 w-4 items-center justify-center rounded-full border transition ${!activeCat ? "border-amber-500 bg-amber-500 text-white" : "border-border"}`}>
                       {!activeCat && <Check className="h-2.5 w-2.5" />}
                     </span>
-                    كل المنتجات
+                    كل العروض
                   </button>
                 </li>
                 {roots.map((c) => (
