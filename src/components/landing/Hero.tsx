@@ -144,7 +144,7 @@ const Hero = () => {
       </div>
 
       {/* Foreground content — تخطيط جانبي تحريري */}
-      <div className="container relative z-10 flex min-h-[calc(78vh-4rem)] flex-col justify-center pb-28 pt-10 text-white">
+      <div className="container relative z-10 flex min-h-[calc(78vh-4rem)] flex-col justify-center pb-28 pt-10 text-white lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         <motion.div
           key={current.id}
           initial={{ opacity: 0, y: 16 }}
@@ -163,34 +163,7 @@ const Hero = () => {
           <p className="max-w-xl text-sm leading-relaxed text-white/90 drop-shadow md:text-lg">
             {current.subtitle || "كل المتاجر التي تحتاجها في مكان واحد."}
           </p>
-        </motion.div>
-
-        {/* Search-first bar — the mall entry point */}
-        <motion.form
-          onSubmit={submitSearch}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-          className="mt-3 w-full max-w-xl"
-        >
-          <div className="flex items-center gap-1 rounded-full bg-white/95 py-1 pe-1 ps-4 shadow-2xl shadow-black/25 ring-1 ring-white/40 backdrop-blur">
-            <Search className="h-4 w-4 shrink-0 text-slate-400" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="ابحث عن منتج، متجر، أو قسم..."
-              className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400 md:text-base"
-            />
-            <button
-              type="submit"
-              className="shrink-0 rounded-full bg-gradient-to-br from-amber-500 to-yellow-600 px-6 py-2.5 text-sm font-bold text-slate-950 transition hover:from-amber-400 hover:to-yellow-500 md:px-8"
-            >
-              ابحث
-            </button>
-          </div>
-        </motion.form>
-
-        <motion.div
+<motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
@@ -212,6 +185,40 @@ const Hero = () => {
             تصفّح المتاجر
           </Button>
         </motion.div>
+        </motion.div>
+
+        {/* البحث — عمود مستقل على الطرف المقابل */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
+          className="mt-6 w-full max-w-xl shrink-0 lg:mt-0 lg:max-w-md xl:max-w-lg"
+        >
+          <div className="mb-3 hidden items-center gap-3 lg:flex">
+            <span className="h-px w-8 bg-gradient-to-l from-amber-300/80 to-transparent" />
+            <span className="text-[11px] font-bold tracking-[0.3em] text-amber-200/90">بوابة المول</span>
+          </div>
+          <form onSubmit={submitSearch} className="group relative">
+            <div className="absolute -inset-1 rounded-full bg-gradient-to-l from-amber-400/25 via-transparent to-amber-400/25 opacity-0 blur-md transition-opacity duration-500 group-focus-within:opacity-100" />
+            <div className="relative flex items-center gap-1 rounded-full bg-white/95 py-1.5 pe-1.5 ps-5 shadow-2xl shadow-black/25 ring-1 ring-white/40 backdrop-blur transition group-focus-within:ring-amber-300/70">
+              <Search className="h-4 w-4 shrink-0 text-slate-400" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="ابحث عن منتج، متجر، أو قسم..."
+                className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 outline-none placeholder:text-slate-400 md:text-base"
+              />
+              <button
+                type="submit"
+                className="shrink-0 rounded-full bg-gradient-to-br from-amber-500 to-yellow-600 px-6 py-2.5 text-sm font-bold text-slate-950 transition hover:from-amber-400 hover:to-yellow-500 md:px-8"
+              >
+                ابحث
+              </button>
+            </div>
+          </form>
+          <p className="mt-2.5 hidden text-[11px] text-white/55 lg:block">أكثر من {stats.products} منتج في انتظارك — جرّب: عطر، ساعة، قهوة مختصة</p>
+        </motion.div>
+
       </div>
 
       {/* الشريط السفلي — الإحصائيات على طرف والأقسام على الطرف الآخر */}
