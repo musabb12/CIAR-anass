@@ -53,7 +53,7 @@ const Navbar = () => {
     >
       {/* hairline gold glow when pinned */}
       <div className={`glow-line-gold absolute inset-x-0 bottom-0 transition-opacity duration-500 ${solid ? "opacity-60" : "opacity-0"}`} />
-      <div className={`container relative flex items-center justify-between gap-2 overflow-hidden transition-all duration-500 ${solid ? "h-14" : "h-16"}`}>
+      <div className={`container relative flex items-center justify-between gap-2 transition-all duration-500 ${solid ? "h-14" : "h-16"}`}>
         <div className="flex items-center gap-2 shrink-0">
           <Link to="/" className="flex items-baseline gap-2 group">
             <span className={`brand-logo-text text-3xl sm:text-4xl ${solid ? "" : "brand-logo-on-dark"}`}>CIAR</span>
@@ -63,14 +63,17 @@ const Navbar = () => {
           </Link>
         </div>
 
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex">
+        {/* Real flex centering — the nav yields space to the logo and the
+            action cluster instead of overlapping them at medium widths, and
+            only appears on wide screens where all three zones fit. */}
+        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-5 xl:flex 2xl:gap-7">
           {NAV_LINKS.map((l) => {
             const active = pathname === l.to || pathname.startsWith(l.to + "/");
             return (
               <Link
                 key={l.to}
                 to={l.to}
-                className={`group relative py-2 text-sm font-semibold tracking-wide transition-colors duration-300 ${
+                className={`group relative shrink-0 whitespace-nowrap py-2 text-sm font-semibold tracking-wide transition-colors duration-300 ${
                   active
                     ? solid ? "text-primary" : "text-amber-300"
                     : solid ? "text-foreground/75 hover:text-foreground" : "text-white/80 hover:text-white"
@@ -87,7 +90,7 @@ const Navbar = () => {
           })}
         </nav>
 
-        <div className="flex min-w-0 items-center justify-end gap-0.5 sm:gap-1.5">
+        <div className="flex min-w-0 shrink-0 items-center justify-end gap-0.5 sm:gap-1.5">
           <CountryPicker onLight={!solid} />
           <div className="hidden sm:block">
             <ThemeToggle onLight={!solid} />
