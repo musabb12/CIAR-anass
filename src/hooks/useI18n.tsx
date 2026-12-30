@@ -329,6 +329,14 @@ const DICT: Record<string, Record<Lang, string>> = {
   password_ph: D("••••••••","••••••••","••••••••","••••••••","••••••••","••••••••"),
   signup_btn: D("إنشاء الحساب","Create account","Créer le compte","Hesap oluştur","اکاؤنٹ بنائیں","Crear cuenta"),
   signin_btn: D("دخول","Sign in","Connexion","Giriş","لاگ ان","Entrar"),
+
+  // mobile drawer
+  menu_title: D("القائمة","Menu","Menu","Menü","مینو","Menú"),
+  menu_shop_section: D("التسوّق","Shopping","Shopping","Alışveriş","خریداری","Compras"),
+  menu_account_section: D("حسابي","My account","Mon compte","Hesabım","میرا اکاؤنٹ","Mi cuenta"),
+  my_dashboard: D("لوحتي","My dashboard","Mon tableau","Panelim","میرا ڈیش بورڈ","Mi panel"),
+  menu_search_ph: D("ابحث في المول...","Search the mall...","Rechercher...","AVM'de ara...","مال میں تلاش","Buscar en el mall..."),
+  notifications_label: D("الإشعارات","Notifications","Notifications","Bildirimler","اطلاعات","Notificaciones"),
 };
 
 interface Ctx {

@@ -1,7 +1,11 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { LogOut, LayoutDashboard, ShoppingCart, Heart, Bell, Wallet, User, Menu } from "lucide-react";
+import {
+  LogOut, LayoutDashboard, ShoppingCart, Heart, Bell, Wallet, User, Menu,
+  Home, Store, LayoutGrid, BadgePercent, Sparkles, Search, Package, ChevronLeft,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/useAuth";
 import { useI18n } from "@/hooks/useI18n";
 import { useCart } from "@/hooks/useCart";
@@ -21,12 +25,14 @@ const NAV_LINKS = [
 
 const Navbar = () => {
   const { user, roles, signOut } = useAuth();
-  const { t } = useI18n();
+  const { t, dir } = useI18n();
   const { count } = useCart();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [unread, setUnread] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuQuery, setMenuQuery] = useState("");
   // النافبار الشفاف فوق الهيرو الداكن في الرئيسية فقط — بقية الصفحات مصمت ليبقى مقروءاً
   const solid = scrolled || pathname !== "/";
   const primaryRolePath = ROLES.find((r) => roles.includes(r.id))?.path ?? "/auth";
@@ -126,11 +132,117 @@ const Navbar = () => {
               <Button variant="hero" size="sm" onClick={() => navigate("/auth?mode=signup")} className="hidden sm:inline-flex">ابدأ</Button>
             </>
           )}
-          <Button variant="ghost" size="icon" onClick={() => navigate("/search")} aria-label="القائمة" className="sm:hidden">
+          <Button variant="ghost" size="icon" onClick={() => setMenuOpen(true)} aria-label={t("menu_title")} className="xl:hidden">
             <Menu className="h-4 w-4" />
           </Button>
         </div>
       </div>
+
+      {/* Mobile navigation drawer — real menu instead of the old /search redirect */}
+      <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+        <SheetContent side={dir === "rtl" ? "right" : "left"} className="flex w-[300px] flex-col gap-0 p-0">
+          <SheetHeader className="border-b border-border/60 px-5 py-4 text-start">
+            <SheetTitle className="flex items-baseline gap-2">
+              <span className="brand-logo-text text-2xl">CIAR</span>
+              <span className="font-display text-lg font-bold">{t("mall_word")}</span>
+            </SheetTitle>
+          </SheetHeader>
+
+          <div className="flex-1 overflow-y-auto px-3 py-4">
+            {/* search shortcut */}
+            <form
+              className="mb-4 flex items-center gap-2 rounded-xl border border-border/70 bg-muted/40 px-3 py-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const q = menuQuery.trim();
+                setMenuOpen(false);
+                navigate(q ? `/shop?q=${encodeURIComponent(q)}` : "/search");
+                setMenuQuery("");
+              }}
+            >
+              <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
+              <input
+                value={menuQuery}
+                onChange={(e) => setMenuQuery(e.target.value)}
+                placeholder={t("menu_search_ph")}
+                className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground/70"
+              />
+            </form>
+
+            {/* shopping links */}
+            <p className="px-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/70">{t("menu_shop_section")}</p>
+            <nav className="mb-4 flex flex-col">
+              {[
+                { key: "nav_home", to: "/", icon: Home },
+                { key: "nav_mall", to: "/shop", icon: Store },
+                { key: "nav_categories", to: "/categories", icon: LayoutGrid },
+                { key: "nav_deals", to: "/deals", icon: BadgePercent },
+                { key: "nav_new", to: "/new-arrivals", icon: Sparkles },
+              ].map(({ key, to, icon: Icon }) => {
+                const active = pathname === to || pathname.startsWith(to + "/");
+                return (
+                  <button
+                    key={to}
+                    onClick={() => { setMenuOpen(false); navigate(to); }}
+                    className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+                      active ? "bg-primary/10 text-primary" : "text-foreground/80 hover:bg-muted/60"
+                    }`}
+                  >
+                    <Icon className={`h-[18px] w-[18px] ${active ? "text-primary" : "text-muted-foreground"}`} />
+                    <span className="flex-1 text-start">{t(key)}</span>
+                    <ChevronLeft className={`h-4 w-4 text-muted-foreground/40 transition-transform group-hover:-translate-x-0.5 ${dir === "ltr" ? "rotate-180" : ""}`} />
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* account links */}
+            <p className="px-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/70">{t("menu_account_section")}</p>
+            {user ? (
+              <nav className="flex flex-col">
+                {[
+                  { label: t("my_dashboard"), to: primaryRolePath, icon: LayoutDashboard },
+                  { label: t("profile"), to: "/profile", icon: User },
+                  { label: t("orders"), to: "/orders", icon: Package },
+                  { label: t("wishlist_title"), to: "/wishlist", icon: Heart },
+                  { label: t("wallet"), to: "/wallet", icon: Wallet },
+                  { label: t("notifications_label"), to: "/notifications", icon: Bell, badge: unread },
+                  { label: t("cart"), to: "/cart", icon: ShoppingCart, badge: count },
+                ].map(({ label, to, icon: Icon, badge }) => (
+                  <button
+                    key={to}
+                    onClick={() => { setMenuOpen(false); navigate(to); }}
+                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-foreground/80 transition-colors hover:bg-muted/60"
+                  >
+                    <Icon className="h-[18px] w-[18px] text-muted-foreground" />
+                    <span className="flex-1 text-start">{label}</span>
+                    {badge ? (
+                      <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-accent px-1.5 text-[10px] font-bold text-accent-foreground">{badge}</span>
+                    ) : null}
+                  </button>
+                ))}
+              </nav>
+            ) : (
+              <div className="flex flex-col gap-2 px-2 pt-1">
+                <Button variant="hero" onClick={() => { setMenuOpen(false); navigate("/auth?mode=signup"); }}>{t("start_now")}</Button>
+                <Button variant="outline" onClick={() => { setMenuOpen(false); navigate("/auth"); }}>{t("sign_in")}</Button>
+              </div>
+            )}
+          </div>
+
+          {user && (
+            <div className="border-t border-border/60 p-3">
+              <button
+                onClick={() => { setMenuOpen(false); signOut(); }}
+                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-destructive transition-colors hover:bg-destructive/10"
+              >
+                <LogOut className="h-[18px] w-[18px]" />
+                {t("logout")}
+              </button>
+            </div>
+          )}
+        </SheetContent>
+      </Sheet>
     </header>
   );
 };
