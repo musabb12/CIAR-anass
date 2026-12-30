@@ -9,9 +9,11 @@ const LanguageSwitcher = ({ compact = false }: { compact?: boolean }) => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size={compact ? "icon" : "sm"} className="gap-1.5">
+        <Button variant="ghost" size={compact ? "icon" : "sm"} className="gap-1.5 relative">
           <Globe className="h-4 w-4" />
-          {!compact && <span className="text-xs">{current.flag} {current.label}</span>}
+          {compact
+            ? <span className="absolute -bottom-0.5 -end-0.5 text-[10px] leading-none">{current.flag}</span>
+            : <span className="text-xs">{current.flag} {current.label}</span>}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-44">

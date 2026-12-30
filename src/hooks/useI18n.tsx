@@ -354,6 +354,15 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
     setLangState(l);
   };
 
+  // ?lang=ar deep-link support — lets shared links carry the interface language
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("lang") as Lang | null;
+    if (param && LANGUAGES.some((l) => l.code === param) && param !== lang) {
+      setLang(param);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const t = (key: string) => DICT[key]?.[lang] ?? DICT[key]?.ar ?? key;
 
   return <I18nContext.Provider value={{ lang, setLang, t, dir }}>{children}</I18nContext.Provider>;
