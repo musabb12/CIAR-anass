@@ -9,18 +9,20 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { formatYER } from "@/lib/format";
 import { useCart } from "@/hooks/useCart";
+import { useI18n } from "@/hooks/useI18n";
 import { useSiteContent, DEFAULT_PAGE_TEXTS, type PageTextsContent } from "@/hooks/useSiteContent";
 import PageHeaderMedia from "@/components/common/PageHeaderMedia";
 
 const SORTS = [
-  { value: "featured", label: "المختارات المميزة" },
-  { value: "newest", label: "وصل حديثاً" },
-  { value: "price_asc", label: "السعر — من الأقل" },
-  { value: "price_desc", label: "السعر — من الأعلى" },
-  { value: "rating", label: "الأعلى تقييماً" },
+  { value: "featured", key: "sort_featured" },
+  { value: "newest", key: "sort_newest" },
+  { value: "price_asc", key: "sort_price_low" },
+  { value: "price_desc", key: "sort_price_high" },
+  { value: "rating", key: "sort_rating" },
 ];
 
 const Shop = () => {
+  const { t } = useI18n();
   const pageTexts = useSiteContent<PageTextsContent>("page_texts", DEFAULT_PAGE_TEXTS);
   const customTitle = pageTexts["/shop"]?.title?.trim();
   const customSubtitle = pageTexts["/shop"]?.subtitle?.trim();
@@ -131,7 +133,7 @@ const Shop = () => {
             </div>
             <h1 className="mt-4 font-display text-5xl font-black leading-[1.1] text-white md:text-7xl">
               {activeCatName || customTitle || (
-                <>تسوّق <span className="bg-gradient-to-l from-amber-200 via-amber-400 to-amber-200 bg-clip-text text-transparent">بذوق</span> مختلف</>
+                <>{t("shop_hero_a")} <span className="bg-gradient-to-l from-amber-200 via-amber-400 to-amber-200 bg-clip-text text-transparent">{t("shop_hero_b")}</span> {t("shop_hero_c")}</>
               )}
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300/80">
@@ -154,7 +156,7 @@ const Shop = () => {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="عمّ تبحث اليوم؟ عطر، ساعة، قهوة مختصة..."
+              placeholder={t("shop_search_ph")}
               className="w-full rounded-2xl bg-transparent pe-5 text-base outline-none placeholder:text-muted-foreground/70"
               style={{ height: "3.25rem", paddingInlineStart: "3.25rem" }}
             />
@@ -222,7 +224,7 @@ const Shop = () => {
           <aside className="sticky top-24 hidden h-fit max-h-[calc(100vh-7rem)] w-60 shrink-0 space-y-6 overflow-y-auto pb-4 lg:block [scrollbar-width:thin]">
             <div>
               <div className="mb-3 flex items-center gap-2.5">
-                <span className="font-display text-sm font-black tracking-wide">الأقسام</span>
+                <span className="font-display text-sm font-black tracking-wide">{t("cats_label")}</span>
                 <span className="h-px flex-1 bg-border" />
               </div>
               <ul className="space-y-0.5">
@@ -256,7 +258,7 @@ const Shop = () => {
             {/* فلاتر ذكية */}
             <div>
               <div className="mb-3 flex items-center gap-2.5">
-                <span className="font-display text-sm font-black tracking-wide">تصفية ذكية</span>
+                <span className="font-display text-sm font-black tracking-wide">{t("smart_filter")}</span>
                 <span className="h-px flex-1 bg-border" />
                 {filtersCount > 0 && (
                   <button onClick={clearFilters} className="text-[10px] font-bold text-[#F97316] hover:underline">
@@ -265,20 +267,20 @@ const Shop = () => {
                 )}
               </div>
               <div className="space-y-0.5">
-                <FilterToggle active={onSaleOnly} onClick={() => setOnSaleOnly(!onSaleOnly)} icon={BadgePercent} label="العروض والخصومات" />
-                <FilterToggle active={inStockOnly} onClick={() => setInStockOnly(!inStockOnly)} icon={Boxes} label="المتوفر فقط" />
-                <FilterToggle active={topRatedOnly} onClick={() => setTopRatedOnly(!topRatedOnly)} icon={Star} label="تقييم 4+ نجوم" />
+                <FilterToggle active={onSaleOnly} onClick={() => setOnSaleOnly(!onSaleOnly)} icon={BadgePercent} label={t("filter_deals")} />
+                <FilterToggle active={inStockOnly} onClick={() => setInStockOnly(!inStockOnly)} icon={Boxes} label={t("filter_instock")} />
+                <FilterToggle active={topRatedOnly} onClick={() => setTopRatedOnly(!topRatedOnly)} icon={Star} label={t("filter_toprated")} />
               </div>
 
               {/* نطاق السعر */}
               <div className="mt-4 rounded-2xl border border-border/60 bg-card/60 p-3">
-                <div className="mb-2 text-xs font-bold text-foreground/80">نطاق السعر (ر.ي)</div>
+                <div className="mb-2 text-xs font-bold text-foreground/80">{t("price_range")}</div>
                 <div className="flex items-center gap-2">
                   <input
                     type="number"
                     value={minPrice}
                     onChange={(e) => setMinPrice(e.target.value)}
-                    placeholder="من"
+                    placeholder={t("price_from")}
                     className="h-8 w-full rounded-lg border border-border bg-background px-2 text-xs outline-none focus:border-amber-400/70"
                   />
                   <span className="text-muted-foreground">—</span>
@@ -286,7 +288,7 @@ const Shop = () => {
                     type="number"
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(e.target.value)}
-                    placeholder="إلى"
+                    placeholder={t("price_to")}
                     className="h-8 w-full rounded-lg border border-border bg-background px-2 text-xs outline-none focus:border-amber-400/70"
                   />
                 </div>
@@ -296,7 +298,7 @@ const Shop = () => {
             <div>
               <div className="mb-3 flex items-center gap-2.5">
                 <SlidersHorizontal className="h-3.5 w-3.5 text-amber-500" />
-                <span className="font-display text-sm font-black tracking-wide">الترتيب</span>
+                <span className="font-display text-sm font-black tracking-wide">{t("sort_label")}</span>
                 <span className="h-px flex-1 bg-border" />
               </div>
               <ul className="space-y-0.5">
@@ -306,7 +308,7 @@ const Shop = () => {
                       onClick={() => { setSort(s.value); setParams((p) => { p.set("sort", s.value); return p; }); }}
                       className={`w-full rounded-xl px-3 py-2 text-start text-[13px] transition-all ${sort === s.value ? "bg-[hsl(209_63%_16%)] font-bold text-white dark:bg-amber-500 dark:text-[hsl(209_63%_14%)]" : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"}`}
                     >
-                      {s.label}
+                      {t(s.key)}
                     </button>
                   </li>
                 ))}
@@ -327,7 +329,7 @@ const Shop = () => {
                     onClick={() => setCompact(false)}
                     className={`flex h-7 w-7 items-center justify-center rounded-full transition ${!compact ? "bg-[hsl(209_63%_16%)] text-white dark:bg-amber-500 dark:text-[hsl(209_63%_14%)]" : "text-muted-foreground"}`}
                     aria-label="عرض مريح"
-                    title="عرض مريح"
+                    title={t("view_comfy")}
                   >
                     <LayoutGrid className="h-3.5 w-3.5" />
                   </button>
@@ -335,7 +337,7 @@ const Shop = () => {
                     onClick={() => setCompact(true)}
                     className={`flex h-7 w-7 items-center justify-center rounded-full transition ${compact ? "bg-[hsl(209_63%_16%)] text-white dark:bg-amber-500 dark:text-[hsl(209_63%_14%)]" : "text-muted-foreground"}`}
                     aria-label="عرض مدمج"
-                    title="عرض مدمج"
+                    title={t("view_compact")}
                   >
                     <Grid3X3 className="h-3.5 w-3.5" />
                   </button>
@@ -346,9 +348,9 @@ const Shop = () => {
             {/* شارات الفلاتر النشطة */}
             {filtersCount > 0 && (
               <div className="mb-4 flex flex-wrap items-center gap-2">
-                {onSaleOnly && <span className="flex items-center gap-1 rounded-full bg-[#F97316]/10 px-3 py-1 text-[11px] font-bold text-[#F97316]">العروض <X className="h-3 w-3 cursor-pointer" onClick={() => setOnSaleOnly(false)} /></span>}
-                {inStockOnly && <span className="flex items-center gap-1 rounded-full bg-amber-400/10 px-3 py-1 text-[11px] font-bold text-amber-700 dark:text-amber-300">المتوفر <X className="h-3 w-3 cursor-pointer" onClick={() => setInStockOnly(false)} /></span>}
-                {topRatedOnly && <span className="flex items-center gap-1 rounded-full bg-amber-400/10 px-3 py-1 text-[11px] font-bold text-amber-700 dark:text-amber-300">4+ نجوم <X className="h-3 w-3 cursor-pointer" onClick={() => setTopRatedOnly(false)} /></span>}
+                {onSaleOnly && <span className="flex items-center gap-1 rounded-full bg-[#F97316]/10 px-3 py-1 text-[11px] font-bold text-[#F97316]">{t("filter_deals")} <X className="h-3 w-3 cursor-pointer" onClick={() => setOnSaleOnly(false)} /></span>}
+                {inStockOnly && <span className="flex items-center gap-1 rounded-full bg-amber-400/10 px-3 py-1 text-[11px] font-bold text-amber-700 dark:text-amber-300">{t("filter_instock")} <X className="h-3 w-3 cursor-pointer" onClick={() => setInStockOnly(false)} /></span>}
+                {topRatedOnly && <span className="flex items-center gap-1 rounded-full bg-amber-400/10 px-3 py-1 text-[11px] font-bold text-amber-700 dark:text-amber-300">{t("filter_toprated")} <X className="h-3 w-3 cursor-pointer" onClick={() => setTopRatedOnly(false)} /></span>}
                 {(minPrice || maxPrice) && <span className="flex items-center gap-1 rounded-full bg-amber-400/10 px-3 py-1 text-[11px] font-bold text-amber-700 dark:text-amber-300">السعر {minPrice || "0"} — {maxPrice || "∞"} <X className="h-3 w-3 cursor-pointer" onClick={() => { setMinPrice(""); setMaxPrice(""); }} /></span>}
               </div>
             )}
@@ -360,8 +362,8 @@ const Shop = () => {
             ) : products.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-border py-28 text-center">
                 <PackageSearch className="mx-auto mb-4 h-12 w-12 text-muted-foreground/40" />
-                <div className="font-display text-xl font-bold">لا توجد قطع مطابقة</div>
-                <div className="mt-2 text-sm text-muted-foreground">جرّب كلمة أخرى أو خفف الفلاتر</div>
+                <div className="font-display text-xl font-bold">{t("no_match")}</div>
+                <div className="mt-2 text-sm text-muted-foreground">{t("no_match_sub")}</div>
                 {filtersCount > 0 && (
                   <button onClick={clearFilters} className="mt-4 rounded-full bg-[hsl(209_63%_16%)] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#F97316] dark:bg-amber-500 dark:text-[hsl(209_63%_14%)]">
                     مسح كل الفلاتر

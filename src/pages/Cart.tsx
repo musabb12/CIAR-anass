@@ -3,11 +3,13 @@ import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import { useCart } from "@/hooks/useCart";
+import { useI18n } from "@/hooks/useI18n";
 import { useAuth } from "@/hooks/useAuth";
 import { formatYER } from "@/lib/format";
 import { useCurrency, currencies } from "@/hooks/useCurrency";
 
 const Cart = () => {
+  const { t } = useI18n();
   const { items, subtotal, count, updateQty, removeItem, loading } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -21,8 +23,8 @@ const Cart = () => {
       <Navbar />
       <div className="container py-20 text-center">
         <ShoppingBag className="mx-auto h-16 w-16 text-muted-foreground mb-4" />
-        <h2 className="text-2xl font-bold mb-2">سجّل الدخول لعرض سلتك</h2>
-        <Link to="/auth"><Button variant="hero">تسجيل الدخول</Button></Link>
+        <h2 className="text-2xl font-bold mb-2">{t("login_to_cart")}</h2>
+        <Link to="/auth"><Button variant="hero">{t("login_btn")}</Button></Link>
       </div>
     </div>
   );
@@ -38,8 +40,8 @@ const Cart = () => {
         ) : items.length === 0 ? (
           <div className="glass rounded-2xl p-12 text-center">
             <ShoppingBag className="mx-auto h-16 w-16 text-muted-foreground mb-4" />
-            <p className="text-muted-foreground mb-5">سلتك فارغة</p>
-            <Link to="/shop"><Button variant="hero">تسوّق الآن</Button></Link>
+            <p className="text-muted-foreground mb-5">{t("cart_empty")}</p>
+            <Link to="/shop"><Button variant="hero">{t("shop_now")}</Button></Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -74,7 +76,7 @@ const Cart = () => {
 
             {/* Summary */}
             <div className="glass rounded-2xl p-6 h-fit sticky top-20">
-              <h3 className="font-bold mb-4">ملخص الطلب</h3>
+              <h3 className="font-bold mb-4">{t("order_summary")}</h3>
               
               {/* قائمة اختيار العملة التجارية */}
               <div className="mb-4 pb-4 border-b border-border/50">
@@ -97,7 +99,7 @@ const Cart = () => {
                 <div className="flex justify-between"><span className="text-muted-foreground">الشحن</span><span className="font-cyber">{formatYER(shipping)}</span></div>
               </div>
               <div className="flex justify-between font-bold pt-4 mb-5">
-                <span>الإجمالي</span>
+                <span>{t("total")}</span>
                 <span className="font-cyber text-primary text-lg">{formatYER(total)}</span>
               </div>
               <Button variant="hero" size="lg" className="w-full" onClick={() => navigate("/checkout")}>

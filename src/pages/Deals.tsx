@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { useCountry } from "@/hooks/useCountry";
+import { useI18n } from "@/hooks/useI18n";
 import { matchesCountry } from "@/lib/countries";
 import { formatYER } from "@/lib/format";
 import { useCart } from "@/hooks/useCart";
@@ -20,16 +21,16 @@ const pct = (p: any) =>
     : 0;
 
 const TIERS = [
-  { value: 0, label: "كل العروض" },
-  { value: 10, label: "خصم 10%+" },
-  { value: 25, label: "خصم 25%+" },
-  { value: 50, label: "خصم 50%+" },
+  { value: 0, key: "all_deals_f" },
+  { value: 10, key: "disc10" },
+  { value: 25, key: "disc25" },
+  { value: 50, key: "disc50" },
 ];
 
 const SORTS = [
-  { value: "discount", label: "الأكبر خصماً" },
-  { value: "price_asc", label: "الأقل سعراً" },
-  { value: "rating", label: "الأعلى تقييماً" },
+  { value: "discount", key: "sort_discount" },
+  { value: "price_asc", key: "sort_price_low" },
+  { value: "rating", key: "sort_rating" },
 ];
 
 /** عدّاد تنازلي حي حتى منتصف الليل — عروض الفلاش اليومية */
@@ -55,6 +56,7 @@ const useMidnightCountdown = () => {
 };
 
 const Deals = () => {
+  const { t } = useI18n();
   const pageTexts = useSiteContent<PageTextsContent>("page_texts", DEFAULT_PAGE_TEXTS);
   const customTitle = pageTexts["/deals"]?.title?.trim();
   const customSubtitle = pageTexts["/deals"]?.subtitle?.trim();
@@ -132,7 +134,7 @@ const Deals = () => {
               {/* العد التنازلي */}
               <div className="flex items-center gap-2.5 rounded-2xl border border-[#F97316]/30 bg-[#F97316]/10 px-4 py-2.5 backdrop-blur">
                 <Timer className="h-4 w-4 text-[#FB923C]" />
-                <span className="text-xs font-semibold text-[#FDBA74]">تنتهي خلال</span>
+                <span className="text-xs font-semibold text-[#FDBA74]">{t("ends_in")}</span>
                 <div className="flex items-center gap-1 font-mono text-sm font-black text-white" dir="ltr">
                   <span className="rounded-md bg-white/10 px-1.5 py-0.5">{String(cd.h).padStart(2, "0")}</span>:
                   <span className="rounded-md bg-white/10 px-1.5 py-0.5">{String(cd.m).padStart(2, "0")}</span>:
@@ -234,14 +236,14 @@ const Deals = () => {
       <div className="sticky top-14 z-30 mt-8 border-y border-border/60 bg-background/85 backdrop-blur-xl">
         <div className="container flex items-center gap-3 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div className="flex items-center gap-1.5 rounded-full border border-border/60 bg-card/60 p-1">
-            {TIERS.map((t) => (
+            {TIERS.map((opt) => (
               <button
-                key={t.value}
-                onClick={() => setTier(t.value)}
-                className={`flex h-8 shrink-0 items-center gap-1 rounded-full px-3.5 text-xs font-semibold transition-all ${tier === t.value ? "bg-[#F97316] text-white shadow-md" : "text-muted-foreground hover:text-foreground"}`}
+                key={opt.value}
+                onClick={() => setTier(opt.value)}
+                className={`flex h-8 shrink-0 items-center gap-1 rounded-full px-3.5 text-xs font-semibold transition-all ${tier === opt.value ? "bg-[#F97316] text-white shadow-md" : "text-muted-foreground hover:text-foreground"}`}
               >
-                {t.value > 0 && <BadgePercent className="h-3.5 w-3.5" />}
-                {t.label}
+                {opt.value > 0 && <BadgePercent className="h-3.5 w-3.5" />}
+                {t(opt.key)}
               </button>
             ))}
           </div>
@@ -253,7 +255,7 @@ const Deals = () => {
                 onClick={() => setSort(s.value)}
                 className={`h-8 shrink-0 rounded-full px-3.5 text-xs font-semibold transition-all ${sort === s.value ? "bg-[hsl(209_63%_16%)] text-white dark:bg-amber-500 dark:text-[hsl(209_63%_14%)]" : "text-muted-foreground hover:text-foreground"}`}
               >
-                {s.label}
+                {t(s.key)}
               </button>
             ))}
           </div>

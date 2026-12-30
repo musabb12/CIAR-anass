@@ -275,7 +275,7 @@ const Hero = () => {
           {/* الأقسام الشائعة — الطرف الآخر */}
           {chips.length > 0 && (
             <div className="flex min-w-0 items-center gap-2 overflow-x-auto no-scrollbar">
-              <span className="shrink-0 text-[11px] text-white/60">شائع:</span>
+              <span className="shrink-0 text-[11px] text-white/60">{t("popular_label")}</span>
               {chips.map((c) => (
                 <button
                   key={c.id}

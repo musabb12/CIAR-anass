@@ -118,9 +118,9 @@ const ProductDetail = () => {
       <main className="container pb-16 pt-24">
         {/* مسار التنقل */}
         <nav className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-          <Link to="/" className="transition hover:text-amber-600">الرئيسية</Link>
+          <Link to="/" className="transition hover:text-amber-600">{t("nav_home")}</Link>
           <ChevronLeft className="h-3 w-3" />
-          <Link to="/shop" className="transition hover:text-amber-600">المول</Link>
+          <Link to="/shop" className="transition hover:text-amber-600">{t("nav_mall")}</Link>
           {category && (
             <>
               <ChevronLeft className="h-3 w-3" />
@@ -161,7 +161,7 @@ const ProductDetail = () => {
               </div>
               {/* تلميح التكبير */}
               <span className="absolute bottom-4 start-4 rounded-full bg-black/40 px-3 py-1.5 text-[11px] text-white opacity-0 backdrop-blur transition group-hover:opacity-100">
-                انقر للتكبير
+                {t("click_zoom")}
               </span>
             </motion.div>
 
@@ -235,7 +235,7 @@ const ProductDetail = () => {
               {lowStock && (
                 <div className="mt-4">
                   <div className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#F97316]">
-                    <Flame className="h-3.5 w-3.5" /> بقي {product.stock} فقط — اطلب الآن قبل النفاد
+                    <Flame className="h-3.5 w-3.5" /> {t("low_stock").replace("{n}", String(product.stock))} 
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                     <motion.div
@@ -249,7 +249,7 @@ const ProductDetail = () => {
               )}
               {product.stock > 10 && (
                 <p className="mt-3 flex items-center gap-1.5 text-xs font-bold text-emerald-600">
-                  <Package className="h-3.5 w-3.5" /> متوفر — {product.stock} قطعة
+                  <Package className="h-3.5 w-3.5" /> {t("in_stock_n").replace("{n}", String(product.stock))}
                 </p>
               )}
             </div>
@@ -301,15 +301,15 @@ const ProductDetail = () => {
               onClick={buyNow}
               disabled={product.stock <= 0}
             >
-              <Zap className="ms-1 h-4 w-4" /> اشترِ الآن — توصيل سريع
+              <Zap className="ms-1 h-4 w-4" /> {t("buy_now")}
             </Button>
 
             {/* شريط الثقة */}
             <div className="mt-6 grid grid-cols-3 gap-2">
               {[
-                { icon: Truck, label: "توصيل سريع" },
-                { icon: Shield, label: "جودة مضمونة" },
-                { icon: RotateCcw, label: "إرجاع مرن" },
+                { icon: Truck, label: t("fast_delivery") },
+                { icon: Shield, label: t("quality_warranty") },
+                { icon: RotateCcw, label: t("free_returns") },
               ].map((b) => (
                 <div key={b.label} className="flex flex-col items-center gap-1.5 rounded-2xl border border-border bg-card p-3 text-center transition hover:border-amber-400/40">
                   <b.icon className="h-5 w-5 text-amber-500" />
@@ -399,7 +399,7 @@ const ProductDetail = () => {
               <span className="h-px w-8 bg-gradient-to-l from-transparent to-amber-500/70" />
               REVIEWS
             </div>
-            <h2 className="mt-1 font-display text-2xl font-black text-foreground md:text-3xl">تقييمات المشترين</h2>
+            <h2 className="mt-1 font-display text-2xl font-black text-foreground md:text-3xl">{t("reviews_buyers")}</h2>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
@@ -489,11 +489,11 @@ const ProductDetail = () => {
                   <span className="h-px w-8 bg-gradient-to-l from-transparent to-amber-500/70" />
                   YOU MAY ALSO LIKE
                 </div>
-                <h2 className="mt-1 font-display text-2xl font-black text-foreground md:text-3xl">عروض مشابهة</h2>
+                <h2 className="mt-1 font-display text-2xl font-black text-foreground md:text-3xl">{t("similar_deals")}</h2>
               </div>
               {category && (
                 <Link to={`/category/${category.slug ?? category.id}`} className="group flex items-center gap-1 text-xs font-bold text-amber-600 hover:underline">
-                  كل القسم <ChevronLeft className="h-3.5 w-3.5 transition group-hover:-translate-x-0.5" />
+                  {t("all_category")} <ChevronLeft className="h-3.5 w-3.5 transition group-hover:-translate-x-0.5" />
                 </Link>
               )}
             </div>

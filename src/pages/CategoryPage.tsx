@@ -12,6 +12,7 @@ import {
 import { motion } from "framer-motion";
 import { categoryImage } from "@/lib/category-images";
 import { useCart } from "@/hooks/useCart";
+import { useI18n } from "@/hooks/useI18n";
 import { useNavigate } from "react-router-dom";
 import { formatYER } from "@/lib/format";
 
@@ -31,13 +32,14 @@ const pct = (p: any) =>
     : 0;
 
 const SORTS = [
-  { value: "newest", label: "الأحدث" },
-  { value: "discount", label: "الأكبر خصماً" },
-  { value: "rating", label: "الأعلى تقييماً" },
-  { value: "price_asc", label: "الأقل سعراً" },
+  { value: "newest", key: "sort_newest" },
+  { value: "discount", key: "sort_discount" },
+  { value: "rating", key: "sort_rating" },
+  { value: "price_asc", key: "sort_price_low" },
 ];
 
 const CategoryPage = () => {
+  const { t } = useI18n();
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const { addToCart } = useCart();
@@ -162,9 +164,9 @@ const CategoryPage = () => {
     return (
       <div className="container py-20 text-center">
         <Layers className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
-        <h1 className="text-2xl font-bold mb-2">القسم غير موجود</h1>
+        <h1 className="text-2xl font-bold mb-2">{t("no_match")}</h1>
         <Link to="/categories">
-          <Button variant="hero" className="mt-4">العودة إلى الأقسام</Button>
+          <Button variant="hero" className="mt-4">{t("sec_all_cats")}</Button>
         </Link>
       </div>
     );
@@ -195,9 +197,9 @@ const CategoryPage = () => {
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
             {/* مسار التنقل داخل الترويسة */}
             <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-[11px] text-white/60">
-              <Link to="/" className="transition hover:text-amber-300">الرئيسية</Link>
+              <Link to="/" className="transition hover:text-amber-300">{t("nav_home")}</Link>
               <ChevronLeft className="h-3 w-3" />
-              <Link to="/categories" className="transition hover:text-amber-300">الأقسام</Link>
+              <Link to="/categories" className="transition hover:text-amber-300">{t("nav_categories")}</Link>
               {parent && (
                 <>
                   <ChevronLeft className="h-3 w-3" />
@@ -221,31 +223,31 @@ const CategoryPage = () => {
               </span>
             </h1>
             <p className="mt-3 max-w-lg text-base leading-relaxed text-white/80">
-              {category?.description ?? "اكتشف كل العروض والمتاجر ضمن هذا القسم"}
+              {category?.description ?? t("categories_subtitle")}
             </p>
 
             {/* إحصائيات حية */}
             <div className="mt-6 flex flex-wrap items-center gap-5 text-xs text-white/75 md:gap-7 md:text-sm">
               <span className="flex items-center gap-1.5">
                 <ShoppingBag className="h-4 w-4 text-amber-300" />
-                <b className="font-display text-lg text-white md:text-xl">{products.length}</b> عرض
+                <b className="font-display text-lg text-white md:text-xl">{products.length}</b> {t("stat_deals")}
               </span>
               <span className="h-4 w-px bg-white/15" />
               <span className="flex items-center gap-1.5">
                 <Flame className="h-4 w-4 text-[#FB923C]" />
-                <b className="font-display text-lg text-[#FB923C] md:text-xl">{dealsCount}</b> خصم نشط
+                <b className="font-display text-lg text-[#FB923C] md:text-xl">{dealsCount}</b> {t("stat_discounts")}
               </span>
               <span className="h-4 w-px bg-white/15" />
               <span className="flex items-center gap-1.5">
                 <StoreIcon className="h-4 w-4 text-amber-300" />
-                <b className="font-display text-lg text-white md:text-xl">{stores.length}</b> متجر
+                <b className="font-display text-lg text-white md:text-xl">{stores.length}</b> {t("stat_stores")}
               </span>
               {children.length > 0 && (
                 <>
                   <span className="h-4 w-px bg-white/15" />
                   <span className="flex items-center gap-1.5">
                     <Layers className="h-4 w-4 text-amber-300" />
-                    <b className="font-display text-lg text-white md:text-xl">{children.length}</b> فرع
+                    <b className="font-display text-lg text-white md:text-xl">{children.length}</b> {t("stat_branches")}
                   </span>
                 </>
               )}
@@ -313,7 +315,7 @@ const CategoryPage = () => {
               }`}
             >
               <BadgePercent className="h-3.5 w-3.5" />
-              الخصومات فقط
+              {t("deals_only")}
             </button>
             <div className="relative">
               <select
@@ -322,7 +324,7 @@ const CategoryPage = () => {
                 className="appearance-none rounded-full border border-border bg-card py-2 pe-8 ps-4 text-xs font-bold text-foreground outline-none transition hover:border-amber-400/50"
               >
                 {SORTS.map((o) => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
+                  <option key={o.value} value={o.value}>{t(o.key)}</option>
                 ))}
               </select>
               <ArrowUpDown className="pointer-events-none absolute end-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -351,7 +353,7 @@ const CategoryPage = () => {
               <div className="flex flex-col justify-center p-6 md:p-10">
                 <div className="flex items-center gap-3 text-[10px] font-bold tracking-[0.3em] text-[#F97316]">
                   <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#F97316]/70" />
-                  TOP DEAL — عرض الصدارة
+                  TOP DEAL — {t("top_deal")}
                 </div>
                 <div className="mt-2 flex items-center gap-1.5 text-xs text-amber-500">
                   <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
@@ -362,7 +364,7 @@ const CategoryPage = () => {
                   <span className="font-display text-3xl font-black text-primary">{formatYER(Number(spotlight.discount_price))}</span>
                   <span className="text-sm text-muted-foreground line-through">{formatYER(Number(spotlight.price))}</span>
                   <span className="rounded-full bg-[#F97316]/10 px-2.5 py-1 text-xs font-bold text-[#F97316]">
-                    وفّر {formatYER(Number(spotlight.price) - Number(spotlight.discount_price))}
+                    {t("you_save")} {formatYER(Number(spotlight.price) - Number(spotlight.discount_price))}
                   </span>
                 </div>
                 <div className="mt-6 flex gap-3">
@@ -372,7 +374,7 @@ const CategoryPage = () => {
                     className="flex-1 rounded-full font-bold"
                     onClick={() => addToCart(spotlight)}
                   >
-                    أضف إلى السلة
+                    {t("add_cart")}
                   </Button>
                   <Button
                     variant="outline"
@@ -380,7 +382,7 @@ const CategoryPage = () => {
                     className="rounded-full"
                     onClick={() => navigate(`/product/${spotlight.id}`)}
                   >
-                    نظرة
+                    {t("view_details")}
                   </Button>
                 </div>
               </div>
@@ -397,7 +399,7 @@ const CategoryPage = () => {
                 {subFilter ? (children.find((c) => c.id === subFilter)?.name_ar ?? "") : "THE COLLECTION"}
               </div>
               <h2 className="mt-1 font-display text-2xl font-black text-foreground md:text-3xl">
-                {filtered.length} عرض{dealsOnly ? " بخصم" : ""}
+                {filtered.length} {t("stat_deals")}{dealsOnly ? " — " + t("deals_only") : ""}
               </h2>
             </div>
           </div>
@@ -411,7 +413,7 @@ const CategoryPage = () => {
           ) : filtered.length === 0 ? (
             <div className="rounded-3xl border border-dashed border-border p-14 text-center">
               <ShoppingBag className="mx-auto h-10 w-10 text-muted-foreground/50" />
-              <p className="mt-3 text-muted-foreground">لا توجد عروض مطابقة حالياً</p>
+              <p className="mt-3 text-muted-foreground">{t("no_results")}</p>
               {(subFilter || dealsOnly) && (
                 <button
                   onClick={() => { setSubFilter(null); setDealsOnly(false); }}
@@ -444,7 +446,7 @@ const CategoryPage = () => {
                     className="rounded-full px-10"
                     onClick={() => setVisible((v) => v + 24)}
                   >
-                    عرض المزيد — بقي {gridItems.length - visible}
+                    {t("load_more")} — {gridItems.length - visible} {t("remaining")}
                   </Button>
                 </div>
               )}

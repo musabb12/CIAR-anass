@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { formatYER } from "@/lib/format";
 import { useCart } from "@/hooks/useCart";
+import { useI18n } from "@/hooks/useI18n";
 import { useSiteContent, DEFAULT_PAGE_TEXTS, type PageTextsContent } from "@/hooks/useSiteContent";
 import PageHeaderMedia from "@/components/common/PageHeaderMedia";
 
@@ -25,13 +26,14 @@ const ageLabel = (p: any) => {
 };
 
 const FILTERS = [
-  { value: 0, label: "كل الجديد", icon: Sparkles },
-  { value: 1, label: "وصل اليوم", icon: Zap },
-  { value: 7, label: "هذا الأسبوع", icon: Clock },
-  { value: 30, label: "هذا الشهر", icon: CalendarDays },
+  { value: 0, key: "all_new_f", icon: Sparkles },
+  { value: 1, key: "today_f", icon: Zap },
+  { value: 7, key: "week_f", icon: Clock },
+  { value: 30, key: "month_f", icon: CalendarDays },
 ];
 
 const NewArrivals = () => {
+  const { t } = useI18n();
   const pageTexts = useSiteContent<PageTextsContent>("page_texts", DEFAULT_PAGE_TEXTS);
   const customTitle = pageTexts["/new-arrivals"]?.title?.trim();
   const customSubtitle = pageTexts["/new-arrivals"]?.subtitle?.trim();
@@ -55,9 +57,9 @@ const NewArrivals = () => {
   // تجميع زمني تحريري
   const groups = useMemo(() => {
     const g: { key: string; label: string; icon: any; items: any[] }[] = [
-      { key: "today", label: "وصل اليوم وأمس", icon: Zap, items: [] },
-      { key: "week", label: "هذا الأسبوع", icon: Clock, items: [] },
-      { key: "month", label: "هذا الشهر", icon: CalendarRange, items: [] },
+      { key: "today", label: t("arrived_today2"), icon: Zap, items: [] },
+      { key: "week", label: t("week_f"), icon: Clock, items: [] },
+      { key: "month", label: t("month_f"), icon: CalendarRange, items: [] },
     ];
     filtered.forEach((p) => {
       const d = ageDays(p);
@@ -111,7 +113,7 @@ const NewArrivals = () => {
               {products.filter((p) => ageDays(p) < 2).length > 0 && (
                 <span className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 text-xs font-bold text-slate-200 backdrop-blur">
                   <Zap className="h-4 w-4 text-amber-300" />
-                  {products.filter((p) => ageDays(p) < 2).length} وصلت اليوم وأمس
+                  {products.filter((p) => ageDays(p) < 2).length} {t("arrived_today")}
                 </span>
               )}
             </div>
@@ -206,7 +208,7 @@ const NewArrivals = () => {
               className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-4 text-xs font-bold transition-all ${freshness === f.value ? "border-transparent bg-[hsl(209_63%_16%)] text-white shadow-md dark:bg-amber-500 dark:text-[hsl(209_63%_14%)]" : "border-border bg-card/60 hover:border-amber-400/60"}`}
             >
               <f.icon className="h-3.5 w-3.5" />
-              {f.label}
+              {t(f.key)}
             </button>
           ))}
         </div>
@@ -221,7 +223,7 @@ const NewArrivals = () => {
         ) : filtered.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-border py-28 text-center">
             <PackageSearch className="mx-auto mb-4 h-12 w-12 text-muted-foreground/40" />
-            <div className="font-display text-xl font-bold">لا جديد في هذه الفترة</div>
+            <div className="font-display text-xl font-bold">{t("no_new_period")}</div>
             <div className="mt-2 text-sm text-muted-foreground">وسّع نطاق الفترة لاستكشاف المزيد</div>
           </div>
         ) : (

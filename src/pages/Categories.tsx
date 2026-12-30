@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { categoryImage } from "@/lib/category-images";
 import { useSiteContent, DEFAULT_PAGE_TEXTS, type PageTextsContent } from "@/hooks/useSiteContent";
+import { useI18n } from "@/hooks/useI18n";
 import PageHeaderMedia from "@/components/common/PageHeaderMedia";
 
 type Category = {
@@ -28,6 +29,7 @@ const SORT_OPTIONS: { value: SortMode; label: string; icon: any }[] = [
 ];
 
 const Categories = () => {
+  const { t: tr } = useI18n();
   const pageTexts = useSiteContent<PageTextsContent>("page_texts", DEFAULT_PAGE_TEXTS);
   const customTitle = pageTexts["/categories"]?.title?.trim();
   const customSubtitle = pageTexts["/categories"]?.subtitle?.trim();
@@ -164,10 +166,10 @@ const Categories = () => {
               {customSubtitle || "كل قسم عالم مستقل — متاجره وعروضه في مكان واحد"}
             </p>
             <div className="mt-6 flex flex-wrap gap-6 text-sm text-slate-300/70">
-              <span><b className="font-display text-xl text-amber-300">{roots.length}</b> قسم رئيسي</span>
-              <span><b className="font-display text-xl text-amber-300">{totalStores}</b> متجر</span>
-              <span><b className="font-display text-xl text-amber-300">{totalProducts}</b> عرض</span>
-              <span className="flex items-center gap-1.5"><Flame className="h-4 w-4 text-[#F97316]" /><b className="font-display text-xl text-[#F97316]">{totalDeals}</b> عرض نشط</span>
+              <span><b className="font-display text-xl text-amber-300">{roots.length}</b> {tr("main_cats")}</span>
+              <span><b className="font-display text-xl text-amber-300">{totalStores}</b> {tr("stores_count")}</span>
+              <span><b className="font-display text-xl text-amber-300">{totalProducts}</b> {tr("cat_deals_count")}</span>
+              <span className="flex items-center gap-1.5"><Flame className="h-4 w-4 text-[#F97316]" /><b className="font-display text-xl text-[#F97316]">{totalDeals}</b> {tr("active_deals")}</span>
             </div>
           </motion.div>
         </div>
@@ -186,7 +188,7 @@ const Categories = () => {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="ابحث عن قسم — إلكترونيات، أزياء، عطور..."
+              placeholder={tr("search_cats")}
               className="w-full rounded-2xl bg-transparent pe-5 text-base outline-none placeholder:text-muted-foreground/70"
               style={{ height: "3.25rem", paddingInlineStart: "3.25rem" }}
             />
@@ -258,7 +260,7 @@ const Categories = () => {
         ) : filteredRoots.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-border py-28 text-center">
             <Layers className="mx-auto mb-4 h-12 w-12 text-muted-foreground/40" />
-            <div className="font-display text-xl font-bold">لا توجد أقسام مطابقة</div>
+            <div className="font-display text-xl font-bold">{tr("no_cats")}</div>
             <div className="mt-2 text-sm text-muted-foreground">جرّب كلمة أخرى أو ألغِ فلتر العروض</div>
           </div>
         ) : view === "list" ? (
@@ -293,9 +295,9 @@ const Categories = () => {
                         )}
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
-                        <span><b className="text-foreground">{t.stores}</b> متجر</span>
-                        <span><b className={t.deals > 0 ? "text-[#F97316]" : "text-foreground"}>{t.deals}</b> عرض</span>
-                        {kids.length > 0 && <span>{kids.length} قسم فرعي</span>}
+                        <span><b className="text-foreground">{t.stores}</b> {tr("stores_count")}</span>
+                        <span><b className={t.deals > 0 ? "text-[#F97316]" : "text-foreground"}>{t.deals}</b> {tr("cat_deals_count")}</span>
+                        {kids.length > 0 && <span>{kids.length} {tr("branches_count")}</span>}
                       </div>
                     </div>
                     {/* مصغّرات حية */}
@@ -372,11 +374,11 @@ const Categories = () => {
                       <div className="flex items-center gap-4 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1.5">
                           <StoreIcon className="h-3.5 w-3.5 text-amber-500" />
-                          <b className="text-foreground">{t.stores}</b> متجر
+                          <b className="text-foreground">{t.stores}</b> {tr("stores_count")}
                         </span>
                         <span className="flex items-center gap-1.5">
                           <ShoppingBag className="h-3.5 w-3.5 text-amber-500" />
-                          <b className="text-foreground">{t.deals}</b> عرض
+                          <b className="text-foreground">{t.deals}</b> {tr("cat_deals_count")}
                         </span>
                         {/* معاينة حية — مصغّرات منتجات القسم */}
                         {t.thumbs.length > 0 && (

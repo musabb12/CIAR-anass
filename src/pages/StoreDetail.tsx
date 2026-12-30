@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useI18n } from "@/hooks/useI18n";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,6 +35,7 @@ const SORTS = [
 ];
 
 const StoreDetail = () => {
+  const { t } = useI18n();
   const { id } = useParams();
   const { user } = useAuth();
   const [store, setStore] = useState<any>(null);
@@ -185,14 +187,14 @@ const StoreDetail = () => {
   }
 
   const TABS = [
-    { value: "browse", label: "تصفح", icon: Sparkles },
-    { value: "products", label: "العروض", icon: ShoppingBag, count: products.length },
-    { value: "promos", label: "التخفيضات", icon: Tag, count: promos.length },
-    { value: "rewards", label: "الكوبونات", icon: Gift, count: rewards.length },
-    { value: "reviews", label: "التقييمات", icon: Star, count: reviews.length },
-    { value: "contact", label: "تواصل", icon: MessageCircle },
-    { value: "support", label: "الدعم", icon: MessageSquare },
-    { value: "report", label: "إبلاغ", icon: Flag },
+    { value: "browse", label: t("browse_tab"), icon: Sparkles },
+    { value: "products", label: t("products_tab"), icon: ShoppingBag, count: products.length },
+    { value: "promos", label: t("promos_tab"), icon: Tag, count: promos.length },
+    { value: "rewards", label: t("coupons_label"), icon: Gift, count: rewards.length },
+    { value: "reviews", label: t("reviews_tab"), icon: Star, count: reviews.length },
+    { value: "contact", label: t("contact_tab"), icon: MessageCircle },
+    { value: "support", label: t("support_tab"), icon: MessageSquare },
+    { value: "report", label: t("report_tab"), icon: Flag },
   ];
 
   return (
@@ -222,7 +224,7 @@ const StoreDetail = () => {
               <h1 className="font-display text-4xl font-black text-white md:text-6xl">{store.name}</h1>
               {store.is_verified && (
                 <span className="flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-1.5 text-xs font-bold text-amber-300 ring-1 ring-amber-300/40 backdrop-blur">
-                  <BadgeCheck className="h-4 w-4" /> موثّق
+                  <BadgeCheck className="h-4 w-4" /> {t("verified_badge")}
                 </span>
               )}
             </div>
@@ -232,22 +234,22 @@ const StoreDetail = () => {
             <div className="mt-6 flex flex-wrap items-center gap-5 text-xs text-white/75 md:gap-7 md:text-sm">
               <span className="flex items-center gap-1.5">
                 <Star className="h-4 w-4 fill-amber-300 text-amber-300" />
-                <b className="font-display text-lg text-white">{Number(store.rating).toFixed(1)}</b> تقييم
+                <b className="font-display text-lg text-white">{Number(store.rating).toFixed(1)}</b> {t("sort_rating")}
               </span>
               <span className="h-4 w-px bg-white/15" />
               <span className="flex items-center gap-1.5">
                 <ShoppingBag className="h-4 w-4 text-amber-300" />
-                <b className="font-display text-lg text-white">{products.length}</b> عرض
+                <b className="font-display text-lg text-white">{products.length}</b> {t("stat_deals")}
               </span>
               <span className="h-4 w-px bg-white/15" />
               <span className="flex items-center gap-1.5">
                 <Tag className="h-4 w-4 text-[#FB923C]" />
-                <b className="font-display text-lg text-[#FB923C]">{dealsCount}</b> خصم نشط
+                <b className="font-display text-lg text-[#FB923C]">{dealsCount}</b> {t("stat_discounts")}
               </span>
               <span className="h-4 w-px bg-white/15" />
               <span className="flex items-center gap-1.5">
                 <Heart className="h-4 w-4 text-rose-400" />
-                <b className="font-display text-lg text-white">{followers}</b> متابع
+                <b className="font-display text-lg text-white">{followers}</b> {t("followers_label")}
               </span>
               {store.city && (
                 <>
@@ -294,7 +296,7 @@ const StoreDetail = () => {
               onClick={toggleFollow}
             >
               <Heart className={`ms-1 h-4 w-4 ${following ? "fill-rose-500 text-rose-500" : ""}`} />
-              {following ? "تتابعه" : "متابعة"}
+              {following ? t("following_btn") : t("follow")}
             </Button>
             <Button variant="outline" size="icon" className="rounded-full" onClick={shareStore} aria-label="مشاركة المتجر">
               <Share2 className="h-4 w-4" />
@@ -349,7 +351,7 @@ const StoreDetail = () => {
           <TabsContent value="browse">
             {promos.length > 0 && (
               <div className="mb-10">
-                <SectionLabel label="LATEST PROMOS" title="أحدث التخفيضات" />
+                <SectionLabel label="LATEST PROMOS" title={t("latest_promos")} />
                 <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
                   {promos.slice(0, 3).map((p, i) => (
                     <motion.div
@@ -375,7 +377,7 @@ const StoreDetail = () => {
                 </div>
               </div>
             )}
-            <SectionLabel label="FEATURED" title="العروض المميزة" />
+            <SectionLabel label="FEATURED" title={t("featured_deals")} />
             <ProductGrid items={products.slice(0, 8)} empty="لا توجد عروض بعد" />
             {products.length > 8 && (
               <div className="mt-6 text-center">
